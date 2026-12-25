@@ -2,6 +2,8 @@
 
 **A Synthetic Benchmark for Burmese Linguistic Variation and NLP Robustness**
 
+**Hugging Face dataset (public):** https://huggingface.co/datasets/yanmyoaung/burmese-nlp-robust
+
 Research project investigating how multilingual NLP models classify Burmese user intents
 across Standard, Conversational, Code-switched, and Informal writing styles, and whether
 synthetic variation-aware training improves robustness on independently written Burmese.

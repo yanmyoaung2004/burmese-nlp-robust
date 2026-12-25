@@ -273,6 +273,7 @@ The current artifact provides a documented research gap, annotation guidelines, 
 a reproducible generation/validation/evaluation pipeline, a validated and
 human-verified (single reviewer) 2,400-record synthetic benchmark (600 complete
 scenarios), grouped stratified splits, release artifacts, and full-data XLM-R/mBERT
-baseline results. Before publication or claims of real-world robustness, the independent
-human-written test set must be collected, and experiments should be repeated across
-multiple seeds and instruction-tuned models.
+baseline results. The dataset is publicly available at
+https://huggingface.co/datasets/yanmyoaung/burmese-nlp-robust. Before claims of
+real-world robustness, the independent human-written test set must be collected, and
+experiments should be repeated across multiple seeds and instruction-tuned models.
