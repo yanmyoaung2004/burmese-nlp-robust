@@ -29,10 +29,18 @@ def main() -> int:
         help="Directory for train/validation/test JSONL files",
     )
     parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument(
+        "--stratify-field",
+        default="intent",
+        help="Field to stratify group splits by (use 'none' to disable)",
+    )
     args = parser.parse_args()
 
     records = load_jsonl(args.input)
-    splits = assign_group_splits(records, seed=args.seed)
+    stratify_field = None if str(args.stratify_field).lower() == "none" else args.stratify_field
+    splits = assign_group_splits(
+        records, seed=args.seed, stratify_field=stratify_field
+    )
     if not verify_no_group_leakage(splits):
         print("ERROR: semantic group leakage detected", file=sys.stderr)
         return 1

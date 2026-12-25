@@ -1,0 +1,18 @@
+{
+  "standard": {
+    "description": "Grammatically conventional written Burmese.\n",
+    "example": "ကျေးဇူးပြု၍ Python အကြောင်း ရှင်းပြပေးပါ။"
+  },
+  "conversational": {
+    "description": "Natural everyday conversational expressions.\n",
+    "example": "Python အကြောင်း ပြောပြပေးပါ။"
+  },
+  "code_switched": {
+    "description": "Burmese-English code-switching mixed naturally.\n",
+    "example": "Python အကြောင်း explain လုပ်ပေးပါ။"
+  },
+  "informal": {
+    "description": "Informal spelling, contractions, colloquial expressions.\n",
+    "example": "Python အကြောင်း explain လုပ်ပေးပါကွာ။"
+  }
+}

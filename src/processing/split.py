@@ -15,51 +15,23 @@ def _get(record: Any, field_name: str) -> Any:
     return getattr(record, field_name)
 
 
-def assign_group_splits(
-    records: Iterable[Any],
+def _split_groups(
+    groups: list[str],
     *,
-    train_ratio: float = 0.70,
-    validation_ratio: float = 0.15,
-    test_ratio: float = 0.15,
-    seed: int = 42,
-    group_field: str = "semantic_group_id",
-) -> dict[str, list[Any]]:
-    """Split records into train/validation/test by ``group_field``.
-
-    All variants sharing a semantic group stay in the same split. Uses scikit-learn's
-    ``GroupShuffleSplit`` on the list of unique groups so ratios apply to groups.
-    """
-    if not math.isclose(
-        train_ratio + validation_ratio + test_ratio, 1.0, abs_tol=1e-6
-    ):
-        raise ValueError("train_ratio + validation_ratio + test_ratio must equal 1.0")
-    if min(train_ratio, validation_ratio, test_ratio) <= 0:
-        raise ValueError("all split ratios must be positive")
-
-    items = list(records)
-    if not items:
-        raise ValueError("cannot split an empty record list")
-
-    groups_in_order: list[str] = []
-    seen_groups: set[str] = set()
-    for record in items:
-        group = _get(record, group_field)
-        if group is None or not str(group).strip():
-            raise ValueError(f"missing or empty {group_field!r} on a record")
-        group_str = str(group)
-        if group_str not in seen_groups:
-            seen_groups.add(group_str)
-            groups_in_order.append(group_str)
-
-    n_groups = len(groups_in_order)
+    train_ratio: float,
+    validation_ratio: float,
+    test_ratio: float,
+    seed: int,
+) -> dict[str, set[str]]:
+    """Split a list of unique group IDs into train/validation/test."""
+    n_groups = len(groups)
     if n_groups < 3:
         raise ValueError("need at least 3 distinct semantic groups to create 3 splits")
 
     import numpy as np
     from sklearn.model_selection import GroupShuffleSplit
 
-    groups_arr = np.array(groups_in_order, dtype=object)
-
+    groups_arr = np.array(groups, dtype=object)
     n_test = max(1, int(round(n_groups * test_ratio)))
     n_val = max(1, int(round(n_groups * validation_ratio)))
     if n_test + n_val >= n_groups:
@@ -83,16 +55,86 @@ def assign_group_splits(
     val_idx, test_idx = next(
         second_splitter.split(holdout_groups_arr, groups=holdout_groups_arr)
     )
-    val_groups = set(holdout_groups_arr[val_idx])
-    test_groups = set(holdout_groups_arr[test_idx])
+    return {
+        "train": train_groups,
+        "validation": set(holdout_groups_arr[val_idx]),
+        "test": set(holdout_groups_arr[test_idx]),
+    }
 
+
+def assign_group_splits(
+    records: Iterable[Any],
+    *,
+    train_ratio: float = 0.70,
+    validation_ratio: float = 0.15,
+    test_ratio: float = 0.15,
+    seed: int = 42,
+    group_field: str = "semantic_group_id",
+    stratify_field: str | None = None,
+) -> dict[str, list[Any]]:
+    """Split records into train/validation/test by ``group_field``.
+
+    All variants sharing a semantic group stay in the same split. Uses scikit-learn's
+    ``GroupShuffleSplit`` on the list of unique groups so ratios apply to groups.
+    When ``stratify_field`` is provided (e.g. ``intent``), groups are split within each
+    stratum so every split contains representatives of each stratum when feasible.
+    """
+    if not math.isclose(
+        train_ratio + validation_ratio + test_ratio, 1.0, abs_tol=1e-6
+    ):
+        raise ValueError("train_ratio + validation_ratio + test_ratio must equal 1.0")
+    if min(train_ratio, validation_ratio, test_ratio) <= 0:
+        raise ValueError("all split ratios must be positive")
+
+    items = list(records)
+    if not items:
+        raise ValueError("cannot split an empty record list")
+
+    group_to_stratum: dict[str, str] = {}
     group_to_split: dict[str, str] = {}
-    for group in train_groups:
-        group_to_split[group] = "train"
-    for group in val_groups:
-        group_to_split[group] = "validation"
-    for group in test_groups:
-        group_to_split[group] = "test"
+    groups_in_order: list[str] = []
+    for record in items:
+        group = _get(record, group_field)
+        if group is None or not str(group).strip():
+            raise ValueError(f"missing or empty {group_field!r} on a record")
+        group_str = str(group)
+        if group_str not in group_to_stratum:
+            groups_in_order.append(group_str)
+            stratum = _get(record, stratify_field) if stratify_field else "__all__"
+            group_to_stratum[group_str] = str(stratum)
+
+    if stratify_field is None:
+        split_groups = _split_groups(
+            groups_in_order,
+            train_ratio=train_ratio,
+            validation_ratio=validation_ratio,
+            test_ratio=test_ratio,
+            seed=seed,
+        )
+        for name, group_set in split_groups.items():
+            for group in group_set:
+                group_to_split[group] = name
+    else:
+        strata: dict[str, list[str]] = {}
+        for group in groups_in_order:
+            strata.setdefault(group_to_stratum[group], []).append(group)
+        for offset, stratum in enumerate(sorted(strata)):
+            stratum_groups = strata[stratum]
+            if len(stratum_groups) < 3:
+                # Keep tiny strata in train rather than making leakage-prone guesses.
+                for group in stratum_groups:
+                    group_to_split[group] = "train"
+                continue
+            split_groups = _split_groups(
+                stratum_groups,
+                train_ratio=train_ratio,
+                validation_ratio=validation_ratio,
+                test_ratio=test_ratio,
+                seed=seed + offset,
+            )
+            for name, group_set in split_groups.items():
+                for group in group_set:
+                    group_to_split[group] = name
 
     splits: dict[str, list[Any]] = {name: [] for name in SPLIT_NAMES}
     for record in items:

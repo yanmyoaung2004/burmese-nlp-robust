@@ -80,10 +80,13 @@ Implemented in `src/generation/`:
    preserving meaning and intent. All four variants share `semantic_group_id`.
 3. **Batch processing:** 50–100 canonical scenarios per batch; variants generated in
    separate batches; each batch validated separately. Never request all 2,400 examples in
-   one API call.
-4. **Metadata logging:** every batch writes a JSON metadata file with provider, model
-   ID/version, prompt version, temperature/sampling settings, timestamp, requested count,
-   accepted count, and rejected count.
+   one API call. For the PoC, generation was performed by 8 parallel subagent sessions
+   (one intent each, 6–7 scenarios per intent), self-validated per batch, and then
+   independently machine-reviewed by separate subagent sessions; repairs were applied
+   for flagged records before final acceptance.
+4. **Metadata logging:** every batch writes a JSON metadata record with provider, model
+   ID/version, prompt version, settings, timestamp, requested count, accepted count, and
+   rejected count (`data/raw/generation_metadata.jsonl`, copied to `metadata/`).
 
 Provider abstraction (`src/generation/provider.py`): supports an OpenAI-compatible chat
 completions endpoint plus a deterministic `mock` provider for tests/plumbing only. API
@@ -144,12 +147,15 @@ accepted, rejected, pending). Never publish invented or estimated quality statis
 
 ## 5. Splitting and Leakage Prevention
 
-- Group-based splitting on `semantic_group_id` using `GroupShuffleSplit` /
-  `GroupKFold` (implemented in `src/processing/split.py`).
+- Group-based splitting on `semantic_group_id` using `GroupShuffleSplit`
+  (implemented in `src/processing/split.py`).
 - All variants of the same scenario stay in the same split.
 - Target split ratio for synthetic development data: 70% train / 15% validation / 15% test
-  (applied to accepted data, not to unfiltered candidates). Splits stratified/balanced by
-  intent/variation where feasible; verify no `semantic_group_id` overlap.
+  (applied to accepted data, not to unfiltered candidates). The pipeline splits groups
+  within each `intent` stratum (`--stratify-field intent`) so every split contains all
+  eight intents; verify no `semantic_group_id` overlap.
+- Actual PoC split (seed 42): 50 groups -> 34 train / 8 validation / 8 test groups
+  (136 / 32 / 32 records), with all four variations and all eight intents in each split.
 - **Independent human test set** (~400–600 human-written examples, balanced across
   intents, annotated with variation) is collected separately, written independently of
   the synthetic pipeline, and kept separate from synthetic training data. It is not

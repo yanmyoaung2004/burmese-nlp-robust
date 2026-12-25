@@ -1,0 +1,82 @@
+{
+  "source_artifacts": {
+    "validation_report": "D:\\Projects_And_Learning\\AI\\hf-dataset\\dev\\data\\validated\\validation_report.json",
+    "review_report": "D:\\Projects_And_Learning\\AI\\hf-dataset\\dev\\data\\validated\\review_report.json",
+    "generation_metadata": "D:\\Projects_And_Learning\\AI\\hf-dataset\\dev\\data\\raw\\generation_metadata.jsonl"
+  },
+  "generation": {
+    "batch_count": 8,
+    "requested_count": 200,
+    "initial_review_flags": 16,
+    "batches_with_repairs": 6
+  },
+  "validation": {
+    "raw_count": 200,
+    "accepted_count": 200,
+    "rejected_count": 0,
+    "warning_count": 0,
+    "dedupe_kept": 200,
+    "dedupe_dropped": 0,
+    "semantic_group_count": 50,
+    "incomplete_group_count": 0,
+    "distribution": {
+      "by_intent": {
+        "comparison_request": 24,
+        "complaint": 24,
+        "definition_request": 24,
+        "explanation_request": 28,
+        "help_request": 24,
+        "information_request": 28,
+        "opinion_expression": 24,
+        "recommendation_request": 24
+      },
+      "by_variation": {
+        "code_switched": 50,
+        "conversational": 50,
+        "informal": 50,
+        "standard": 50
+      },
+      "by_domain": {
+        "daily_life": 32,
+        "education": 36,
+        "finance": 32,
+        "shopping": 32,
+        "technology": 36,
+        "travel": 32
+      }
+    }
+  },
+  "review": {
+    "reviewer_model": "opencode-go/deepseek-v4.1-flash (separate review subagent sessions)",
+    "note": "Machine review is assistive only; records are NOT human_verified.",
+    "input_count": 200,
+    "review_count": 200,
+    "missing_review_count": 0,
+    "machine_accepted_count": 200,
+    "machine_rejected_count": 0,
+    "status_counts": {
+      "machine_reviewed": 200
+    },
+    "accepted_by_variation": {
+      "code_switched": 50,
+      "conversational": 50,
+      "informal": 50,
+      "standard": 50
+    },
+    "accepted_by_intent": {
+      "comparison_request": 24,
+      "complaint": 24,
+      "definition_request": 24,
+      "explanation_request": 28,
+      "help_request": 24,
+      "information_request": 28,
+      "opinion_expression": 24,
+      "recommendation_request": 24
+    }
+  },
+  "limitations": [
+    "All records are machine_reviewed only; none are human_verified.",
+    "The reviewer used separate subagent sessions of the same model family, not an independently trained reviewer model.",
+    "Human verification and an independently human-written test set remain required before real-world robustness claims."
+  ]
+}

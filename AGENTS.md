@@ -1,33 +1,38 @@
 # AGENTS.md
 
 ## Repo State
-- `plan.md` is the authoritative spec and execution plan for **BurmeseNLP-Robust** (synthetic Burmese intent-classification dataset, validation pipeline, evaluation framework, research paper). Read it before design/scope decisions; follow its directory layout and exact identifiers.
-- Research foundation is done: `research/literature_review.md` + `.csv` (24 sources), `research_gap.md`, `methodology.md`, `annotation_guidelines.md`. Configs/prompts and the Python pipeline are scaffolded under `configs/`, `prompts/`, `src/`, `scripts/`, `tests/`.
-- No synthetic dataset has been generated yet (no LLM credentials in `.env`); no experimental results exist. `data/` contents are gitignored.
+- `plan.md` is the authoritative spec and execution plan for **BurmeseNLP-Robust** (synthetic Burmese intent-classification dataset, validation pipeline, evaluation framework, research paper). Follow its directory layout and exact identifiers.
+- Research foundation done: `research/literature_review.md` + `.csv` (24 sources), `research_gap.md`, `methodology.md`, `annotation_guidelines.md`, `quality_report.md`, `report_draft.md`.
+- PoC stage done: 50 scenarios / 200 synthetic candidates generated in parallel subagent batches, validated (200/200), machine-reviewed (200 `machine_reviewed`, 0 `human_verified`), split by `semantic_group_id` with intent stratification (`data/final/{train,validation,test}.jsonl`: 136/32/32), and exported to `data/release/*.parquet` + `metadata/`.
+- Baseline experiments done: `experiments/poc_baselines/summary.json`, `comparison.md`, `paired_comparison.json`, plus per-run `test_predictions.jsonl` / `test_evaluation.json`. Model checkpoints (`experiments/**/model/`) are gitignored (~1GB each).
+- Human verification, independent human-written test set, and publication are still pending. No RQ4 / real-world robustness claim is allowed yet.
 
 ## Verified Commands
-- Python 3.12 virtualenv at `.venv` (dependencies from `requirements.txt`; exact installed versions in `requirements.lock.txt`):
-  - Tests: `.venv\Scripts\python.exe -m pytest -q` (39 passing as of scaffold)
-  - Validate JSONL: `.venv\Scripts\python.exe scripts\validate_dataset.py <input.jsonl> --output <accepted.jsonl> --report <report.json>`
-  - Grouped splits: `.venv\Scripts\python.exe scripts\build_splits.py <validated.jsonl> --output-dir data/final`
+- Python 3.12 venv at `.venv` (deps from `requirements.txt`; exact pins in `requirements.lock.txt`; XLM-R/mBERT cached in `D:\hf_cache`):
+  - Tests: `.venv\Scripts\python.exe -m pytest -q` (40 passing)
+  - Rebuild validated PoC: `.venv\Scripts\python.exe scripts\process_poc.py` (reads `data/raw/poc_parts/*.jsonl`, writes `data/validated/poc_validated.jsonl` + report)
+  - Apply reviews: `.venv\Scripts\python.exe scripts\apply_reviews.py data/validated/poc_validated.jsonl <review files...> --output data/validated/poc_reviewed.jsonl --report data/validated/review_report.json`
+  - Quality report: `.venv\Scripts\python.exe scripts\build_quality_report.py`
+  - Splits: `.venv\Scripts\python.exe scripts\build_splits.py data/validated/poc_reviewed.jsonl --output-dir data/final --seed 42` (defaults to `--stratify-field intent`)
+  - Release: `.venv\Scripts\python.exe scripts\build_release.py`; human review sheet: `.venv\Scripts\python.exe scripts\export_human_review.py data/validated/poc_reviewed.jsonl`
+  - Baselines: `.venv\Scripts\python.exe scripts\run_baseline_experiments.py --epochs 3 --max-length 96 --batch-size 8 --output-dir experiments/poc_baselines`
   - Evaluate predictions: `.venv\Scripts\python.exe scripts\evaluate_predictions.py <preds.jsonl> --output <report.json>`
-  - Generate PoC (~200 candidates for 50 scenarios): `.venv\Scripts\python.exe scripts\generate_poc.py --scenarios 50` (requires `LLM_BASE_URL`/`LLM_API_KEY`/`LLM_MODEL` in `.env`; `--provider mock` is plumbing-only and must not produce research data)
-  - Fine-tune encoder: `.venv\Scripts\python.exe scripts\train_classifier.py --model-name ... --train-path ... --validation-path ... --output-dir ...`
-- `transformers` is 5.x; ML imports in `src/evaluation/train.py` are lazy so core tests run without torch.
+- `transformers` is 5.x; ML imports in `src/evaluation/{train,predict}.py` are lazy so core tests run without torch. CPU training is slow (~4 min per E3 run at max_length 96).
+- `scripts/*.py` insert repo root into `sys.path`; run from repo root.
 
 ## Non-Negotiable Project Rules
 - Scope is v1 Burmese intent classification only; do not add sentiment/NER/QA tasks or train a Burmese LLM.
-- Follow staged workflow: proof of concept (~200 candidates) -> validation + human review -> scale. Do not bulk-generate before PoC passes review.
-- Never overwrite original `text`; store NFC-normalized text separately (`normalized_text`). Do not inject invalid Unicode as a variation category. Unicode critical checks live in `src/processing/normalize.py`.
-- `src/validation/schema.py` literals must stay in sync with `configs/{labels,domains,variations}.yaml` (enforced by `tests/test_schema.py`).
-- Splits must be grouped by `semantic_group_id`; all variants of a scenario stay in one split. Never random-split variants.
-- Semantic review (`src/validation/semantic.py`) uses an independent reviewer model and only sets `machine_reviewed`/`rejected`; never `human_verified`. LLM agreement is not proof of correctness.
-- Generation metadata (provider, model, prompt version/hash, settings, timestamp, requested/accepted/rejected counts) is appended to `data/raw/generation_metadata.jsonl` per batch.
-- Keep the independent human-written test set separate from synthetic data; do not claim real-world robustness (RQ4) without it.
-- Every quality report/result table must be computed from actual runs; never invent metrics or claim unconfirmed contributions.
-- Secrets belong in `.env` (see `.env.example`); never commit keys or put them in datasets. Publish HF dataset private-first.
+- Follow staged workflow: PoC -> human review -> scale. Do not bulk-generate before PoC passes review.
+- Never overwrite original `text`; store NFC-normalized text separately (`normalized_text`). Do not inject invalid Unicode as a variation category.
+- `src/validation/schema.py` literals must stay in sync with `configs/{labels,domains,variations}.yaml` (test enforced).
+- Splits must be grouped by `semantic_group_id`; all variants of a scenario stay in one split. Current split stratifies groups by `intent` so every split has all 8 intents.
+- Semantic/machine review (`src/validation/semantic.py`, `scripts/apply_reviews.py`) only sets `machine_reviewed`/`rejected`; never `human_verified`. Reviewer used separate subagent sessions of the same model family — not an independent model; document this limitation.
+- Generation metadata (provider, model, prompt version, settings, timestamp, requested/accepted/rejected counts) is recorded in `data/raw/generation_metadata.jsonl` and copied to `metadata/`.
+- Every quality report/result table must come from actual runs; never invent metrics. Current baseline results are single-seed, n=32 test, preliminary.
+- Keep the independent human-written test set separate from synthetic data; do not claim RQ4 without it.
+- Secrets belong in `.env`; never commit keys or put them in datasets. Publish HF dataset private-first.
 
 ## Gotchas
-- `scripts/*.py` insert repo root into `sys.path`; run them from the repo root.
-- `data/` and `.firecrawl/` are gitignored; `.venv/` is gitignored.
-- Human review rubric and label/variation/domain ambiguity rules are in `research/annotation_guidelines.md`.
+- `data/raw/*` and `data/processed/*` are gitignored; `data/validated/`, `data/final/`, `data/release/`, `metadata/` are tracked. `experiments/**/model/` is gitignored.
+- Human review rubric and label/variation/domain ambiguity rules are in `research/annotation_guidelines.md`. Strict informal variants require colloquial markers (`ကွာ`/`ကွ`/`ဟ`), not just polite particles (`ဗျ`/`နော်`).
+- `research/report_draft.md` and `README.md` contain the current actual results; update them from `experiments/poc_baselines/summary.json` if reruns change numbers.

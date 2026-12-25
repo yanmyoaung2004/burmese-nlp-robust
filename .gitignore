@@ -22,14 +22,11 @@ data/raw/*
 !data/raw/.gitkeep
 data/processed/*
 !data/processed/.gitkeep
-data/validated/*
-!data/validated/.gitkeep
-data/final/*
-!data/final/.gitkeep
 
 # Model/experiment outputs
 experiments/**/checkpoints/
 experiments/**/outputs/
+experiments/**/model/
 experiments/**/*.bin
 experiments/**/*.pt
 experiments/**/*.safetensors

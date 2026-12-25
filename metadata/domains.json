@@ -1,0 +1,50 @@
+{
+  "technology": {
+    "description": "Software, devices, internet, AI, and programming.\n",
+    "examples": [
+      "Python",
+      "smartphone",
+      "internet"
+    ]
+  },
+  "education": {
+    "description": "Studying, schools, courses, learning, and exams.\n",
+    "examples": [
+      "university",
+      "online course",
+      "exam preparation"
+    ]
+  },
+  "daily_life": {
+    "description": "Routine life, food, family, health, home, and social plans.\n",
+    "examples": [
+      "cooking",
+      "health checkup",
+      "family plans"
+    ]
+  },
+  "finance": {
+    "description": "Money, banking, payments, budgeting, and investing.\n",
+    "examples": [
+      "bank transfer",
+      "budget",
+      "savings"
+    ]
+  },
+  "shopping": {
+    "description": "Buying products, prices, stores, delivery, and returns.\n",
+    "examples": [
+      "online shopping",
+      "price",
+      "refund"
+    ]
+  },
+  "travel": {
+    "description": "Trips, transport, booking, destinations, and directions.\n",
+    "examples": [
+      "flight",
+      "hotel",
+      "visa"
+    ]
+  }
+}

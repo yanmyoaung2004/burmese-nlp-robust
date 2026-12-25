@@ -1,0 +1,18 @@
+{
+  "FacebookAI_xlm-roberta-base": {
+    "point_difference": 0.23722943722943723,
+    "lower": 0.1287671976893524,
+    "upper": 0.33838644116604644,
+    "confidence": 0.95,
+    "prob_a_better": 1.0,
+    "n_resamples": 1000
+  },
+  "google-bert_bert-base-multilingual-cased": {
+    "point_difference": 0.19527559428875219,
+    "lower": 0.03873325087610819,
+    "upper": 0.3478515061327561,
+    "confidence": 0.95,
+    "prob_a_better": 0.993,
+    "n_resamples": 1000
+  }
+}

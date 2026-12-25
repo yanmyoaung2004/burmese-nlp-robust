@@ -66,3 +66,18 @@ def test_split_rejects_missing_group():
     records[0]["semantic_group_id"] = ""
     with pytest.raises(ValueError, match="semantic_group_id"):
         assign_group_splits(records)
+
+
+def test_stratified_group_split_covers_each_intent():
+    records = _records(8)
+    for index, record in enumerate(records):
+        group_number = int(record["semantic_group_id"].split("-")[1])
+        record["intent"] = (
+            "explanation_request" if group_number < 4 else "complaint"
+        )
+    splits = assign_group_splits(records, seed=42, stratify_field="intent")
+    assert verify_no_group_leakage(splits)
+    for name in ("train", "validation", "test"):
+        intents = {record["intent"] for record in splits[name]}
+        assert intents == {"explanation_request", "complaint"}
+        assert len(splits[name]) % 4 == 0

@@ -1,0 +1,26 @@
+{
+  "information_request": {
+    "description": "A request for factual or general information.\n"
+  },
+  "explanation_request": {
+    "description": "A request to explain a concept, process, or subject.\n"
+  },
+  "recommendation_request": {
+    "description": "A request for suggestions or recommendations.\n"
+  },
+  "comparison_request": {
+    "description": "A request to compare two or more things.\n"
+  },
+  "help_request": {
+    "description": "A request for practical assistance.\n"
+  },
+  "complaint": {
+    "description": "An expression of dissatisfaction about an issue.\n"
+  },
+  "opinion_expression": {
+    "description": "An expression of a personal view or judgment.\n"
+  },
+  "definition_request": {
+    "description": "A request for the meaning of a term or concept.\n"
+  }
+}

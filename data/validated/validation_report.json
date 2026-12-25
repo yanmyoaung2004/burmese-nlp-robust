@@ -1,0 +1,85 @@
+{
+  "part_files": {
+    "part_01.jsonl": 28,
+    "part_02.jsonl": 28,
+    "part_03.jsonl": 24,
+    "part_04.jsonl": 24,
+    "part_05.jsonl": 24,
+    "part_06.jsonl": 24,
+    "part_07.jsonl": 24,
+    "part_08.jsonl": 24
+  },
+  "raw_count": 200,
+  "validation": {
+    "input_count": 200,
+    "accepted_count": 200,
+    "rejected_count": 0,
+    "warning_count": 0,
+    "error_types": {},
+    "accepted_by_intent": {
+      "comparison_request": 24,
+      "complaint": 24,
+      "definition_request": 24,
+      "explanation_request": 28,
+      "help_request": 24,
+      "information_request": 28,
+      "opinion_expression": 24,
+      "recommendation_request": 24
+    },
+    "accepted_by_variation": {
+      "code_switched": 50,
+      "conversational": 50,
+      "informal": 50,
+      "standard": 50
+    },
+    "accepted_by_domain": {
+      "daily_life": 32,
+      "education": 36,
+      "finance": 32,
+      "shopping": 32,
+      "technology": 36,
+      "travel": 32
+    },
+    "accepted_by_review_status": {
+      "pending": 200
+    },
+    "rejected": [],
+    "warnings": []
+  },
+  "deduplication": {
+    "input_count": 200,
+    "kept_count": 200,
+    "dropped_count": 0,
+    "by_reason": {},
+    "dropped": []
+  },
+  "validated_count": 200,
+  "semantic_group_count": 50,
+  "incomplete_groups": {},
+  "distribution": {
+    "by_intent": {
+      "comparison_request": 24,
+      "complaint": 24,
+      "definition_request": 24,
+      "explanation_request": 28,
+      "help_request": 24,
+      "information_request": 28,
+      "opinion_expression": 24,
+      "recommendation_request": 24
+    },
+    "by_variation": {
+      "code_switched": 50,
+      "conversational": 50,
+      "informal": 50,
+      "standard": 50
+    },
+    "by_domain": {
+      "daily_life": 32,
+      "education": 36,
+      "finance": 32,
+      "shopping": 32,
+      "technology": 36,
+      "travel": 32
+    }
+  }
+}

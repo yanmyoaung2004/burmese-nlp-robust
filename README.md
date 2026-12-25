@@ -6,10 +6,13 @@ Research project investigating how multilingual NLP models classify Burmese user
 across Standard, Conversational, Code-switched, and Informal writing styles, and whether
 synthetic variation-aware training improves robustness on independently written Burmese.
 
-> **Status:** Research foundation and dataset specification stage. No final dataset or
-> experimental results exist yet. See `plan.md` for the full execution plan and
-> `research/` for completed literature review, research gap, methodology, and annotation
-> guidelines.
+> **Status:** Proof-of-concept stage complete. The research foundation, dataset design,
+> generation/validation/evaluation pipeline, a 200-record synthetic candidate set
+> (50 scenarios; all `machine_reviewed`), grouped splits, release artifacts, and
+> preliminary XLM-R/mBERT baselines are done. Human verification and an independent
+> human-written test set are still pending; no record is `human_verified` yet. See
+> `plan.md` for the full execution plan and `research/` for literature review, research
+> gap, methodology, annotation guidelines, quality report, and draft paper.
 
 ## Project outputs
 
@@ -61,33 +64,66 @@ pip install -r requirements.txt
 Copy-Item .env.example .env  # fill in provider credentials
 ```
 
-## Pipeline status and commands
+## Proof-of-concept artifacts
 
-Verified entrypoints (39 tests passing):
+- `data/validated/poc_validated.jsonl` — 200 schema/Unicode-valid candidates
+- `data/validated/poc_reviewed.jsonl` — 200 `machine_reviewed` records (no `human_verified`)
+- `data/validated/{validation_report,review_report,quality_report}.json`
+- `data/final/{train,validation,test}.jsonl` — grouped stratified splits (136/32/32)
+- `data/release/{train,validation,test}.parquet` — Hugging Face-ready splits
+- `metadata/{labels,domains,variations,generation_metadata,release_summary}.json*`
+- `research/quality_report.md`, `research/report_draft.md`,
+  `research/human_review_sheet.csv` (blank review sheet for human annotators)
+- `experiments/poc_baselines/` — baseline summaries, predictions, evaluation reports
+
+### Preliminary PoC baseline results (test n = 32; seed 42; CPU; 3 epochs)
+
+| Model | Condition | Test accuracy | Test macro F1 | Macro F1 95% bootstrap CI |
+|---|---|---:|---:|---|
+| XLM-RoBERTa-base | E2 standard only | 0.1250 | 0.0286 | [0.008, 0.050] |
+| XLM-RoBERTa-base | E3 all variations | 0.3750 | 0.2658 | [0.150, 0.357] |
+| mBERT | E2 standard only | 0.2500 | 0.1561 | [0.062, 0.236] |
+| mBERT | E3 all variations | 0.4375 | 0.3514 | [0.232, 0.457] |
+
+Paired bootstrap E3−E2 macro F1: XLM-R +0.2372 [0.1288, 0.3384]; mBERT +0.1953
+[0.0387, 0.3479]. These are single-seed, small-sample, machine-reviewed-only results;
+they are preliminary and do not establish real-world robustness (RQ4 untested).
+
+## Pipeline commands
+
+Verified entrypoints (40 tests passing):
 
 ```powershell
 # Run tests
 .venv\Scripts\python.exe -m pytest -q
 
-# Generate a small proof-of-concept batch (~200 candidates for 50 scenarios)
-# Requires LLM_BASE_URL / LLM_API_KEY / LLM_MODEL in .env
-.venv\Scripts\python.exe scripts\generate_poc.py --scenarios 50
+# Merge/validate/dedupe PoC parts
+.venv\Scripts\python.exe scripts\process_poc.py
 
-# Validate records (structural + Unicode checks)
-.venv\Scripts\python.exe scripts\validate_dataset.py data/raw/poc_candidates.jsonl --output data/validated/poc_validated.jsonl --report data/validated/validation_report.json
+# Apply independent machine reviews
+.venv\Scripts\python.exe scripts\apply_reviews.py data/validated/poc_validated.jsonl data/raw/poc_reviews\review_part_*.jsonl data/raw/poc_reviews\review_repairs*.jsonl --output data/validated/poc_reviewed.jsonl --report data/validated/review_report.json
 
-# Create grouped train/validation/test splits
-.venv\Scripts\python.exe scripts\build_splits.py data/validated/poc_validated.jsonl --output-dir data/final
+# Quality report, human-review sheet, grouped splits, release artifacts
+.venv\Scripts\python.exe scripts\build_quality_report.py
+.venv\Scripts\python.exe scripts\export_human_review.py data/validated/poc_reviewed.jsonl
+.venv\Scripts\python.exe scripts\build_splits.py data/validated/poc_reviewed.jsonl --output-dir data/final --seed 42
+.venv\Scripts\python.exe scripts\build_release.py
 
-# Evaluate prediction records (JSONL/CSV with y_true, y_pred, variation)
-.venv\Scripts\python.exe scripts\evaluate_predictions.py predictions.jsonl --output data/evaluation_report.json
+# Run baselines (E2 standard-only, E3 all-variations) for XLM-R and mBERT
+.venv\Scripts\python.exe scripts\run_baseline_experiments.py --epochs 3 --max-length 96 --batch-size 8 --output-dir experiments/poc_baselines
 
-# Fine-tune an encoder baseline
-.venv\Scripts\python.exe scripts\train_classifier.py --model-name FacebookAI/xlm-roberta-base --train-path data/final/train.jsonl --validation-path data/final/validation.jsonl --output-dir experiments/xlmr_standard
+# Generic tools
+.venv\Scripts\python.exe scripts\validate_dataset.py <input.jsonl> --output <accepted.jsonl> --report <report.json>
+.venv\Scripts\python.exe scripts\evaluate_predictions.py <preds.jsonl> --output <report.json>
+.venv\Scripts\python.exe scripts\train_classifier.py --model-name <hf-model> --train-path data/final/train.jsonl --validation-path data/final/validation.jsonl --output-dir experiments/<run>
 ```
 
-No synthetic data has been generated yet because provider credentials are not configured
-in `.env`; the pipeline has been verified with unit tests and mock providers.
+## Human verification status
+
+All 200 PoC records are `machine_reviewed`; **none are `human_verified`**. Use
+`research/human_review_sheet.csv` with the rubric in
+`research/annotation_guidelines.md` for human review, then update statuses accordingly.
+An independent human-written test set is still required for RQ4.
 
 ## Evaluations planned
 

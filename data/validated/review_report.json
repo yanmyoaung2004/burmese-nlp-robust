@@ -1,0 +1,30 @@
+{
+  "reviewer_model": "opencode-go/deepseek-v4.1-flash (separate review subagent sessions)",
+  "note": "Machine review is assistive only; records are NOT human_verified.",
+  "input_count": 200,
+  "review_count": 200,
+  "review_errors": [],
+  "missing_review_count": 0,
+  "missing_review_ids": [],
+  "machine_accepted_count": 200,
+  "machine_rejected_count": 0,
+  "status_counts": {
+    "machine_reviewed": 200
+  },
+  "accepted_by_variation": {
+    "code_switched": 50,
+    "conversational": 50,
+    "informal": 50,
+    "standard": 50
+  },
+  "accepted_by_intent": {
+    "comparison_request": 24,
+    "complaint": 24,
+    "definition_request": 24,
+    "explanation_request": 28,
+    "help_request": 24,
+    "information_request": 28,
+    "opinion_expression": 24,
+    "recommendation_request": 24
+  }
+}

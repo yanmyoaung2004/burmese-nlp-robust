@@ -1,0 +1,13 @@
+{
+  "split_counts": {
+    "train": 136,
+    "validation": 32,
+    "test": 32
+  },
+  "total": 200,
+  "files": [
+    "train.parquet",
+    "validation.parquet",
+    "test.parquet"
+  ]
+}
