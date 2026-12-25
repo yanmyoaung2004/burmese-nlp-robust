@@ -1,0 +1,48 @@
+domains:
+  technology:
+    description: >
+      Software, devices, internet, AI, and programming.
+    examples:
+      - Python
+      - smartphone
+      - internet
+
+  education:
+    description: >
+      Studying, schools, courses, learning, and exams.
+    examples:
+      - university
+      - online course
+      - exam preparation
+
+  daily_life:
+    description: >
+      Routine life, food, family, health, home, and social plans.
+    examples:
+      - cooking
+      - health checkup
+      - family plans
+
+  finance:
+    description: >
+      Money, banking, payments, budgeting, and investing.
+    examples:
+      - bank transfer
+      - budget
+      - savings
+
+  shopping:
+    description: >
+      Buying products, prices, stores, delivery, and returns.
+    examples:
+      - online shopping
+      - price
+      - refund
+
+  travel:
+    description: >
+      Trips, transport, booking, destinations, and directions.
+    examples:
+      - flight
+      - hotel
+      - visa

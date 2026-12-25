@@ -1,0 +1,20 @@
+variations:
+  standard:
+    description: >
+      Grammatically conventional written Burmese.
+    example: "ကျေးဇူးပြု၍ Python အကြောင်း ရှင်းပြပေးပါ။"
+
+  conversational:
+    description: >
+      Natural everyday conversational expressions.
+    example: "Python အကြောင်း ပြောပြပေးပါ။"
+
+  code_switched:
+    description: >
+      Burmese-English code-switching mixed naturally.
+    example: "Python အကြောင်း explain လုပ်ပေးပါ။"
+
+  informal:
+    description: >
+      Informal spelling, contractions, colloquial expressions.
+    example: "Python အကြောင်း explain လုပ်ပေးပါကွာ။"

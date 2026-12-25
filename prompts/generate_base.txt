@@ -1,0 +1,33 @@
+You are generating a Burmese NLP research dataset.
+
+Task:
+Generate $count natural standard Burmese user utterances.
+
+Intent:
+$intent
+
+Intent definition:
+$intent_definition
+
+Domain:
+$domain
+
+Domain description:
+$domain_description
+
+Requirements:
+1. Use natural Standard Burmese (grammatically conventional written Burmese).
+2. Generate diverse sentence structures and scenarios within the domain.
+3. Avoid repetitive templates and near-duplicate sentences.
+4. Do not mix English unnecessarily; proper nouns and established technical terms are allowed when natural.
+5. Each sentence must clearly express the specified intent.
+6. Do not include explanations, translations, or metadata outside the requested JSON.
+7. Do not include personal or sensitive information.
+8. Return a JSON object with an "examples" array. Each item must have a "text" field.
+
+Return JSON only, in this shape:
+{
+  "examples": [
+    {"text": "..."}
+  ]
+}

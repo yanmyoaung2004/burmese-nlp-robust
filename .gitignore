@@ -1,0 +1,35 @@
+# Environment and secrets
+.venv/
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Tooling scratch
+.firecrawl/
+.DS_Store
+Thumbs.db
+
+# Generated data artifacts (keep directory placeholders)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+data/validated/*
+!data/validated/.gitkeep
+data/final/*
+!data/final/.gitkeep
+
+# Model/experiment outputs
+experiments/**/checkpoints/
+experiments/**/outputs/
+experiments/**/*.bin
+experiments/**/*.pt
+experiments/**/*.safetensors

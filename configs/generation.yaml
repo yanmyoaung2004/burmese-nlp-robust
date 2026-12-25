@@ -1,0 +1,60 @@
+# Generation configuration for BurmeseNLP-Robust v1.
+# API credentials are read from .env (see .env.example), never stored here.
+
+generation_version: v1
+
+targets:
+  total_candidates: 2400
+  per_variation: 600
+  per_intent_within_variation: 75
+  # Initial candidate targets; final accepted counts depend on validation + human review.
+
+batching:
+  canonical_scenarios_per_batch: 50
+  max_variants_per_request: 50
+  # Never request the full dataset in one API call.
+
+provider:
+  # Options: openai_compatible | mock (mock is for plumbing/tests only)
+  name: openai_compatible
+  base_url_env: LLM_BASE_URL
+  api_key_env: LLM_API_KEY
+  model_env: LLM_MODEL
+  timeout_seconds: 120
+  temperature: 0.7
+  top_p: 0.95
+  max_tokens: 4096
+
+reviewer:
+  # Must be independent of the generation model.
+  name: openai_compatible
+  base_url_env: REVIEWER_BASE_URL
+  api_key_env: REVIEWER_API_KEY
+  model_env: REVIEWER_MODEL
+  temperature: 0.0
+  max_tokens: 4096
+
+prompts:
+  generate_base: prompts/generate_base.txt
+  generate_variants: prompts/generate_variants.txt
+  quality_review: prompts/quality_review.txt
+
+paths:
+  raw_dir: data/raw
+  processed_dir: data/processed
+  validated_dir: data/validated
+  final_dir: data/final
+  generation_metadata: data/raw/generation_metadata.jsonl
+
+validation:
+  min_text_length: 3
+  normalize_form: NFC
+  max_semantic_duplicate_similarity: 0.95
+  semantic_dedupe_enabled: false
+
+splitting:
+  train: 0.70
+  validation: 0.15
+  test: 0.15
+  group_column: semantic_group_id
+  random_seed: 42

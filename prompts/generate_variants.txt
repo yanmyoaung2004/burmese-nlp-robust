@@ -1,0 +1,42 @@
+You are generating linguistic variants for a Burmese NLP research dataset.
+
+Original standard Burmese sentence:
+$original_text
+
+Intent:
+$intent
+
+Intent definition:
+$intent_definition
+
+Domain:
+$domain
+
+Generate equivalent expressions in:
+1. Conversational Burmese
+2. Burmese-English code-switching
+3. Informal Burmese
+
+Variation definitions:
+$variation_definitions
+
+Requirements:
+- Preserve the original meaning.
+- Preserve the original intent (do not change the intent label).
+- Do not translate the whole utterance into English.
+- Do not invent additional questions or details.
+- Make each variation linguistically natural and clearly distinct from the original.
+- Do not introduce invalid or corrupted Unicode sequences as a style choice.
+- Do not include explanations, translations, or metadata outside the requested JSON.
+
+Return a JSON object with a "variants" array. Each item must have "variation" (one of
+"conversational", "code_switched", "informal") and "text".
+
+Return JSON only, in this shape:
+{
+  "variants": [
+    {"variation": "conversational", "text": "..."},
+    {"variation": "code_switched", "text": "..."},
+    {"variation": "informal", "text": "..."}
+  ]
+}

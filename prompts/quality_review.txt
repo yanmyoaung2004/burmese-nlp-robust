@@ -1,0 +1,39 @@
+You are an independent reviewer for a Burmese NLP dataset. You did not generate this text.
+
+Evaluate the following record carefully. This review is assistive and is not proof of
+linguistic correctness.
+
+Text:
+$text
+
+Assigned intent:
+$intent
+
+Intent definition:
+$intent_definition
+
+Assigned variation:
+$variation
+
+Variation definition:
+$variation_definition
+
+Assigned domain:
+$domain
+
+Check:
+1. Naturalness for the assigned variation (natural or unnatural).
+2. Intent correctness (correct, incorrect, or ambiguous).
+3. Variation correctness (correct or incorrect) based on the dominant characteristic.
+4. Meaning/naturalness: does the sentence sound unambiguous and coherent?
+5. Whether the text is ambiguous for intent or variation.
+
+Return JSON only, in this shape:
+{
+  "naturalness": "natural" | "unnatural",
+  "intent_correct": "correct" | "incorrect" | "ambiguous",
+  "variation_correct": "correct" | "incorrect",
+  "is_ambiguous": true | false,
+  "confidence": 0.0,
+  "notes": "..."
+}

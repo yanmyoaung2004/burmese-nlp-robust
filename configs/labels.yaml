@@ -1,0 +1,32 @@
+labels:
+  information_request:
+    description: >
+      A request for factual or general information.
+
+  explanation_request:
+    description: >
+      A request to explain a concept, process, or subject.
+
+  recommendation_request:
+    description: >
+      A request for suggestions or recommendations.
+
+  comparison_request:
+    description: >
+      A request to compare two or more things.
+
+  help_request:
+    description: >
+      A request for practical assistance.
+
+  complaint:
+    description: >
+      An expression of dissatisfaction about an issue.
+
+  opinion_expression:
+    description: >
+      An expression of a personal view or judgment.
+
+  definition_request:
+    description: >
+      A request for the meaning of a term or concept.
