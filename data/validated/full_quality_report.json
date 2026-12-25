@@ -1,0 +1,117 @@
+{
+  "source_artifacts": {
+    "validation_report": "data\\validated\\full_validation_report.json",
+    "review_report": "data\\validated\\full_review_report.json",
+    "generation_metadata": "metadata\\generation_metadata.jsonl"
+  },
+  "generation": {
+    "batch_count": 56,
+    "requested_count": 2400,
+    "initial_review_flags": 49,
+    "batches_with_repairs": 28
+  },
+  "validation": {
+    "raw_count": 2400,
+    "accepted_count": 2400,
+    "rejected_count": 0,
+    "warning_count": 0,
+    "dedupe_kept": 2400,
+    "dedupe_dropped": 0,
+    "semantic_group_count": 600,
+    "incomplete_group_count": 0,
+    "distribution": {
+      "by_intent": {
+        "comparison_request": 300,
+        "complaint": 300,
+        "definition_request": 300,
+        "explanation_request": 300,
+        "help_request": 300,
+        "information_request": 300,
+        "opinion_expression": 300,
+        "recommendation_request": 300
+      },
+      "by_variation": {
+        "code_switched": 600,
+        "conversational": 600,
+        "informal": 600,
+        "standard": 600
+      },
+      "by_domain": {
+        "daily_life": 400,
+        "education": 400,
+        "finance": 400,
+        "shopping": 400,
+        "technology": 400,
+        "travel": 400
+      },
+      "by_review_status": {
+        "human_verified": 200,
+        "pending": 2200
+      }
+    }
+  },
+  "review": {
+    "reviewer_model": "opencode-go/deepseek-v4.1-flash (separate review subagent sessions)",
+    "note": "Machine review is assistive only; records are NOT human_verified.",
+    "input_count": 2400,
+    "review_count": 2200,
+    "missing_review_count": 0,
+    "machine_accepted_count": 2200,
+    "machine_rejected_count": 0,
+    "status_counts": {
+      "human_verified": 200,
+      "machine_reviewed": 2200
+    },
+    "accepted_by_variation": {
+      "code_switched": 550,
+      "conversational": 550,
+      "informal": 550,
+      "standard": 550
+    },
+    "accepted_by_intent": {
+      "comparison_request": 276,
+      "complaint": 276,
+      "definition_request": 276,
+      "explanation_request": 272,
+      "help_request": 276,
+      "information_request": 272,
+      "opinion_expression": 276,
+      "recommendation_request": 276
+    }
+  },
+  "human_review": {
+    "timestamp": "2026-12-25T13:44:53.171900+00:00",
+    "reviewer": "project owner (user)",
+    "decision": "accept",
+    "record_count": 200,
+    "status_counts": {
+      "human_verified": 200
+    },
+    "by_intent": {
+      "comparison_request": 24,
+      "complaint": 24,
+      "definition_request": 24,
+      "explanation_request": 28,
+      "help_request": 24,
+      "information_request": 28,
+      "opinion_expression": 24,
+      "recommendation_request": 24
+    },
+    "by_variation": {
+      "code_switched": 50,
+      "conversational": 50,
+      "informal": 50,
+      "standard": 50
+    },
+    "per_field_rubric_ratings_recorded": false,
+    "second_reviewer_or_inter_annotator_agreement": false,
+    "limitation": "Human verification was performed by a single reviewer; no independent second reviewer or Cohen's kappa is available."
+  },
+  "limitations": [
+    "Machine review was assistive only; final human_verified status comes from the human-review log.",
+    "The machine reviewer used separate subagent sessions of the same model family, not an independently trained reviewer model.",
+    "Human verification was performed by a single reviewer on the PoC subset; no independent second reviewer or Cohen's kappa is available.",
+    "Records still marked machine_reviewed require human verification before publication.",
+    "An independently human-written test set remains required before real-world generalization (RQ4) claims."
+  ]
+}

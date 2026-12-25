@@ -161,6 +161,9 @@ accepted, rejected, pending). Never publish invented or estimated quality statis
   eight intents; verify no `semantic_group_id` overlap.
 - Actual PoC split (seed 42): 50 groups -> 34 train / 8 validation / 8 test groups
   (136 / 32 / 32 records), with all four variations and all eight intents in each split.
+- Actual full-dataset split (seed 42): 600 groups -> 424 train / 88 validation / 88 test
+  groups (1,696 / 352 / 352 records; 53 / 11 / 11 scenarios per intent), balanced across
+  all eight intents and four variations in every split with no semantic-group overlap.
 - **Independent human test set** (~400–600 human-written examples, balanced across
   intents, annotated with variation) is collected separately, written independently of
   the synthetic pipeline, and kept separate from synthetic training data. It is not

@@ -23,7 +23,7 @@ def main() -> int:
     parser.add_argument(
         "--generation-metadata",
         type=Path,
-        default=ROOT / "data" / "raw" / "generation_metadata.jsonl",
+        default=ROOT / "metadata" / "generation_metadata.jsonl",
     )
     args = parser.parse_args()
 
@@ -57,7 +57,9 @@ def main() -> int:
         json.dumps(variations, ensure_ascii=False, indent=2), encoding="utf-8"
     )
     if args.generation_metadata.exists():
-        shutil.copy2(args.generation_metadata, args.metadata_dir / "generation_metadata.jsonl")
+        target = args.metadata_dir / "generation_metadata.jsonl"
+        if args.generation_metadata.resolve() != target.resolve():
+            shutil.copy2(args.generation_metadata, target)
     summary = {
         "split_counts": split_counts,
         "total": sum(split_counts.values()),

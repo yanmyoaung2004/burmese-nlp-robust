@@ -1,0 +1,434 @@
+[
+  {
+    "intent": "information_request",
+    "domain": "technology",
+    "scenarios": 12,
+    "scenario_start": 51,
+    "scenario_end": 62,
+    "record_start": 201,
+    "record_end": 248
+  },
+  {
+    "intent": "information_request",
+    "domain": "education",
+    "scenarios": 10,
+    "scenario_start": 63,
+    "scenario_end": 72,
+    "record_start": 249,
+    "record_end": 288
+  },
+  {
+    "intent": "information_request",
+    "domain": "daily_life",
+    "scenarios": 12,
+    "scenario_start": 73,
+    "scenario_end": 84,
+    "record_start": 289,
+    "record_end": 336
+  },
+  {
+    "intent": "information_request",
+    "domain": "finance",
+    "scenarios": 11,
+    "scenario_start": 85,
+    "scenario_end": 95,
+    "record_start": 337,
+    "record_end": 380
+  },
+  {
+    "intent": "information_request",
+    "domain": "shopping",
+    "scenarios": 12,
+    "scenario_start": 96,
+    "scenario_end": 107,
+    "record_start": 381,
+    "record_end": 428
+  },
+  {
+    "intent": "information_request",
+    "domain": "travel",
+    "scenarios": 11,
+    "scenario_start": 108,
+    "scenario_end": 118,
+    "record_start": 429,
+    "record_end": 472
+  },
+  {
+    "intent": "explanation_request",
+    "domain": "technology",
+    "scenarios": 10,
+    "scenario_start": 119,
+    "scenario_end": 128,
+    "record_start": 473,
+    "record_end": 512
+  },
+  {
+    "intent": "explanation_request",
+    "domain": "education",
+    "scenarios": 12,
+    "scenario_start": 129,
+    "scenario_end": 140,
+    "record_start": 513,
+    "record_end": 560
+  },
+  {
+    "intent": "explanation_request",
+    "domain": "daily_life",
+    "scenarios": 11,
+    "scenario_start": 141,
+    "scenario_end": 151,
+    "record_start": 561,
+    "record_end": 604
+  },
+  {
+    "intent": "explanation_request",
+    "domain": "finance",
+    "scenarios": 12,
+    "scenario_start": 152,
+    "scenario_end": 163,
+    "record_start": 605,
+    "record_end": 652
+  },
+  {
+    "intent": "explanation_request",
+    "domain": "shopping",
+    "scenarios": 11,
+    "scenario_start": 164,
+    "scenario_end": 174,
+    "record_start": 653,
+    "record_end": 696
+  },
+  {
+    "intent": "explanation_request",
+    "domain": "travel",
+    "scenarios": 12,
+    "scenario_start": 175,
+    "scenario_end": 186,
+    "record_start": 697,
+    "record_end": 744
+  },
+  {
+    "intent": "recommendation_request",
+    "domain": "technology",
+    "scenarios": 12,
+    "scenario_start": 187,
+    "scenario_end": 198,
+    "record_start": 745,
+    "record_end": 792
+  },
+  {
+    "intent": "recommendation_request",
+    "domain": "education",
+    "scenarios": 11,
+    "scenario_start": 199,
+    "scenario_end": 209,
+    "record_start": 793,
+    "record_end": 836
+  },
+  {
+    "intent": "recommendation_request",
+    "domain": "daily_life",
+    "scenarios": 12,
+    "scenario_start": 210,
+    "scenario_end": 221,
+    "record_start": 837,
+    "record_end": 884
+  },
+  {
+    "intent": "recommendation_request",
+    "domain": "finance",
+    "scenarios": 11,
+    "scenario_start": 222,
+    "scenario_end": 232,
+    "record_start": 885,
+    "record_end": 928
+  },
+  {
+    "intent": "recommendation_request",
+    "domain": "shopping",
+    "scenarios": 12,
+    "scenario_start": 233,
+    "scenario_end": 244,
+    "record_start": 929,
+    "record_end": 976
+  },
+  {
+    "intent": "recommendation_request",
+    "domain": "travel",
+    "scenarios": 11,
+    "scenario_start": 245,
+    "scenario_end": 255,
+    "record_start": 977,
+    "record_end": 1020
+  },
+  {
+    "intent": "comparison_request",
+    "domain": "technology",
+    "scenarios": 11,
+    "scenario_start": 256,
+    "scenario_end": 266,
+    "record_start": 1021,
+    "record_end": 1064
+  },
+  {
+    "intent": "comparison_request",
+    "domain": "education",
+    "scenarios": 12,
+    "scenario_start": 267,
+    "scenario_end": 278,
+    "record_start": 1065,
+    "record_end": 1112
+  },
+  {
+    "intent": "comparison_request",
+    "domain": "daily_life",
+    "scenarios": 11,
+    "scenario_start": 279,
+    "scenario_end": 289,
+    "record_start": 1113,
+    "record_end": 1156
+  },
+  {
+    "intent": "comparison_request",
+    "domain": "finance",
+    "scenarios": 12,
+    "scenario_start": 290,
+    "scenario_end": 301,
+    "record_start": 1157,
+    "record_end": 1204
+  },
+  {
+    "intent": "comparison_request",
+    "domain": "shopping",
+    "scenarios": 11,
+    "scenario_start": 302,
+    "scenario_end": 312,
+    "record_start": 1205,
+    "record_end": 1248
+  },
+  {
+    "intent": "comparison_request",
+    "domain": "travel",
+    "scenarios": 12,
+    "scenario_start": 313,
+    "scenario_end": 324,
+    "record_start": 1249,
+    "record_end": 1296
+  },
+  {
+    "intent": "help_request",
+    "domain": "technology",
+    "scenarios": 12,
+    "scenario_start": 325,
+    "scenario_end": 336,
+    "record_start": 1297,
+    "record_end": 1344
+  },
+  {
+    "intent": "help_request",
+    "domain": "education",
+    "scenarios": 11,
+    "scenario_start": 337,
+    "scenario_end": 347,
+    "record_start": 1345,
+    "record_end": 1388
+  },
+  {
+    "intent": "help_request",
+    "domain": "daily_life",
+    "scenarios": 12,
+    "scenario_start": 348,
+    "scenario_end": 359,
+    "record_start": 1389,
+    "record_end": 1436
+  },
+  {
+    "intent": "help_request",
+    "domain": "finance",
+    "scenarios": 11,
+    "scenario_start": 360,
+    "scenario_end": 370,
+    "record_start": 1437,
+    "record_end": 1480
+  },
+  {
+    "intent": "help_request",
+    "domain": "shopping",
+    "scenarios": 12,
+    "scenario_start": 371,
+    "scenario_end": 382,
+    "record_start": 1481,
+    "record_end": 1528
+  },
+  {
+    "intent": "help_request",
+    "domain": "travel",
+    "scenarios": 11,
+    "scenario_start": 383,
+    "scenario_end": 393,
+    "record_start": 1529,
+    "record_end": 1572
+  },
+  {
+    "intent": "complaint",
+    "domain": "technology",
+    "scenarios": 11,
+    "scenario_start": 394,
+    "scenario_end": 404,
+    "record_start": 1573,
+    "record_end": 1616
+  },
+  {
+    "intent": "complaint",
+    "domain": "education",
+    "scenarios": 12,
+    "scenario_start": 405,
+    "scenario_end": 416,
+    "record_start": 1617,
+    "record_end": 1664
+  },
+  {
+    "intent": "complaint",
+    "domain": "daily_life",
+    "scenarios": 11,
+    "scenario_start": 417,
+    "scenario_end": 427,
+    "record_start": 1665,
+    "record_end": 1708
+  },
+  {
+    "intent": "complaint",
+    "domain": "finance",
+    "scenarios": 12,
+    "scenario_start": 428,
+    "scenario_end": 439,
+    "record_start": 1709,
+    "record_end": 1756
+  },
+  {
+    "intent": "complaint",
+    "domain": "shopping",
+    "scenarios": 11,
+    "scenario_start": 440,
+    "scenario_end": 450,
+    "record_start": 1757,
+    "record_end": 1800
+  },
+  {
+    "intent": "complaint",
+    "domain": "travel",
+    "scenarios": 12,
+    "scenario_start": 451,
+    "scenario_end": 462,
+    "record_start": 1801,
+    "record_end": 1848
+  },
+  {
+    "intent": "opinion_expression",
+    "domain": "technology",
+    "scenarios": 12,
+    "scenario_start": 463,
+    "scenario_end": 474,
+    "record_start": 1849,
+    "record_end": 1896
+  },
+  {
+    "intent": "opinion_expression",
+    "domain": "education",
+    "scenarios": 11,
+    "scenario_start": 475,
+    "scenario_end": 485,
+    "record_start": 1897,
+    "record_end": 1940
+  },
+  {
+    "intent": "opinion_expression",
+    "domain": "daily_life",
+    "scenarios": 12,
+    "scenario_start": 486,
+    "scenario_end": 497,
+    "record_start": 1941,
+    "record_end": 1988
+  },
+  {
+    "intent": "opinion_expression",
+    "domain": "finance",
+    "scenarios": 11,
+    "scenario_start": 498,
+    "scenario_end": 508,
+    "record_start": 1989,
+    "record_end": 2032
+  },
+  {
+    "intent": "opinion_expression",
+    "domain": "shopping",
+    "scenarios": 12,
+    "scenario_start": 509,
+    "scenario_end": 520,
+    "record_start": 2033,
+    "record_end": 2080
+  },
+  {
+    "intent": "opinion_expression",
+    "domain": "travel",
+    "scenarios": 11,
+    "scenario_start": 521,
+    "scenario_end": 531,
+    "record_start": 2081,
+    "record_end": 2124
+  },
+  {
+    "intent": "definition_request",
+    "domain": "technology",
+    "scenarios": 11,
+    "scenario_start": 532,
+    "scenario_end": 542,
+    "record_start": 2125,
+    "record_end": 2168
+  },
+  {
+    "intent": "definition_request",
+    "domain": "education",
+    "scenarios": 12,
+    "scenario_start": 543,
+    "scenario_end": 554,
+    "record_start": 2169,
+    "record_end": 2216
+  },
+  {
+    "intent": "definition_request",
+    "domain": "daily_life",
+    "scenarios": 11,
+    "scenario_start": 555,
+    "scenario_end": 565,
+    "record_start": 2217,
+    "record_end": 2260
+  },
+  {
+    "intent": "definition_request",
+    "domain": "finance",
+    "scenarios": 12,
+    "scenario_start": 566,
+    "scenario_end": 577,
+    "record_start": 2261,
+    "record_end": 2308
+  },
+  {
+    "intent": "definition_request",
+    "domain": "shopping",
+    "scenarios": 11,
+    "scenario_start": 578,
+    "scenario_end": 588,
+    "record_start": 2309,
+    "record_end": 2352
+  },
+  {
+    "intent": "definition_request",
+    "domain": "travel",
+    "scenarios": 12,
+    "scenario_start": 589,
+    "scenario_end": 600,
+    "record_start": 2353,
+    "record_end": 2400
+  }
+]

@@ -1,9 +1,11 @@
 # Evaluating Linguistic Robustness in Burmese NLP: A Synthetic Benchmark for Code-Switching and Orthographic Variation
 
 > **Draft status (2026-12-25):** Working paper draft. Dataset construction, validation,
-> machine-review, single-reviewer human verification, and proof-of-concept baseline
-> results are actual pipeline outputs. An independent human-written test set has not
-> yet been collected, so no real-world generalization (RQ4) claim is made.
+> machine-review, single-reviewer human verification of the PoC subset, and PoC baseline
+> results are actual pipeline outputs. The full 2,400-record dataset is generated,
+> validated, machine-reviewed (2,200 `machine_reviewed`, 200 `human_verified` PoC
+> records), and split; human verification of the 2,200 new records and an independently
+> human-written test set remain pending. No real-world generalization (RQ4) claim is made.
 
 ## Abstract
 
@@ -14,17 +16,19 @@ synthetic benchmark design for Burmese intent classification across four primary
 variations (Standard, Conversational, Burmese-English code-switched, and Informal) and
 six domains. The benchmark uses eight intent categories, links equivalent variants via
 semantic group IDs, enforces stratified group-based splits to prevent scenario leakage,
-and includes a reproducible generation, validation, and evaluation pipeline. A
-proof-of-concept candidate set of 200 synthetic records (50 scenarios) passed structural
-and Unicode validation, normalized deduplication, independent machine review, and
-single-reviewer human verification (project owner; no second reviewer or inter-annotator
-agreement available). On the 32-record grouped
-test split, training with all four variations (E3) improved test macro F1 over
-standard-only training (E2) for XLM-RoBERTa (0.266 vs 0.029) and mBERT (0.351 vs 0.156)
+and includes a reproducible generation, validation, and evaluation pipeline. The full
+candidate set contains 2,400 synthetic records (600 scenarios; 300 records per intent,
+600 per variation, 400 per domain) that passed structural/Unicode validation, normalized
+deduplication, and independent machine review; the original 200-record PoC subset was
+additionally human-verified by the project owner as a single reviewer (no second
+reviewer or inter-annotator agreement available), while the 2,200 new records remain
+`machine_reviewed` pending human verification. On the grouped synthetic test split
+(n=352), training with all four variations (E3) achieved macro F1 of 0.931 for
+XLM-RoBERTa and 0.865 for mBERT, versus 0.033 and 0.247 for standard-only training (E2)
 in single-seed CPU runs, with paired-bootstrap confidence intervals excluding zero.
-These are preliminary, small-sample results; human verification, an independent
-human-written test set, multiple seeds, and instruction-tuned baselines remain future
-work.
+These are synthetic-only in-distribution results; human verification of the new records,
+an independent human-written test set, multiple seeds, and instruction-tuned baselines
+remain future work.
 
 ## 1. Introduction
 
@@ -83,15 +87,20 @@ Ambiguous label boundaries (e.g., `information_request` vs `explanation_request`
 `definition_request`, and `complaint` vs `opinion_expression`) are governed by
 `research/annotation_guidelines.md`.
 
-### 3.2 Proof-of-concept generation
+### 3.2 Generation
 
-The proof of concept targeted 50 semantic scenarios distributed across all intent and
-domain categories, with four stylistic variants per scenario (200 candidate records).
-Generation was performed in parallel batches, with each batch validated for schema,
-Unicode, duplicate text, and semantic-group completeness. All 200 candidate records
-passed structural/Unicode validation and normalization deduplication; all 50 semantic
-groups contain exactly one record for each variation. These are synthetic candidates
-pending human verification; they are not a final published dataset.
+The proof of concept targeted 50 semantic scenarios (200 records); after single-reviewer
+human verification it was scaled to the full target of 600 scenarios / 2,400 records.
+The full dataset is balanced: 300 records per intent (75 scenarios × 4 variations), 600
+records per variation, and 400 records per domain (100 scenarios × 4). Generation used
+48 parallel intent×domain cell batches (plus the original 8 PoC batches) with each batch
+validated for schema, Unicode, duplicate text, and semantic-group completeness. Across
+all 600 semantic groups, every group contains exactly one standard, conversational,
+code-switched, and informal variant. All 2,400 records passed structural/Unicode
+validation and normalization deduplication. Machine review initially flagged 49 records
+(16 in the PoC + 33 in the full cells), all of which were repaired and re-reviewed.
+Human verification covers the 200-record PoC subset; the 2,200 new records remain
+`machine_reviewed` pending human verification.
 
 ### 3.3 Validation and review pipeline
 
@@ -146,77 +155,91 @@ Results below come from actual validation, review, and evaluation artifacts
 (`data/validated/`, `experiments/poc_baselines/`). They are preliminary proof-of-concept
 results, not a full-scale benchmark.
 
-### 5.1 Proof-of-concept validation results
+### 5.1 Dataset validation results
 
-Actual pipeline output for the initial 50-scenario candidate set:
-- Raw candidate records: 200
-- Structurally/Unicode-valid records: 200
-- Duplicate records removed: 0
-- Semantic groups: 50 (all complete, 4 variations each)
-- Records per variation: 50 standard, 50 conversational, 50 code-switched, 50 informal
-- Machine review: 200 `machine_reviewed`; 16 initial flags repaired and re-reviewed
-- Human verification: 200 `human_verified` by project owner as single reviewer (no
-  second reviewer / inter-annotator agreement)
+Actual pipeline output for the full 600-scenario / 2,400-record dataset:
+- Raw candidate records: 2,400
+- Structurally/Unicode-valid records: 2,400 (0 rejected, 0 warnings)
+- Duplicate records removed (exact + normalized): 0
+- Semantic groups: 600 (all complete, 4 variations each)
+- Per variation: 600 standard, 600 conversational, 600 code-switched, 600 informal
+- Per intent: 300 each across 8 intents; per domain: 400 each across 6 domains
+- Machine review: 2,200 new records `machine_reviewed` (33 initial flags repaired and
+  re-reviewed); PoC subset already human-verified
+- Human verification: 200 `human_verified` (PoC subset, project owner, single reviewer);
+  2,200 `machine_reviewed` pending human verification
+- Grouped stratified split: 1,696 train / 352 validation / 352 test records (424 / 88 /
+  88 scenarios), balanced across all 8 intents and 4 variations in every split
 
 ### 5.2 Model results
 
-Proof-of-concept baseline runs used the grouped stratified split: 136 training records
-(34 scenarios), 32 validation records (8 scenarios), and 32 test records (8 scenarios;
-one scenario per intent, two per variation). Runs used seed 42, 3 epochs, max length 96,
-batch size 8, CPU training, and single seed. Metrics below are computed from actual test
-predictions (`experiments/poc_baselines/summary.json`).
+**Full-dataset runs** used the grouped stratified split (1,696 train / 352 validation /
+352 test records; 424 / 88 / 88 scenarios; all 8 intents and 4 variations in each
+split). Settings: seed 42, 1 epoch, max length 64, batch size 16, CPU training, single
+seed. Metrics below are computed from actual test predictions
+(`experiments/full_baselines/summary.json`).
 
-**Overall test results (n = 32):**
+**Overall full test results (n = 352):**
 
 | Model | Condition | Accuracy | Macro precision | Macro recall | Macro F1 | Macro F1 95% bootstrap CI |
 |---|---|---:|---:|---:|---:|---|
-| XLM-RoBERTa-base | E2 standard only | 0.1250 | 0.0161 | 0.1250 | 0.0286 | [0.008, 0.050] |
-| XLM-RoBERTa-base | E3 all variations | 0.3750 | 0.2913 | 0.3750 | 0.2658 | [0.150, 0.357] |
-| mBERT | E2 standard only | 0.2500 | 0.1955 | 0.2500 | 0.1561 | [0.062, 0.236] |
-| mBERT | E3 all variations | 0.4375 | 0.3289 | 0.4375 | 0.3514 | [0.232, 0.457] |
+| XLM-RoBERTa-base | E2 standard only | 0.1278 | 0.0574 | 0.1278 | 0.0333 | [0.023, 0.046] |
+| XLM-RoBERTa-base | E3 all variations | 0.9318 | 0.9408 | 0.9318 | 0.9305 | [0.902, 0.953] |
+| mBERT | E2 standard only | 0.3153 | 0.3581 | 0.3153 | 0.2474 | [0.207, 0.286] |
+| mBERT | E3 all variations | 0.8693 | 0.8730 | 0.8693 | 0.8654 | [0.829, 0.899] |
 
-**Per-variation macro F1:**
+**Per-variation macro F1 (full test set, 88 records per variation):**
 
 | Model | Condition | Standard | Conversational | Code-switched | Informal |
 |---|---|---:|---:|---:|---:|
-| XLM-RoBERTa-base | E2 standard only | 0.0278 | 0.0278 | 0.0312 | 0.0278 |
-| XLM-RoBERTa-base | E3 all variations | 0.2167 | 0.2500 | 0.1667 | 0.3958 |
-| mBERT | E2 standard only | 0.2583 | 0.1190 | 0.0625 | 0.1000 |
-| mBERT | E3 all variations | 0.2583 | 0.3833 | 0.2500 | 0.3750 |
+| XLM-RoBERTa-base | E2 standard only | 0.0489 | 0.0278 | 0.0281 | 0.0281 |
+| XLM-RoBERTa-base | E3 all variations | 0.9073 | 0.9162 | 0.9424 | 0.9564 |
+| mBERT | E2 standard only | 0.3560 | 0.2454 | 0.1443 | 0.1759 |
+| mBERT | E3 all variations | 0.7418 | 0.8840 | 0.9658 | 0.8629 |
 
-**Paired bootstrap difference (E3 − E2 macro F1, 1000 resamples):**
+**Paired bootstrap difference (E3 − E2 macro F1, 1000 resamples, full test set):**
 
 | Model | Point difference | 95% CI | Probability E3 better |
 |---|---:|---|---:|
-| XLM-RoBERTa-base | +0.2372 | [0.1288, 0.3384] | 1.000 |
-| mBERT | +0.1953 | [0.0387, 0.3479] | 0.993 |
+| XLM-RoBERTa-base | +0.8972 | [0.8658, 0.9258] | 1.000 |
+| mBERT | +0.6180 | [0.5641, 0.6720] | 1.000 |
+
+**PoC pilot results** (n = 32 test; seed 42; 3 epochs; max length 96; CPU; stored in
+`experiments/poc_baselines/`) showed the same direction: XLM-R E2 0.0286 vs E3 0.2658
+macro F1; mBERT E2 0.1561 vs E3 0.3514 macro F1.
 
 ### 5.3 Human evaluation results
 
-Single-reviewer human verification of the synthetic PoC was completed: the project owner
-checked all 200 records and accepted them (`human_verified`, logged in
+Single-reviewer human verification of the 200-record PoC subset was completed: the
+project owner checked all 200 records and accepted them (`human_verified`, logged in
 `metadata/human_review_log.json`). Per-field rubric ratings were not separately recorded,
 and no second reviewer or Cohen's kappa is available; no inter-annotator agreement is
-reported. Evaluation on an independently human-written test set is still pending.
+reported. The remaining 2,200 full-dataset records are `machine_reviewed` pending human
+verification. Evaluation on an independently human-written test set is still pending.
 
 ## 6. Discussion
 
-**RQ1 (accuracy across variations):** Preliminary results on the 32-record synthetic
-test split show low absolute performance, consistent with the tiny training set (34
-scenarios / 136 records), CPU training for 3 epochs, and a single seed. E3 improves over
-E2 for both encoders, but absolute macro F1 remains modest (0.266 XLM-R, 0.351 mBERT).
+**RQ1 (accuracy across variations):** On the synthetic held-out full test split (n=352),
+E3 (all variations) achieved high in-distribution accuracy/macro F1 for XLM-R
+(0.9318 accuracy; 0.9305 macro F1) and mBERT (0.8693 accuracy; 0.8654 macro F1), whereas
+E2 (standard-only training) performed much worse overall (XLM-R 0.0333 macro F1; mBERT
+0.2474 macro F1). The high E3 scores are synthetic-only, single-seed results and likely
+benefit from shared generation distribution/templates; they do not establish real-world
+accuracy.
 
-**RQ2 (which variation causes the largest drop):** Under E3, code-switched Burmese had
-the lowest macro F1 for both models (XLM-R 0.1667; mBERT 0.2500), though with only 8
-test records per variation these differences are noisy and should be treated as
-hypotheses rather than established findings. Under mBERT E2, code-switched was also the
-weakest variation (0.0625).
+**RQ2 (which variation causes the largest drop):** Under E2, code-switched and informal
+variations were weakest for mBERT (0.1443 and 0.1759 macro F1 vs 0.3560 standard); XLM-R
+E2 was near chance across all variations. Under E3, per-variation differences were small
+and did not consistently single out code-switching (XLM-R worst: standard 0.9073; mBERT
+worst: standard 0.7418, with code-switched highest at 0.9658). These patterns are likely
+affected by the synthetic generation/template distribution and must not be interpreted
+as intrinsic linguistic difficulty without human-written evaluation.
 
-**RQ3 (synthetic data for robustness):** E3 (all variations) improved macro F1 over E2
-(standard only) for both encoders, with paired-bootstrap intervals excluding zero in
-these single-seed runs. Because the test set is small, the seed is single, and all
-records are synthetic and machine-reviewed only, this is a preliminary signal rather
-than a confirmed robustness improvement.
+**RQ3 (synthetic data for robustness):** E3 improved macro F1 over E2 for both encoders
+with large paired-bootstrap intervals excluding zero (XLM-R +0.8972; mBERT +0.6180).
+This demonstrates that variation-aware synthetic training is necessary to handle
+variations within this synthetic benchmark, but it is an in-distribution result on
+synthetic data and does not yet establish robustness to independently written Burmese.
 
 **RQ4 (generalization to human-written data):** Not tested. The independent
 human-written test set has not been collected, so no real-world robustness claim is
@@ -225,22 +248,26 @@ made.
 ## 7. Limitations
 
 - Synthetic data does not represent all Myanmar speakers or regional Burmese varieties.
-- Proof-of-concept records are synthetic and were human-verified by a single reviewer
-  (project owner); no independent second reviewer or inter-annotator agreement exists.
+- Human verification currently covers only the 200-record PoC subset and was performed
+  by a single reviewer (project owner); no independent second reviewer or
+  inter-annotator agreement exists. The 2,200 new records are `machine_reviewed` only.
 - Machine review was performed by separate subagent sessions of the same model family,
   not an independently trained reviewer model, and is assistive only.
 - The independent human-written evaluation set has not yet been collected.
-- Baseline experiments are preliminary: 32 test records, 136 training records, single
-  seed (42), 3 epochs, max length 96, CPU training, and no instruction-tuned baseline.
+- Full-dataset baselines are preliminary and CPU-limited: single seed (42), 1 epoch,
+  max length 64, batch size 16, no instruction-tuned baseline. The high synthetic E3
+  scores likely reflect same-pipeline synthetic distribution overlap rather than
+  real-world generalization.
 - Unicode corruption and normalization differences are intentionally kept separate from
   natural writing-style variation.
 
 ## 8. Conclusion
 
 The current artifact provides a documented research gap, annotation guidelines, taxonomy,
-a reproducible generation/validation/evaluation pipeline, a validated and
-human-verified (single reviewer) 200-record proof-of-concept candidate set, and
-preliminary baseline results. Before publication or claims of real-world robustness, the
-human-written test set requires independent collection, the baseline experiments should
-be repeated across multiple seeds and additional model families, and the dataset should
-be scaled beyond the PoC with independent second-reviewer checks on a subset.
+a reproducible generation/validation/evaluation pipeline, a validated 2,400-record
+synthetic benchmark (600 complete scenarios; 200 human-verified PoC records + 2,200
+machine-reviewed records), grouped stratified splits, release artifacts, and full-data
+XLM-R/mBERT baseline results. Before publication or claims of real-world robustness, the
+2,200 machine-reviewed records require human verification, the independent human-written
+test set must be collected, and experiments should be repeated across multiple seeds
+and instruction-tuned models.

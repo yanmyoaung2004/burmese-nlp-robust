@@ -48,6 +48,12 @@ def main() -> int:
     )
     parser.add_argument("--reviewer-model", default="unspecified-reviewer")
     parser.add_argument("--min-confidence", type=float, default=0.5)
+    parser.add_argument(
+        "--preserve-human-verified",
+        action=argparse.BooleanOptionalAction,
+        default=True,
+        help="Keep existing human_verified records unchanged (default: true)",
+    )
     args = parser.parse_args()
 
     records = [DatasetExample.model_validate(item) for item in load_jsonl(args.validated)]
@@ -70,6 +76,9 @@ def main() -> int:
     accepted = 0
     rejected = 0
     for record in records:
+        if args.preserve_human_verified and record.review_status == "human_verified":
+            updated_records.append(record.model_dump())
+            continue
         review = reviews.get(record.id)
         if review is None:
             missing_review.append(record.id)

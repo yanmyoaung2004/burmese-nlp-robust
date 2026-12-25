@@ -62,6 +62,17 @@ def main() -> int:
     initial_flags = sum(int(b.get("initial_review_flags", 0)) for b in batches)
     repaired_batches = sum(1 for b in batches if int(b.get("repair_rounds", 0)) > 0)
 
+    validation_section = validation.get("validation") or validation.get("new_validation", {})
+    base_count = int(validation.get("base_count", 0))
+    raw_count = validation.get("raw_count")
+    if raw_count is None:
+        raw_count = base_count + int(validation.get("new_raw_count", 0))
+    accepted_count = validation_section.get("accepted_count")
+    if accepted_count is not None and base_count:
+        accepted_count = int(accepted_count) + base_count
+    if accepted_count is None:
+        accepted_count = validation.get("validated_count")
+
     report = {
         "source_artifacts": {
             "validation_report": str(args.validation_report),
@@ -75,10 +86,10 @@ def main() -> int:
             "batches_with_repairs": repaired_batches,
         },
         "validation": {
-            "raw_count": validation.get("raw_count"),
-            "accepted_count": validation.get("validation", {}).get("accepted_count"),
-            "rejected_count": validation.get("validation", {}).get("rejected_count"),
-            "warning_count": validation.get("validation", {}).get("warning_count"),
+            "raw_count": raw_count,
+            "accepted_count": accepted_count,
+            "rejected_count": validation_section.get("rejected_count"),
+            "warning_count": validation_section.get("warning_count"),
             "dedupe_kept": validation.get("deduplication", {}).get("kept_count"),
             "dedupe_dropped": validation.get("deduplication", {}).get("dropped_count"),
             "semantic_group_count": validation.get("semantic_group_count"),
@@ -120,7 +131,8 @@ def main() -> int:
         "limitations": [
             "Machine review was assistive only; final human_verified status comes from the human-review log.",
             "The machine reviewer used separate subagent sessions of the same model family, not an independently trained reviewer model.",
-            "Human verification was performed by a single reviewer; no independent second reviewer or Cohen's kappa is available.",
+            "Human verification was performed by a single reviewer on the PoC subset; no independent second reviewer or Cohen's kappa is available.",
+            "Records still marked machine_reviewed require human verification before publication.",
             "An independently human-written test set remains required before real-world generalization (RQ4) claims.",
         ],
     }
@@ -131,9 +143,9 @@ def main() -> int:
     )
 
     lines = [
-        "# Quality Report — PoC Candidate Dataset",
+        "# Quality Report — Dataset",
         "",
-        "Generated from actual pipeline artifacts on 2026-12-25. All counts below are",
+        "Generated from actual pipeline artifacts. All counts below are",
         "computed from validation/review outputs; no statistics are estimated.",
         "",
         "## Generation",
@@ -178,7 +190,7 @@ def main() -> int:
             f"- Timestamp: {human['timestamp']}",
             f"- Decision: {human['decision']}",
             f"- Records updated: {human['record_count']}",
-            f"- Final status counts: {json.dumps(human['status_counts'], ensure_ascii=False)}",
+            f"- Final status counts: {json.dumps(report['review']['status_counts'], ensure_ascii=False)}",
             f"- Per-field rubric ratings recorded: {human['per_field_rubric_ratings_recorded']}",
             f"- Second reviewer / inter-annotator agreement: {human['second_reviewer_or_inter_annotator_agreement']}",
             "",

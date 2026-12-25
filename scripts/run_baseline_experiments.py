@@ -139,7 +139,7 @@ def main() -> int:
             )
 
     # Render per-model comparison tables from actual metrics only.
-    lines = ["# PoC Baseline Experiment Summary", ""]
+    lines = ["# Baseline Experiment Summary", ""]
     lines.append(f"Seed: {args.seed}; epochs: {args.epochs}; max_length: {args.max_length}")
     lines.append("")
     for condition in args.conditions:

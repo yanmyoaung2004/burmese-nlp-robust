@@ -6,14 +6,15 @@ Research project investigating how multilingual NLP models classify Burmese user
 across Standard, Conversational, Code-switched, and Informal writing styles, and whether
 synthetic variation-aware training improves robustness on independently written Burmese.
 
-> **Status:** Proof-of-concept stage complete. The research foundation, dataset design,
-> generation/validation/evaluation pipeline, a 200-record synthetic candidate set
-> (50 scenarios; all 200 `human_verified` by the project owner as single reviewer),
-> grouped splits, release artifacts, and preliminary XLM-R/mBERT baselines are done.
-> No independent second reviewer / inter-annotator agreement exists, and an independent
+> **Status:** Full-scale synthetic candidate dataset generated (600 scenarios / 2,400
+> records: 300 per intent, 600 per variation, 400 per domain), validated (2,400/2,400),
+> machine-reviewed, and split into grouped stratified 1,696 / 352 / 352 train/validation/
+> test sets. The 200-record PoC subset is `human_verified` by the project owner as single
+> reviewer; the 2,200 new records are `machine_reviewed` pending human verification. No
+> independent second reviewer / inter-annotator agreement exists, and an independent
 > human-written test set is still pending. See `plan.md` for the full execution plan and
 > `research/` for literature review, research gap, methodology, annotation guidelines,
-> quality report, and draft paper.
+> quality reports, and draft paper.
 
 ## Project outputs
 
@@ -65,32 +66,41 @@ pip install -r requirements.txt
 Copy-Item .env.example .env  # fill in provider credentials
 ```
 
-## Proof-of-concept artifacts
+## Dataset artifacts
 
-- `data/validated/poc_validated.jsonl` — 200 schema/Unicode-valid candidates
-- `data/validated/poc_reviewed.jsonl` — 200 `machine_reviewed` records (machine-review history)
-- `data/validated/poc_human_verified.jsonl` — 200 `human_verified` records (final status)
-- `data/validated/{validation_report,review_report,quality_report}.json`
-- `metadata/human_review_log.json` — single-reviewer human verification log
-- `data/final/{train,validation,test}.jsonl` — grouped stratified splits (136/32/32)
-- `data/release/{train,validation,test}.parquet` — Hugging Face-ready splits
-- `metadata/{labels,domains,variations,generation_metadata,release_summary}.json*`
-- `research/quality_report.md`, `research/report_draft.md`,
+- `data/validated/full_validated.jsonl` — 2,400 schema/Unicode-valid records (600 scenarios)
+- `data/validated/full_reviewed.jsonl` — 2,400 records: 200 `human_verified` PoC subset + 2,200 `machine_reviewed`
+- `data/validated/full_validation_report.json`, `full_review_report.json`, `full_quality_report.json`
+- `data/validated/poc_human_verified.jsonl` — 200 `human_verified` PoC records
+- `data/validated/{validation_report,review_report,quality_report}.json` — PoC reports
+- `metadata/human_review_log.json` — single-reviewer human verification log (PoC subset)
+- `metadata/generation_metadata.jsonl` — 56 generation batches (8 PoC + 48 full cells)
+- `data/final/{train,validation,test}.jsonl` — grouped stratified splits (1,696 / 352 / 352)
+- `data/release/{train,validation,test}.parquet` — Hugging Face-ready splits (2,400 total)
+- `metadata/{labels,domains,variations,release_summary}.json`
+- `research/full_quality_report.md`, `research/quality_report.md`, `research/report_draft.md`,
   `research/human_review_sheet.csv` (blank review sheet for human annotators)
-- `experiments/poc_baselines/` — baseline summaries, predictions, evaluation reports
+- `experiments/poc_baselines/` — PoC baseline summaries, predictions, evaluation reports
+- `experiments/full_baselines/` — full-dataset baseline runs (if completed)
 
-### Preliminary PoC baseline results (test n = 32; seed 42; CPU; 3 epochs)
+### Full-dataset baseline results (test n = 352; seed 42; CPU; 1 epoch; max_length 64)
 
 | Model | Condition | Test accuracy | Test macro F1 | Macro F1 95% bootstrap CI |
 |---|---|---:|---:|---|
-| XLM-RoBERTa-base | E2 standard only | 0.1250 | 0.0286 | [0.008, 0.050] |
-| XLM-RoBERTa-base | E3 all variations | 0.3750 | 0.2658 | [0.150, 0.357] |
-| mBERT | E2 standard only | 0.2500 | 0.1561 | [0.062, 0.236] |
-| mBERT | E3 all variations | 0.4375 | 0.3514 | [0.232, 0.457] |
+| XLM-RoBERTa-base | E2 standard only | 0.1278 | 0.0333 | [0.023, 0.046] |
+| XLM-RoBERTa-base | E3 all variations | 0.9318 | 0.9305 | [0.902, 0.953] |
+| mBERT | E2 standard only | 0.3153 | 0.2474 | [0.207, 0.286] |
+| mBERT | E3 all variations | 0.8693 | 0.8654 | [0.829, 0.899] |
 
-Paired bootstrap E3−E2 macro F1: XLM-R +0.2372 [0.1288, 0.3384]; mBERT +0.1953
-[0.0387, 0.3479]. These are single-seed, small-sample, machine-reviewed-only results;
-they are preliminary and do not establish real-world robustness (RQ4 untested).
+Per-variation macro F1 (E3): XLM-R standard 0.9073, conversational 0.9162,
+code-switched 0.9424, informal 0.9564; mBERT standard 0.7418, conversational 0.8840,
+code-switched 0.9658, informal 0.8629. Paired bootstrap E3−E2 macro F1: XLM-R +0.8972
+[0.8658, 0.9258]; mBERT +0.6180 [0.5641, 0.6720]. PoC pilot results (n=32) are in
+`experiments/poc_baselines/`.
+
+These are synthetic-only, single-seed, in-distribution results and likely optimistic;
+they do not establish real-world robustness (RQ4 untested; 2,200 records are
+`machine_reviewed` pending human verification).
 
 ## Pipeline commands
 

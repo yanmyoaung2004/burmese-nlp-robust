@@ -1,0 +1,130 @@
+{
+  "part_files": {
+    "cell_01.jsonl": 48,
+    "cell_02.jsonl": 40,
+    "cell_03.jsonl": 48,
+    "cell_04.jsonl": 44,
+    "cell_05.jsonl": 48,
+    "cell_06.jsonl": 44,
+    "cell_07.jsonl": 40,
+    "cell_08.jsonl": 48,
+    "cell_09.jsonl": 44,
+    "cell_10.jsonl": 48,
+    "cell_11.jsonl": 44,
+    "cell_12.jsonl": 48,
+    "cell_13.jsonl": 48,
+    "cell_14.jsonl": 44,
+    "cell_15.jsonl": 48,
+    "cell_16.jsonl": 44,
+    "cell_17.jsonl": 48,
+    "cell_18.jsonl": 44,
+    "cell_19.jsonl": 44,
+    "cell_20.jsonl": 48,
+    "cell_21.jsonl": 44,
+    "cell_22.jsonl": 48,
+    "cell_23.jsonl": 44,
+    "cell_24.jsonl": 48,
+    "cell_25.jsonl": 48,
+    "cell_26.jsonl": 44,
+    "cell_27.jsonl": 48,
+    "cell_28.jsonl": 44,
+    "cell_29.jsonl": 48,
+    "cell_30.jsonl": 44,
+    "cell_31.jsonl": 44,
+    "cell_32.jsonl": 48,
+    "cell_33.jsonl": 44,
+    "cell_34.jsonl": 48,
+    "cell_35.jsonl": 44,
+    "cell_36.jsonl": 48,
+    "cell_37.jsonl": 48,
+    "cell_38.jsonl": 44,
+    "cell_39.jsonl": 48,
+    "cell_40.jsonl": 44,
+    "cell_41.jsonl": 48,
+    "cell_42.jsonl": 44,
+    "cell_43.jsonl": 44,
+    "cell_44.jsonl": 48,
+    "cell_45.jsonl": 44,
+    "cell_46.jsonl": 48,
+    "cell_47.jsonl": 44,
+    "cell_48.jsonl": 48
+  },
+  "base_count": 200,
+  "new_raw_count": 2200,
+  "new_validation": {
+    "input_count": 2200,
+    "accepted_count": 2200,
+    "rejected_count": 0,
+    "warning_count": 0,
+    "error_types": {},
+    "accepted_by_intent": {
+      "comparison_request": 276,
+      "complaint": 276,
+      "definition_request": 276,
+      "explanation_request": 272,
+      "help_request": 276,
+      "information_request": 272,
+      "opinion_expression": 276,
+      "recommendation_request": 276
+    },
+    "accepted_by_variation": {
+      "code_switched": 550,
+      "conversational": 550,
+      "informal": 550,
+      "standard": 550
+    },
+    "accepted_by_domain": {
+      "daily_life": 368,
+      "education": 364,
+      "finance": 368,
+      "shopping": 368,
+      "technology": 364,
+      "travel": 368
+    },
+    "accepted_by_review_status": {
+      "pending": 2200
+    },
+    "rejected": [],
+    "warnings": []
+  },
+  "deduplication": {
+    "input_count": 2400,
+    "kept_count": 2400,
+    "dropped_count": 0,
+    "by_reason": {},
+    "dropped": []
+  },
+  "validated_count": 2400,
+  "semantic_group_count": 600,
+  "incomplete_groups": {},
+  "distribution": {
+    "by_intent": {
+      "comparison_request": 300,
+      "complaint": 300,
+      "definition_request": 300,
+      "explanation_request": 300,
+      "help_request": 300,
+      "information_request": 300,
+      "opinion_expression": 300,
+      "recommendation_request": 300
+    },
+    "by_variation": {
+      "code_switched": 600,
+      "conversational": 600,
+      "informal": 600,
+      "standard": 600
+    },
+    "by_domain": {
+      "daily_life": 400,
+      "education": 400,
+      "finance": 400,
+      "shopping": 400,
+      "technology": 400,
+      "travel": 400
+    },
+    "by_review_status": {
+      "human_verified": 200,
+      "pending": 2200
+    }
+  }
+}
