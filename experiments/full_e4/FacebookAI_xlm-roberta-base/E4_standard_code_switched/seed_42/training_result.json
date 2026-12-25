@@ -1,0 +1,31 @@
+{
+  "config": {
+    "model_name": "FacebookAI/xlm-roberta-base",
+    "train_path": "D:\\Projects_And_Learning\\AI\\hf-dataset\\dev\\data\\final\\train.jsonl",
+    "validation_path": "D:\\Projects_And_Learning\\AI\\hf-dataset\\dev\\data\\final\\validation.jsonl",
+    "output_dir": "experiments\\full_e4\\FacebookAI_xlm-roberta-base\\E4_standard_code_switched\\seed_42",
+    "label_field": "intent",
+    "text_field": "text",
+    "variation_filter": "standard,code_switched",
+    "max_length": 64,
+    "learning_rate": 3e-05,
+    "batch_size": 16,
+    "eval_batch_size": 32,
+    "epochs": 1.0,
+    "weight_decay": 0.01,
+    "seed": 42
+  },
+  "validation_metrics": {
+    "eval_loss": 1.6617451906204224,
+    "eval_accuracy": 0.6477272727272727,
+    "eval_macro_f1": 0.5649789990782639,
+    "eval_macro_precision": 0.5276506057655972,
+    "eval_macro_recall": 0.6477272727272727,
+    "eval_runtime": 12.9981,
+    "eval_samples_per_second": 13.54,
+    "eval_steps_per_second": 0.462,
+    "epoch": 1.0
+  },
+  "train_count": 848,
+  "validation_count": 176
+}

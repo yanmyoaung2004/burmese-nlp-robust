@@ -81,8 +81,12 @@ Copy-Item .env.example .env  # fill in provider credentials
 - `metadata/{labels,domains,variations,release_summary}.json`
 - `research/full_quality_report.md`, `research/quality_report.md`, `research/report_draft.md`,
   `research/human_review_sheet.csv` (blank review sheet for human annotators)
+- `research/independent_test_set_guide.md` + `research/independent_test_set_template.csv`
+  — workflow/template for the independent human-written evaluation set (RQ4)
+- `dataset_card.md` + `LICENSE` (CC-BY-4.0) — Hugging Face dataset card and license
 - `experiments/poc_baselines/` — PoC baseline summaries, predictions, evaluation reports
-- `experiments/full_baselines/` — full-dataset baseline runs (if completed)
+- `experiments/full_baselines/` — full-dataset baseline runs (E2/E3)
+- `experiments/full_e4/` — full-dataset E4 (standard + code-switched) runs (if completed)
 
 ### Full-dataset baseline results (test n = 352; seed 42; CPU; 1 epoch; max_length 64)
 
@@ -96,7 +100,12 @@ Copy-Item .env.example .env  # fill in provider credentials
 Per-variation macro F1 (E3): XLM-R standard 0.9073, conversational 0.9162,
 code-switched 0.9424, informal 0.9564; mBERT standard 0.7418, conversational 0.8840,
 code-switched 0.9658, informal 0.8629. Paired bootstrap E3−E2 macro F1: XLM-R +0.8972
-[0.8658, 0.9258]; mBERT +0.6180 [0.5641, 0.6720]. PoC pilot results (n=32) are in
+[0.8658, 0.9258]; mBERT +0.6180 [0.5641, 0.6720].
+
+E4 (standard + code-switched) results: XLM-R accuracy 0.6278, macro F1 0.5543
+(standard 0.6117, conversational 0.5440, code-switched 0.6484, informal 0.3772);
+mBERT accuracy 0.6193, macro F1 0.6108 (standard 0.5844, conversational 0.5189,
+code-switched 0.8544, informal 0.3941). PoC pilot results (n=32) are in
 `experiments/poc_baselines/`.
 
 These are synthetic-only, single-seed, in-distribution results and likely optimistic;
@@ -129,6 +138,28 @@ Verified entrypoints (40 tests passing):
 .venv\Scripts\python.exe scripts\validate_dataset.py <input.jsonl> --output <accepted.jsonl> --report <report.json>
 .venv\Scripts\python.exe scripts\evaluate_predictions.py <preds.jsonl> --output <report.json>
 .venv\Scripts\python.exe scripts\train_classifier.py --model-name <hf-model> --train-path data/final/train.jsonl --validation-path data/final/validation.jsonl --output-dir experiments/<run>
+```
+
+## Independent human-written test set (RQ4)
+
+Follow `research/independent_test_set_guide.md` and fill
+`research/independent_test_set_template.csv`. Then:
+
+```powershell
+.venv\Scripts\python.exe scripts\validate_independent_test.py research\independent_test_set_template.csv --output data\independent_eval\independent_test_validated.jsonl --report data\independent_eval\validation_report.json
+.venv\Scripts\python.exe scripts\apply_human_review.py --input data\independent_eval\independent_test_validated.jsonl --output data\independent_eval\independent_test_human_verified.jsonl --log data\independent_eval\human_review_log.json
+.venv\Scripts\python.exe scripts\run_independent_eval.py data\independent_eval\independent_test_human_verified.jsonl --models experiments\full_baselines\FacebookAI_xlm-roberta-base\E3_all_variations\seed_42\model experiments\full_baselines\google-bert_bert-base-multilingual-cased\E3_all_variations\seed_42\model --output-dir experiments\independent_eval
+```
+
+## Hugging Face publication (private-first)
+
+Requires authentication (`hf auth login` or `HF_TOKEN` in `.env`). After verifying the
+release, publish:
+
+```powershell
+.venv\Scripts\python.exe scripts\publish_hf.py YOUR_USERNAME/burmese-nlp-robust
+# After checking the private repo, publish publicly:
+.venv\Scripts\python.exe scripts\publish_hf.py YOUR_USERNAME/burmese-nlp-robust --public
 ```
 
 ## Human verification status

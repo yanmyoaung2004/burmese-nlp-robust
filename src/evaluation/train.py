@@ -37,9 +37,14 @@ def _filter_records(
     records: list[dict[str, Any]],
     config: TrainingConfig,
 ) -> list[dict[str, Any]]:
+    allowed_variations = None
+    if config.variation_filter:
+        allowed_variations = {
+            item.strip() for item in str(config.variation_filter).split(",") if item.strip()
+        }
     filtered = []
     for record in records:
-        if config.variation_filter and record.get("variation") != config.variation_filter:
+        if allowed_variations and record.get("variation") not in allowed_variations:
             continue
         label = record.get(config.label_field)
         if label not in INTENTS:

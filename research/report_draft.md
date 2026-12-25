@@ -181,8 +181,10 @@ seed. Metrics below are computed from actual test predictions
 |---|---|---:|---:|---:|---:|---|
 | XLM-RoBERTa-base | E2 standard only | 0.1278 | 0.0574 | 0.1278 | 0.0333 | [0.023, 0.046] |
 | XLM-RoBERTa-base | E3 all variations | 0.9318 | 0.9408 | 0.9318 | 0.9305 | [0.902, 0.953] |
+| XLM-RoBERTa-base | E4 standard + code-switched | 0.6278 | 0.6662 | 0.6278 | 0.5543 | [0.514, 0.587] |
 | mBERT | E2 standard only | 0.3153 | 0.3581 | 0.3153 | 0.2474 | [0.207, 0.286] |
 | mBERT | E3 all variations | 0.8693 | 0.8730 | 0.8693 | 0.8654 | [0.829, 0.899] |
+| mBERT | E4 standard + code-switched | 0.6193 | 0.6901 | 0.6193 | 0.6108 | [0.562, 0.656] |
 
 **Per-variation macro F1 (full test set, 88 records per variation):**
 
@@ -190,8 +192,10 @@ seed. Metrics below are computed from actual test predictions
 |---|---|---:|---:|---:|---:|
 | XLM-RoBERTa-base | E2 standard only | 0.0489 | 0.0278 | 0.0281 | 0.0281 |
 | XLM-RoBERTa-base | E3 all variations | 0.9073 | 0.9162 | 0.9424 | 0.9564 |
+| XLM-RoBERTa-base | E4 standard + code-switched | 0.6117 | 0.5440 | 0.6484 | 0.3772 |
 | mBERT | E2 standard only | 0.3560 | 0.2454 | 0.1443 | 0.1759 |
 | mBERT | E3 all variations | 0.7418 | 0.8840 | 0.9658 | 0.8629 |
+| mBERT | E4 standard + code-switched | 0.5844 | 0.5189 | 0.8544 | 0.3941 |
 
 **Paired bootstrap difference (E3 − E2 macro F1, 1000 resamples, full test set):**
 
@@ -226,17 +230,22 @@ accuracy.
 
 **RQ2 (which variation causes the largest drop):** Under E2, code-switched and informal
 variations were weakest for mBERT (0.1443 and 0.1759 macro F1 vs 0.3560 standard); XLM-R
-E2 was near chance across all variations. Under E3, per-variation differences were small
-and did not consistently single out code-switching (XLM-R worst: standard 0.9073; mBERT
-worst: standard 0.7418, with code-switched highest at 0.9658). These patterns are likely
-affected by the synthetic generation/template distribution and must not be interpreted
-as intrinsic linguistic difficulty without human-written evaluation.
+E2 was near chance across all variations. E4 (standard + code-switched) transferred
+strongly to code-switched test examples (XLM-R 0.6484; mBERT 0.8544) but remained weak
+on unseen informal style (XLM-R 0.3772; mBERT 0.3941), showing that variation coverage
+during training matters more than a generic "multilingual" advantage. Under E3, per-
+variation differences were small and did not consistently single out code-switching
+(XLM-R worst: standard 0.9073; mBERT worst: standard 0.7418, with code-switched highest
+at 0.9658). These patterns are likely affected by the synthetic generation/template
+distribution and must not be interpreted as intrinsic linguistic difficulty without
+human-written evaluation.
 
 **RQ3 (synthetic data for robustness):** E3 improved macro F1 over E2 for both encoders
-with large paired-bootstrap intervals excluding zero (XLM-R +0.8972; mBERT +0.6180).
-This demonstrates that variation-aware synthetic training is necessary to handle
-variations within this synthetic benchmark, but it is an in-distribution result on
-synthetic data and does not yet establish robustness to independently written Burmese.
+with large paired-bootstrap intervals excluding zero (XLM-R +0.8972; mBERT +0.6180),
+while E4 was intermediate (XLM-R 0.5543; mBERT 0.6108 macro F1). This demonstrates that
+variation-aware synthetic training is necessary to handle variations within this
+synthetic benchmark, but it is an in-distribution result on synthetic data and does not
+yet establish robustness to independently written Burmese.
 
 **RQ4 (generalization to human-written data):** Not tested. The independent
 human-written test set has not been collected, so no real-world robustness claim is

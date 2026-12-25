@@ -1,0 +1,187 @@
+---
+license: cc-by-4.0
+language:
+- my
+- en
+task_categories:
+- text-classification
+tags:
+- burmese
+- myanmar
+- intent-classification
+- code-switching
+- linguistic-variation
+- synthetic
+- robustness
+pretty_name: BurmeseNLP-Robust
+size_categories:
+- 1K<n<10K
+configs:
+- config_name: default
+  data_files:
+  - split: train
+    path: data/train.parquet
+  - split: validation
+    path: data/validation.parquet
+  - split: test
+    path: data/test.parquet
+---
+
+# BurmeseNLP-Robust
+
+**A Synthetic Benchmark for Burmese Linguistic Variation and NLP Robustness**
+
+## Dataset description
+
+BurmeseNLP-Robust is a synthetic Burmese intent-classification benchmark for
+evaluating multilingual NLP models across four writing-style variations:
+
+- `standard` — conventional written Burmese
+- `conversational` — natural everyday conversational Burmese
+- `code_switched` — natural Burmese-English code-switching
+- `informal` — informal/colloquial Burmese expressions
+
+The dataset contains **2,400 records** from **600 semantic scenarios** (4 variants per
+scenario), balanced across 8 intents (300 records each), 4 variations (600 records
+each), and 6 domains (400 records each). All records are `human_verified` by the project
+owner as a single reviewer; no independent second reviewer or inter-annotator agreement
+is available.
+
+## Research motivation
+
+Burmese is a low-resource language with limited public NLP resources, and existing
+benchmarks do not systematically evaluate intent classification under natural Burmese
+writing-style variation. This benchmark is designed to study:
+
+- **RQ1:** How accurately do multilingual NLP models classify Burmese user intents across
+  different linguistic variations?
+- **RQ2:** Which types of Burmese linguistic variation cause the greatest reduction in
+  classification performance?
+- **RQ3:** Can synthetic Burmese training data improve model robustness across linguistic
+  variations?
+- **RQ4:** Does training with synthetic data generalize to independently written,
+  human-validated Burmese examples?
+
+## Intended use
+
+- Research on Burmese intent classification, code-switching, and linguistic robustness.
+- Benchmarking multilingual encoders and instruction-tuned models on controlled writing
+  styles.
+- Training and evaluating variation-aware classification models.
+
+**Out of scope:** sentiment analysis, NER, question answering, training a new Burmese
+LLM, or treating this synthetic dataset as representative of all Myanmar speakers or
+regional varieties.
+
+## Dataset structure
+
+- `data/train.parquet` — 1,696 records (424 scenarios)
+- `data/validation.parquet` — 352 records (88 scenarios)
+- `data/test.parquet` — 352 records (88 scenarios)
+- `metadata/labels.json` — 8 intent labels and descriptions
+- `metadata/domains.json` — 6 domains
+- `metadata/variations.json` — 4 variation categories
+- `metadata/generation_metadata.jsonl` — 56 generation batch metadata records
+- `metadata/human_review_log.json` — single-reviewer human verification log (2,400 records)
+- `metadata/human_review_log_poc.json` — earlier PoC-only human verification log (200 records)
+
+### Record schema
+
+| Field | Description |
+|---|---|
+| `id` | Unique ID (`mmir-000001` ... `mmir-002400`) |
+| `text` | Original Burmese text (preserved unchanged) |
+| `normalized_text` | NFC-normalized text with collapsed whitespace, stored separately |
+| `intent` | One of 8 intent labels |
+| `variation` | One of 4 primary variation labels |
+| `domain` | One of 6 domains |
+| `source` | `synthetic` or `human` |
+| `generator_model` | Generator model identifier |
+| `semantic_group_id` | Links the 4 variants of the same scenario |
+| `generation_version` | Generation pipeline version |
+| `review_status` | `pending`, `machine_reviewed`, `human_verified`, or `rejected` |
+
+### Intent labels
+
+`information_request`, `explanation_request`, `recommendation_request`,
+`comparison_request`, `help_request`, `complaint`, `opinion_expression`,
+`definition_request`.
+
+### Domains
+
+`technology`, `education`, `daily_life`, `finance`, `shopping`, `travel`.
+
+## Generation methodology
+
+Generation was hierarchical: canonical standard Burmese scenarios were produced per
+intent/domain, then equivalent conversational, code-switched, and informal variants
+were generated for each scenario sharing one `semantic_group_id`. Batches were produced
+by separate generation sessions with explicit schema/variation rules, validated for
+schema and Unicode correctness, independently machine-reviewed, and repaired when
+flagged. Full generation metadata is provided in `metadata/generation_metadata.jsonl`.
+
+## Validation and human verification
+
+- Structural/Unicode validation: 2,400/2,400 accepted, 0 rejected, 0 duplicates.
+- All 600 semantic groups contain exactly one record per variation.
+- Machine review initially flagged 49 records (16 PoC + 33 full cells); all were repaired
+  and re-reviewed.
+- Human verification: all 2,400 records `human_verified` by the project owner as a single
+  reviewer (`metadata/human_review_log.json`). Per-field rubric ratings were not
+  separately recorded; no second reviewer or Cohen's kappa is available.
+
+## Splitting methodology
+
+Splits are grouped by `semantic_group_id` (all four variants of a scenario stay in one
+split) and stratified by `intent` so every split contains all 8 intents and all 4
+variations. No semantic group appears in more than one split. Split sizes: 1,696 / 352 /
+352 records (424 / 88 / 88 scenarios).
+
+## Baseline results (actual runs; synthetic test n = 352; single seed; CPU; 1 epoch; max length 64)
+
+| Model | Condition | Accuracy | Macro F1 | 95% bootstrap CI |
+|---|---|---:|---:|---|
+| XLM-RoBERTa-base | E2 standard only | 0.1278 | 0.0333 | [0.023, 0.046] |
+| XLM-RoBERTa-base | E3 all variations | 0.9318 | 0.9305 | [0.902, 0.953] |
+| XLM-RoBERTa-base | E4 standard + code-switched | 0.6278 | 0.5543 | [0.514, 0.587] |
+| mBERT | E2 standard only | 0.3153 | 0.2474 | [0.207, 0.286] |
+| mBERT | E3 all variations | 0.8693 | 0.8654 | [0.829, 0.899] |
+| mBERT | E4 standard + code-switched | 0.6193 | 0.6108 | [0.562, 0.656] |
+
+E3 per-variation macro F1 — XLM-R: standard 0.9073, conversational 0.9162,
+code-switched 0.9424, informal 0.9564; mBERT: standard 0.7418, conversational 0.8840,
+code-switched 0.9658, informal 0.8629.
+
+Paired bootstrap E3−E2 macro F1: XLM-R +0.8972 [0.8658, 0.9258]; mBERT +0.6180
+[0.5641, 0.6720].
+
+These are synthetic-only in-distribution results and are likely optimistic; they do not
+establish generalization to independently written human Burmese.
+
+## Known limitations
+
+- Synthetic data does not represent all Myanmar speakers or regional Burmese varieties.
+- Human verification was performed by a single reviewer; no independent second reviewer
+  or inter-annotator agreement exists.
+- The independently human-written evaluation set has not been collected; RQ4 is untested.
+- Baseline experiments are CPU-limited: single seed, 1 epoch, max length 64, and no
+  instruction-tuned baseline.
+- Unicode corruption/normalization differences are intentionally kept separate from the
+  four natural writing-style variation categories.
+
+## Ethical considerations
+
+- No personal or sensitive information is intentionally included.
+- Synthetic data may contain generator biases; human verification does not eliminate
+  all linguistic or cultural bias.
+- Intended for research; users should validate suitability before deployment.
+
+## License
+
+CC-BY-4.0. See `LICENSE`.
+
+## Citation
+
+Citation information will be finalized with the research paper. Until then, cite the
+dataset as **BurmeseNLP-Robust (2026), A Synthetic Benchmark for Burmese Linguistic
+Variation and NLP Robustness**.

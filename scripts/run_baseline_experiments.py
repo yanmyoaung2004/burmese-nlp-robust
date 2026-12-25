@@ -22,6 +22,7 @@ from src.validation.schema import INTENTS  # noqa: E402
 CONDITIONS = {
     "E2_standard": "standard",
     "E3_all_variations": None,
+    "E4_standard_code_switched": "standard,code_switched",
 }
 
 
