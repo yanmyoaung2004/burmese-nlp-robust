@@ -28,7 +28,7 @@ computed from validation/review outputs; no statistics are estimated.
 - Reviewed: 2200 / 2400
 - Machine accepted: 2200
 - Machine rejected: 0
-- Status counts: {"human_verified": 200, "machine_reviewed": 2200}
+- Status counts after machine review (before full human verification): {"human_verified": 200, "machine_reviewed": 2200}
 
 > **Limitation:** Machine review is assistive only. The machine reviewer used
 > separate subagent sessions of the same model family, not an independently
@@ -36,10 +36,10 @@ computed from validation/review outputs; no statistics are estimated.
 
 ## Human Verification
 - Reviewer: project owner (user)
-- Timestamp: 2026-12-25T13:44:53.171900+00:00
+- Timestamp: 2026-12-25T15:42:08.595221+00:00
 - Decision: accept
-- Records updated: 200
-- Final status counts: {"human_verified": 200, "machine_reviewed": 2200}
+- Records updated: 2400
+- Final status counts: {"human_verified": 2400}
 - Per-field rubric ratings recorded: False
 - Second reviewer / inter-annotator agreement: False
 

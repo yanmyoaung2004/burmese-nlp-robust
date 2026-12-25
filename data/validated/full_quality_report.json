@@ -80,28 +80,31 @@
     }
   },
   "human_review": {
-    "timestamp": "2026-12-25T13:44:53.171900+00:00",
+    "timestamp": "2026-12-25T15:42:08.595221+00:00",
     "reviewer": "project owner (user)",
     "decision": "accept",
-    "record_count": 200,
+    "record_count": 2400,
     "status_counts": {
-      "human_verified": 200
+      "human_verified": 2400
+    },
+    "final_status_counts": {
+      "human_verified": 2400
     },
     "by_intent": {
-      "comparison_request": 24,
-      "complaint": 24,
-      "definition_request": 24,
-      "explanation_request": 28,
-      "help_request": 24,
-      "information_request": 28,
-      "opinion_expression": 24,
-      "recommendation_request": 24
+      "comparison_request": 300,
+      "complaint": 300,
+      "definition_request": 300,
+      "explanation_request": 300,
+      "help_request": 300,
+      "information_request": 300,
+      "opinion_expression": 300,
+      "recommendation_request": 300
     },
     "by_variation": {
-      "code_switched": 50,
-      "conversational": 50,
-      "informal": 50,
-      "standard": 50
+      "code_switched": 600,
+      "conversational": 600,
+      "informal": 600,
+      "standard": 600
     },
     "per_field_rubric_ratings_recorded": false,
     "second_reviewer_or_inter_annotator_agreement": false,
@@ -110,8 +113,7 @@
   "limitations": [
     "Machine review was assistive only; final human_verified status comes from the human-review log.",
     "The machine reviewer used separate subagent sessions of the same model family, not an independently trained reviewer model.",
-    "Human verification was performed by a single reviewer on the PoC subset; no independent second reviewer or Cohen's kappa is available.",
-    "Records still marked machine_reviewed require human verification before publication.",
+    "Human verification was performed by a single reviewer; no independent second reviewer or Cohen's kappa is available.",
     "An independently human-written test set remains required before real-world generalization (RQ4) claims."
   ]
 }

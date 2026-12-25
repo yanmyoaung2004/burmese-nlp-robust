@@ -115,6 +115,7 @@ def main() -> int:
                 "decision": human_review.get("decision"),
                 "record_count": human_review.get("record_count"),
                 "status_counts": human_review.get("status_counts", {}),
+                "final_status_counts": human_review.get("status_counts", {}),
                 "by_intent": human_review.get("by_intent", {}),
                 "by_variation": human_review.get("by_variation", {}),
                 "per_field_rubric_ratings_recorded": human_review.get(
@@ -131,8 +132,7 @@ def main() -> int:
         "limitations": [
             "Machine review was assistive only; final human_verified status comes from the human-review log.",
             "The machine reviewer used separate subagent sessions of the same model family, not an independently trained reviewer model.",
-            "Human verification was performed by a single reviewer on the PoC subset; no independent second reviewer or Cohen's kappa is available.",
-            "Records still marked machine_reviewed require human verification before publication.",
+            "Human verification was performed by a single reviewer; no independent second reviewer or Cohen's kappa is available.",
             "An independently human-written test set remains required before real-world generalization (RQ4) claims.",
         ],
     }
@@ -175,7 +175,7 @@ def main() -> int:
         f"- Reviewed: {report['review']['review_count']} / {report['review']['input_count']}",
         f"- Machine accepted: {report['review']['machine_accepted_count']}",
         f"- Machine rejected: {report['review']['machine_rejected_count']}",
-        f"- Status counts: {json.dumps(report['review']['status_counts'], ensure_ascii=False)}",
+        f"- Status counts after machine review (before full human verification): {json.dumps(report['review']['status_counts'], ensure_ascii=False)}",
         "",
         "> **Limitation:** Machine review is assistive only. The machine reviewer used",
         "> separate subagent sessions of the same model family, not an independently",
@@ -190,7 +190,7 @@ def main() -> int:
             f"- Timestamp: {human['timestamp']}",
             f"- Decision: {human['decision']}",
             f"- Records updated: {human['record_count']}",
-            f"- Final status counts: {json.dumps(report['review']['status_counts'], ensure_ascii=False)}",
+            f"- Final status counts: {json.dumps(human['status_counts'], ensure_ascii=False)}",
             f"- Per-field rubric ratings recorded: {human['per_field_rubric_ratings_recorded']}",
             f"- Second reviewer / inter-annotator agreement: {human['second_reviewer_or_inter_annotator_agreement']}",
             "",

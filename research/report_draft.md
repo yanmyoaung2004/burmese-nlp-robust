@@ -1,11 +1,9 @@
 # Evaluating Linguistic Robustness in Burmese NLP: A Synthetic Benchmark for Code-Switching and Orthographic Variation
 
 > **Draft status (2026-12-25):** Working paper draft. Dataset construction, validation,
-> machine-review, single-reviewer human verification of the PoC subset, and PoC baseline
-> results are actual pipeline outputs. The full 2,400-record dataset is generated,
-> validated, machine-reviewed (2,200 `machine_reviewed`, 200 `human_verified` PoC
-> records), and split; human verification of the 2,200 new records and an independently
-> human-written test set remain pending. No real-world generalization (RQ4) claim is made.
+> machine-review, single-reviewer human verification of all 2,400 records, and full-data
+> baseline results are actual pipeline outputs. An independently human-written test set
+> remains pending. No real-world generalization (RQ4) claim is made.
 
 ## Abstract
 
@@ -17,12 +15,11 @@ variations (Standard, Conversational, Burmese-English code-switched, and Informa
 six domains. The benchmark uses eight intent categories, links equivalent variants via
 semantic group IDs, enforces stratified group-based splits to prevent scenario leakage,
 and includes a reproducible generation, validation, and evaluation pipeline. The full
-candidate set contains 2,400 synthetic records (600 scenarios; 300 records per intent,
-600 per variation, 400 per domain) that passed structural/Unicode validation, normalized
-deduplication, and independent machine review; the original 200-record PoC subset was
-additionally human-verified by the project owner as a single reviewer (no second
-reviewer or inter-annotator agreement available), while the 2,200 new records remain
-`machine_reviewed` pending human verification. On the grouped synthetic test split
+dataset contains 2,400 synthetic records (600 scenarios; 300 records per intent, 600 per
+variation, 400 per domain) that passed structural/Unicode validation, normalized
+deduplication, independent machine review, and human verification by the project owner
+as a single reviewer (no second reviewer or inter-annotator agreement available). On the
+grouped synthetic test split
 (n=352), training with all four variations (E3) achieved macro F1 of 0.931 for
 XLM-RoBERTa and 0.865 for mBERT, versus 0.033 and 0.247 for standard-only training (E2)
 in single-seed CPU runs, with paired-bootstrap confidence intervals excluding zero.
@@ -99,8 +96,8 @@ all 600 semantic groups, every group contains exactly one standard, conversation
 code-switched, and informal variant. All 2,400 records passed structural/Unicode
 validation and normalization deduplication. Machine review initially flagged 49 records
 (16 in the PoC + 33 in the full cells), all of which were repaired and re-reviewed.
-Human verification covers the 200-record PoC subset; the 2,200 new records remain
-`machine_reviewed` pending human verification.
+Human verification was completed by the project owner as a single reviewer for all
+2,400 records (`human_verified`).
 
 ### 3.3 Validation and review pipeline
 
@@ -164,10 +161,9 @@ Actual pipeline output for the full 600-scenario / 2,400-record dataset:
 - Semantic groups: 600 (all complete, 4 variations each)
 - Per variation: 600 standard, 600 conversational, 600 code-switched, 600 informal
 - Per intent: 300 each across 8 intents; per domain: 400 each across 6 domains
-- Machine review: 2,200 new records `machine_reviewed` (33 initial flags repaired and
-  re-reviewed); PoC subset already human-verified
-- Human verification: 200 `human_verified` (PoC subset, project owner, single reviewer);
-  2,200 `machine_reviewed` pending human verification
+- Machine review: 2,200 new records reviewed (33 initial flags repaired and re-reviewed)
+- Human verification: all 2,400 `human_verified` (project owner, single reviewer; no
+  second reviewer / inter-annotator agreement)
 - Grouped stratified split: 1,696 train / 352 validation / 352 test records (424 / 88 /
   88 scenarios), balanced across all 8 intents and 4 variations in every split
 
@@ -210,12 +206,13 @@ macro F1; mBERT E2 0.1561 vs E3 0.3514 macro F1.
 
 ### 5.3 Human evaluation results
 
-Single-reviewer human verification of the 200-record PoC subset was completed: the
-project owner checked all 200 records and accepted them (`human_verified`, logged in
-`metadata/human_review_log.json`). Per-field rubric ratings were not separately recorded,
-and no second reviewer or Cohen's kappa is available; no inter-annotator agreement is
-reported. The remaining 2,200 full-dataset records are `machine_reviewed` pending human
-verification. Evaluation on an independently human-written test set is still pending.
+Single-reviewer human verification of the full dataset was completed: the project owner
+checked all 2,400 records and accepted them (`human_verified`, final log in
+`metadata/human_review_log.json`; PoC-only log preserved in
+`metadata/human_review_log_poc.json`). Per-field rubric ratings were not separately
+recorded, and no second reviewer or Cohen's kappa is available; no inter-annotator
+agreement is reported. Evaluation on an independently human-written test set is still
+pending.
 
 ## 6. Discussion
 
@@ -248,9 +245,9 @@ made.
 ## 7. Limitations
 
 - Synthetic data does not represent all Myanmar speakers or regional Burmese varieties.
-- Human verification currently covers only the 200-record PoC subset and was performed
-  by a single reviewer (project owner); no independent second reviewer or
-  inter-annotator agreement exists. The 2,200 new records are `machine_reviewed` only.
+- Human verification covers all 2,400 records but was performed by a single reviewer
+  (project owner); no independent second reviewer or inter-annotator agreement exists,
+  and per-field rubric ratings were not separately recorded.
 - Machine review was performed by separate subagent sessions of the same model family,
   not an independently trained reviewer model, and is assistive only.
 - The independent human-written evaluation set has not yet been collected.
@@ -264,10 +261,9 @@ made.
 ## 8. Conclusion
 
 The current artifact provides a documented research gap, annotation guidelines, taxonomy,
-a reproducible generation/validation/evaluation pipeline, a validated 2,400-record
-synthetic benchmark (600 complete scenarios; 200 human-verified PoC records + 2,200
-machine-reviewed records), grouped stratified splits, release artifacts, and full-data
-XLM-R/mBERT baseline results. Before publication or claims of real-world robustness, the
-2,200 machine-reviewed records require human verification, the independent human-written
-test set must be collected, and experiments should be repeated across multiple seeds
-and instruction-tuned models.
+a reproducible generation/validation/evaluation pipeline, a validated and
+human-verified (single reviewer) 2,400-record synthetic benchmark (600 complete
+scenarios), grouped stratified splits, release artifacts, and full-data XLM-R/mBERT
+baseline results. Before publication or claims of real-world robustness, the independent
+human-written test set must be collected, and experiments should be repeated across
+multiple seeds and instruction-tuned models.

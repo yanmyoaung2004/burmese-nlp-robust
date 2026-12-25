@@ -6,15 +6,14 @@ Research project investigating how multilingual NLP models classify Burmese user
 across Standard, Conversational, Code-switched, and Informal writing styles, and whether
 synthetic variation-aware training improves robustness on independently written Burmese.
 
-> **Status:** Full-scale synthetic candidate dataset generated (600 scenarios / 2,400
-> records: 300 per intent, 600 per variation, 400 per domain), validated (2,400/2,400),
-> machine-reviewed, and split into grouped stratified 1,696 / 352 / 352 train/validation/
-> test sets. The 200-record PoC subset is `human_verified` by the project owner as single
-> reviewer; the 2,200 new records are `machine_reviewed` pending human verification. No
-> independent second reviewer / inter-annotator agreement exists, and an independent
-> human-written test set is still pending. See `plan.md` for the full execution plan and
-> `research/` for literature review, research gap, methodology, annotation guidelines,
-> quality reports, and draft paper.
+> **Status:** Full synthetic dataset generated (600 scenarios / 2,400 records: 300 per
+> intent, 600 per variation, 400 per domain), validated (2,400/2,400), machine-reviewed,
+> and split into grouped stratified 1,696 / 352 / 352 train/validation/test sets. All
+> 2,400 records are now `human_verified` by the project owner as single reviewer (no
+> independent second reviewer / inter-annotator agreement; per-field rubric ratings not
+> recorded). An independent human-written test set is still pending. See `plan.md` for
+> the full execution plan and `research/` for literature review, research gap,
+> methodology, annotation guidelines, quality reports, and draft paper.
 
 ## Project outputs
 
@@ -69,11 +68,13 @@ Copy-Item .env.example .env  # fill in provider credentials
 ## Dataset artifacts
 
 - `data/validated/full_validated.jsonl` — 2,400 schema/Unicode-valid records (600 scenarios)
-- `data/validated/full_reviewed.jsonl` — 2,400 records: 200 `human_verified` PoC subset + 2,200 `machine_reviewed`
+- `data/validated/full_reviewed.jsonl` — machine-review history (200 `human_verified` PoC + 2,200 `machine_reviewed`)
+- `data/validated/full_human_verified.jsonl` — all 2,400 `human_verified` records (final status)
 - `data/validated/full_validation_report.json`, `full_review_report.json`, `full_quality_report.json`
 - `data/validated/poc_human_verified.jsonl` — 200 `human_verified` PoC records
 - `data/validated/{validation_report,review_report,quality_report}.json` — PoC reports
-- `metadata/human_review_log.json` — single-reviewer human verification log (PoC subset)
+- `metadata/human_review_log.json` — final single-reviewer human verification log (2,400 records)
+- `metadata/human_review_log_poc.json` — earlier PoC-only human verification log (200 records)
 - `metadata/generation_metadata.jsonl` — 56 generation batches (8 PoC + 48 full cells)
 - `data/final/{train,validation,test}.jsonl` — grouped stratified splits (1,696 / 352 / 352)
 - `data/release/{train,validation,test}.parquet` — Hugging Face-ready splits (2,400 total)
@@ -99,8 +100,7 @@ code-switched 0.9658, informal 0.8629. Paired bootstrap E3−E2 macro F1: XLM-R 
 `experiments/poc_baselines/`.
 
 These are synthetic-only, single-seed, in-distribution results and likely optimistic;
-they do not establish real-world robustness (RQ4 untested; 2,200 records are
-`machine_reviewed` pending human verification).
+they do not establish real-world robustness (RQ4 untested).
 
 ## Pipeline commands
 
@@ -133,11 +133,12 @@ Verified entrypoints (40 tests passing):
 
 ## Human verification status
 
-All 200 PoC records are `human_verified` (reviewer: project owner; single reviewer;
+All 2,400 records are `human_verified` (reviewer: project owner; single reviewer;
 decision: accept; logged in `metadata/human_review_log.json`). Machine review history
-remains in `data/validated/poc_reviewed.jsonl` and `review_report.json`. No independent
-second reviewer or Cohen's kappa is available; per-field rubric ratings were not recorded.
-An independent human-written test set is still required for RQ4.
+remains in `data/validated/full_reviewed.jsonl`, `full_review_report.json`,
+`data/validated/poc_reviewed.jsonl`, and `review_report.json`. No independent second
+reviewer or Cohen's kappa is available; per-field rubric ratings were not recorded. An
+independent human-written test set is still required for RQ4.
 
 ## Evaluations planned
 
