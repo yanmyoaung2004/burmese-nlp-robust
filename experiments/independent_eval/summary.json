@@ -1,0 +1,326 @@
+{
+  "experiments\\full_baselines\\FacebookAI_xlm-roberta-base\\E2_standard\\seed_42\\model": {
+    "overall": {
+      "accuracy": 0.1225,
+      "macro_precision": 0.04740677521008403,
+      "macro_recall": 0.12580128205128205,
+      "macro_f1": 0.05307274247491639,
+      "support": 400
+    },
+    "variations": {
+      "code_switched": {
+        "accuracy": 0.11,
+        "macro_precision": 0.0390625,
+        "macro_recall": 0.11458333333333333,
+        "macro_f1": 0.04718379446640317,
+        "support": 100
+      },
+      "conversational": {
+        "accuracy": 0.14,
+        "macro_precision": 0.056726907630522086,
+        "macro_recall": 0.14262820512820512,
+        "macro_f1": 0.06631578947368422,
+        "support": 100
+      },
+      "informal": {
+        "accuracy": 0.13,
+        "macro_precision": 0.03125,
+        "macro_recall": 0.1330128205128205,
+        "macro_f1": 0.048511904761904756,
+        "support": 100
+      },
+      "standard": {
+        "accuracy": 0.11,
+        "macro_precision": 0.031092436974789917,
+        "macro_recall": 0.11298076923076923,
+        "macro_f1": 0.04171439480717831,
+        "support": 100
+      }
+    },
+    "worst_variation": "standard",
+    "accuracy_ci": {
+      "point": 0.1225,
+      "lower": 0.09243750000000005,
+      "upper": 0.155,
+      "confidence": 0.95,
+      "n_resamples": 1000
+    },
+    "macro_f1_ci": {
+      "point": 0.05307274247491639,
+      "lower": 0.03659156580068408,
+      "upper": 0.06989257084185205,
+      "confidence": 0.95,
+      "n_resamples": 1000
+    }
+  },
+  "experiments\\full_baselines\\FacebookAI_xlm-roberta-base\\E3_all_variations\\seed_42\\model": {
+    "overall": {
+      "accuracy": 0.5825,
+      "macro_precision": 0.6545389503492516,
+      "macro_recall": 0.5909455128205128,
+      "macro_f1": 0.5568395109898326,
+      "support": 400
+    },
+    "variations": {
+      "code_switched": {
+        "accuracy": 0.6,
+        "macro_precision": 0.5707417582417582,
+        "macro_recall": 0.6073717948717949,
+        "macro_f1": 0.5605815675552518,
+        "support": 100
+      },
+      "conversational": {
+        "accuracy": 0.54,
+        "macro_precision": 0.549498186998187,
+        "macro_recall": 0.5512820512820512,
+        "macro_f1": 0.49977887243623775,
+        "support": 100
+      },
+      "informal": {
+        "accuracy": 0.5,
+        "macro_precision": 0.4962147358943577,
+        "macro_recall": 0.5088141025641026,
+        "macro_f1": 0.4611924304221301,
+        "support": 100
+      },
+      "standard": {
+        "accuracy": 0.69,
+        "macro_precision": 0.76255081300813,
+        "macro_recall": 0.6963141025641025,
+        "macro_f1": 0.6575066137566137,
+        "support": 100
+      }
+    },
+    "worst_variation": "informal",
+    "accuracy_ci": {
+      "point": 0.5825,
+      "lower": 0.535,
+      "upper": 0.635,
+      "confidence": 0.95,
+      "n_resamples": 1000
+    },
+    "macro_f1_ci": {
+      "point": 0.5568395109898326,
+      "lower": 0.5215953450134562,
+      "upper": 0.5901706623667355,
+      "confidence": 0.95,
+      "n_resamples": 1000
+    }
+  },
+  "experiments\\full_e4\\FacebookAI_xlm-roberta-base\\E4_standard_code_switched\\seed_42\\model": {
+    "overall": {
+      "accuracy": 0.4125,
+      "macro_precision": 0.5132928696412948,
+      "macro_recall": 0.4168669871794872,
+      "macro_f1": 0.3636171453711776,
+      "support": 400
+    },
+    "variations": {
+      "code_switched": {
+        "accuracy": 0.45,
+        "macro_precision": 0.49459134615384615,
+        "macro_recall": 0.4559294871794872,
+        "macro_f1": 0.41488983153069836,
+        "support": 100
+      },
+      "conversational": {
+        "accuracy": 0.37,
+        "macro_precision": 0.331735248447205,
+        "macro_recall": 0.375,
+        "macro_f1": 0.3079333666143678,
+        "support": 100
+      },
+      "informal": {
+        "accuracy": 0.32,
+        "macro_precision": 0.2689393939393939,
+        "macro_recall": 0.3229166666666667,
+        "macro_f1": 0.236543652271035,
+        "support": 100
+      },
+      "standard": {
+        "accuracy": 0.51,
+        "macro_precision": 0.5985499794323323,
+        "macro_recall": 0.5136217948717948,
+        "macro_f1": 0.4576709649376992,
+        "support": 100
+      }
+    },
+    "worst_variation": "informal",
+    "accuracy_ci": {
+      "point": 0.4125,
+      "lower": 0.365,
+      "upper": 0.4575,
+      "confidence": 0.95,
+      "n_resamples": 1000
+    },
+    "macro_f1_ci": {
+      "point": 0.3636171453711776,
+      "lower": 0.3259200102246556,
+      "upper": 0.3969669716289783,
+      "confidence": 0.95,
+      "n_resamples": 1000
+    }
+  },
+  "experiments\\full_baselines\\google-bert_bert-base-multilingual-cased\\E2_standard\\seed_42\\model": {
+    "overall": {
+      "accuracy": 0.1875,
+      "macro_precision": 0.05532825212756009,
+      "macro_recall": 0.18689903846153846,
+      "macro_f1": 0.08267858130913518,
+      "support": 400
+    },
+    "variations": {
+      "code_switched": {
+        "accuracy": 0.17,
+        "macro_precision": 0.050327829043224866,
+        "macro_recall": 0.16987179487179488,
+        "macro_f1": 0.07556620209059234,
+        "support": 100
+      },
+      "conversational": {
+        "accuracy": 0.22,
+        "macro_precision": 0.07267884322678843,
+        "macro_recall": 0.22115384615384615,
+        "macro_f1": 0.10599284436493739,
+        "support": 100
+      },
+      "informal": {
+        "accuracy": 0.12,
+        "macro_precision": 0.032642089093702,
+        "macro_recall": 0.11618589743589744,
+        "macro_f1": 0.0391012909632572,
+        "support": 100
+      },
+      "standard": {
+        "accuracy": 0.24,
+        "macro_precision": 0.06009615384615385,
+        "macro_recall": 0.2403846153846154,
+        "macro_f1": 0.09615384615384616,
+        "support": 100
+      }
+    },
+    "worst_variation": "informal",
+    "accuracy_ci": {
+      "point": 0.1875,
+      "lower": 0.15,
+      "upper": 0.2275,
+      "confidence": 0.95,
+      "n_resamples": 1000
+    },
+    "macro_f1_ci": {
+      "point": 0.08267858130913518,
+      "lower": 0.06684658284863101,
+      "upper": 0.09648899622541673,
+      "confidence": 0.95,
+      "n_resamples": 1000
+    }
+  },
+  "experiments\\full_baselines\\google-bert_bert-base-multilingual-cased\\E3_all_variations\\seed_42\\model": {
+    "overall": {
+      "accuracy": 0.485,
+      "macro_precision": 0.5538493770479344,
+      "macro_recall": 0.49358974358974356,
+      "macro_f1": 0.452637527560683,
+      "support": 400
+    },
+    "variations": {
+      "code_switched": {
+        "accuracy": 0.56,
+        "macro_precision": 0.552209595959596,
+        "macro_recall": 0.5713141025641026,
+        "macro_f1": 0.5125099681020734,
+        "support": 100
+      },
+      "conversational": {
+        "accuracy": 0.51,
+        "macro_precision": 0.5145833333333333,
+        "macro_recall": 0.5208333333333333,
+        "macro_f1": 0.4806442068949514,
+        "support": 100
+      },
+      "informal": {
+        "accuracy": 0.42,
+        "macro_precision": 0.33132249694749694,
+        "macro_recall": 0.42708333333333337,
+        "macro_f1": 0.34137426900584794,
+        "support": 100
+      },
+      "standard": {
+        "accuracy": 0.45,
+        "macro_precision": 0.5518305171530978,
+        "macro_recall": 0.4551282051282051,
+        "macro_f1": 0.41204777941696547,
+        "support": 100
+      }
+    },
+    "worst_variation": "informal",
+    "accuracy_ci": {
+      "point": 0.485,
+      "lower": 0.435,
+      "upper": 0.5325,
+      "confidence": 0.95,
+      "n_resamples": 1000
+    },
+    "macro_f1_ci": {
+      "point": 0.452637527560683,
+      "lower": 0.4148557184829133,
+      "upper": 0.4889495493476262,
+      "confidence": 0.95,
+      "n_resamples": 1000
+    }
+  },
+  "experiments\\full_e4\\google-bert_bert-base-multilingual-cased\\E4_standard_code_switched\\seed_42\\model": {
+    "overall": {
+      "accuracy": 0.3225,
+      "macro_precision": 0.3753555473572828,
+      "macro_recall": 0.3251201923076923,
+      "macro_f1": 0.26360305507574033,
+      "support": 400
+    },
+    "variations": {
+      "code_switched": {
+        "accuracy": 0.45,
+        "macro_precision": 0.49031250000000004,
+        "macro_recall": 0.4559294871794872,
+        "macro_f1": 0.37650416104363477,
+        "support": 100
+      },
+      "conversational": {
+        "accuracy": 0.34,
+        "macro_precision": 0.44738805970149254,
+        "macro_recall": 0.34455128205128205,
+        "macro_f1": 0.2840034965034965,
+        "support": 100
+      },
+      "informal": {
+        "accuracy": 0.21,
+        "macro_precision": 0.2223611111111111,
+        "macro_recall": 0.20833333333333331,
+        "macro_f1": 0.15185653806977337,
+        "support": 100
+      },
+      "standard": {
+        "accuracy": 0.29,
+        "macro_precision": 0.2330436773371556,
+        "macro_recall": 0.29166666666666663,
+        "macro_f1": 0.18996363041202208,
+        "support": 100
+      }
+    },
+    "worst_variation": "informal",
+    "accuracy_ci": {
+      "point": 0.3225,
+      "lower": 0.2775,
+      "upper": 0.3675,
+      "confidence": 0.95,
+      "n_resamples": 1000
+    },
+    "macro_f1_ci": {
+      "point": 0.26360305507574033,
+      "lower": 0.22477801300307854,
+      "upper": 0.2986355213951556,
+      "confidence": 0.95,
+      "n_resamples": 1000
+    }
+  }
+}

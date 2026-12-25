@@ -164,6 +164,23 @@ release, publish:
 .venv\Scripts\python.exe scripts\publish_hf.py YOUR_USERNAME/burmese-nlp-robust --public
 ```
 
+## Independent machine-generated probe (ChatGPT; not human-written)
+
+`research/Burmese_Synthetic_Pilot_400.csv` is a 400-example file marked
+`source=synthetic`, `generator_model=ChatGPT`, `generation_version=synthetic-v1`,
+`review_status=pending` (0 overlap with the main dataset). It is a cross-generator
+synthetic probe, not the human-written test set for RQ4. Evaluation on it
+(`experiments/independent_eval/`):
+
+| Model | E2 macro F1 | E3 macro F1 | E4 macro F1 |
+|---|---:|---:|---:|
+| XLM-RoBERTa-base | 0.0531 | 0.5568 | 0.3636 |
+| mBERT | 0.0827 | 0.4526 | 0.2636 |
+
+E3 per-variation macro F1: XLM-R standard 0.6575 / conversational 0.4998 /
+code-switched 0.5606 / informal 0.4612; mBERT 0.4120 / 0.4806 / 0.5125 / 0.3414.
+Informal is weakest under E3/E4. The independent human-written test set is still pending.
+
 ## Human verification status
 
 All 2,400 records are `human_verified` (reviewer: project owner; single reviewer;

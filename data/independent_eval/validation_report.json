@@ -1,0 +1,68 @@
+{
+  "input_count": 400,
+  "validation": {
+    "input_count": 400,
+    "accepted_count": 400,
+    "rejected_count": 0,
+    "warning_count": 0,
+    "error_types": {},
+    "accepted_by_intent": {
+      "comparison_request": 52,
+      "complaint": 48,
+      "definition_request": 48,
+      "explanation_request": 52,
+      "help_request": 48,
+      "information_request": 52,
+      "opinion_expression": 48,
+      "recommendation_request": 52
+    },
+    "accepted_by_variation": {
+      "code_switched": 100,
+      "conversational": 100,
+      "informal": 100,
+      "standard": 100
+    },
+    "accepted_by_domain": {
+      "daily_life": 68,
+      "education": 68,
+      "finance": 68,
+      "shopping": 64,
+      "technology": 68,
+      "travel": 64
+    },
+    "accepted_by_review_status": {
+      "pending": 400
+    },
+    "rejected": [],
+    "warnings": []
+  },
+  "overlap_count_with_synthetic": 0,
+  "overlaps": [],
+  "accepted_count": 400,
+  "distribution": {
+    "by_intent": {
+      "comparison_request": 52,
+      "complaint": 48,
+      "definition_request": 48,
+      "explanation_request": 52,
+      "help_request": 48,
+      "information_request": 52,
+      "opinion_expression": 48,
+      "recommendation_request": 52
+    },
+    "by_variation": {
+      "code_switched": 100,
+      "conversational": 100,
+      "informal": 100,
+      "standard": 100
+    },
+    "by_domain": {
+      "daily_life": 68,
+      "education": 68,
+      "finance": 68,
+      "shopping": 64,
+      "technology": 68,
+      "travel": 64
+    }
+  }
+}

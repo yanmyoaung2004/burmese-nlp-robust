@@ -218,6 +218,32 @@ recorded, and no second reviewer or Cohen's kappa is available; no inter-annotat
 agreement is reported. Evaluation on an independently human-written test set is still
 pending.
 
+### 5.4 Independent machine-generated probe (not human-written)
+
+A user-provided 400-example file (`research/Burmese_Synthetic_Pilot_400.csv`) was
+validated (400/400 schema/Unicode-valid; 0 overlap with the main dataset) but is
+explicitly marked `source=synthetic`, `generator_model=ChatGPT`,
+`generation_version=synthetic-v1`, `review_status=pending`. It is therefore an
+independent cross-generator **synthetic** probe, not the independently human-written
+test set required for RQ4. Using ChatGPT labels as reference (labels not human-verified):
+
+| Model | Condition | Accuracy | Macro F1 | 95% bootstrap CI |
+|---|---|---:|---:|---|
+| XLM-RoBERTa-base | E2 standard only | 0.1225 | 0.0531 | [0.037, 0.070] |
+| XLM-RoBERTa-base | E3 all variations | 0.5825 | 0.5568 | [0.522, 0.590] |
+| XLM-RoBERTa-base | E4 standard + code-switched | 0.4125 | 0.3636 | [0.326, 0.397] |
+| mBERT | E2 standard only | 0.1875 | 0.0827 | [0.067, 0.096] |
+| mBERT | E3 all variations | 0.4850 | 0.4526 | [0.415, 0.489] |
+| mBERT | E4 standard + code-switched | 0.3225 | 0.2636 | [0.225, 0.299] |
+
+E3 per-variation macro F1 on the ChatGPT probe — XLM-R: standard 0.6575, conversational
+0.4998, code-switched 0.5606, informal 0.4612; mBERT: standard 0.4120, conversational
+0.4806, code-switched 0.5125, informal 0.3414. Performance drops substantially relative
+to the same-pipeline synthetic test split (e.g., XLM-R E3 macro F1 0.9305 -> 0.5568),
+and informal is weakest for both models under E3/E4. This confirms that the
+same-pipeline synthetic results are optimistic and motivates genuine human-written
+evaluation.
+
 ## 6. Discussion
 
 **RQ1 (accuracy across variations):** On the synthetic held-out full test split (n=352),
@@ -249,7 +275,9 @@ yet establish robustness to independently written Burmese.
 
 **RQ4 (generalization to human-written data):** Not tested. The independent
 human-written test set has not been collected, so no real-world robustness claim is
-made.
+made. An independent ChatGPT-generated probe (Section 5.4) shows substantial
+cross-generator degradation, but it is machine-authored and not a substitute for a
+human-written test set.
 
 ## 7. Limitations
 
@@ -259,7 +287,8 @@ made.
   and per-field rubric ratings were not separately recorded.
 - Machine review was performed by separate subagent sessions of the same model family,
   not an independently trained reviewer model, and is assistive only.
-- The independent human-written evaluation set has not yet been collected.
+- The independent human-written evaluation set has not yet been collected; the available
+  400-example ChatGPT probe is machine-generated and its labels are not human-verified.
 - Full-dataset baselines are preliminary and CPU-limited: single seed (42), 1 epoch,
   max length 64, batch size 16, no instruction-tuned baseline. The high synthetic E3
   scores likely reflect same-pipeline synthetic distribution overlap rather than
