@@ -29,7 +29,10 @@ of the synthetic generation pipeline and reviewed by Burmese speakers.
 
 ## Workflow
 
-1. Fill `research/independent_test_set_template.csv` (UTF-8, one example per row).
+1. Read `research/independent_test_set_howto.md` for exact format/allowed values. Fill
+   `research/independent_test_set_fillable.csv` (400 pre-structured rows, UTF-8, one
+   example per row) or use `research/independent_test_set_template.csv` if starting from
+   a blank sheet.
 2. Validate and check independence/balance:
    ```powershell
    .venv\Scripts\python.exe scripts\validate_independent_test.py research\independent_test_set_template.csv --output data\independent_eval\independent_test_validated.jsonl --report data\independent_eval\validation_report.json
