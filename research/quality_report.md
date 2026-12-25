@@ -30,6 +30,18 @@ computed from validation/review outputs; no statistics are estimated.
 - Machine rejected: 0
 - Status counts: {"machine_reviewed": 200}
 
-> **Limitation:** Machine review is assistive only. All records are
-> `machine_reviewed`, not `human_verified`. The reviewer used separate subagent
-> sessions of the same model family, not an independently trained reviewer model.
+> **Limitation:** Machine review is assistive only. The machine reviewer used
+> separate subagent sessions of the same model family, not an independently
+> trained reviewer model.
+
+## Human Verification
+- Reviewer: project owner (user)
+- Timestamp: 2026-12-25T13:44:53.171900+00:00
+- Decision: accept
+- Records updated: 200
+- Final status counts: {"human_verified": 200}
+- Per-field rubric ratings recorded: False
+- Second reviewer / inter-annotator agreement: False
+
+> **Limitation:** Human verification was performed by a single reviewer; no independent second reviewer or Cohen's kappa is available. An independently human-written
+> test set is still required for RQ4.

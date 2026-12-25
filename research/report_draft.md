@@ -1,9 +1,9 @@
 # Evaluating Linguistic Robustness in Burmese NLP: A Synthetic Benchmark for Code-Switching and Orthographic Variation
 
 > **Draft status (2026-12-25):** Working paper draft. Dataset construction, validation,
-> machine-review, and proof-of-concept baseline results are actual pipeline outputs.
-> Human verification of synthetic records and an independently human-written test set
-> have not yet been completed, so no real-world generalization (RQ4) claim is made.
+> machine-review, single-reviewer human verification, and proof-of-concept baseline
+> results are actual pipeline outputs. An independent human-written test set has not
+> yet been collected, so no real-world generalization (RQ4) claim is made.
 
 ## Abstract
 
@@ -16,8 +16,9 @@ six domains. The benchmark uses eight intent categories, links equivalent varian
 semantic group IDs, enforces stratified group-based splits to prevent scenario leakage,
 and includes a reproducible generation, validation, and evaluation pipeline. A
 proof-of-concept candidate set of 200 synthetic records (50 scenarios) passed structural
-and Unicode validation, normalized deduplication, and independent machine review; all
-records remain `machine_reviewed` rather than `human_verified`. On the 32-record grouped
+and Unicode validation, normalized deduplication, independent machine review, and
+single-reviewer human verification (project owner; no second reviewer or inter-annotator
+agreement available). On the 32-record grouped
 test split, training with all four variations (E3) improved test macro F1 over
 standard-only training (E2) for XLM-RoBERTa (0.266 vs 0.029) and mBERT (0.351 vs 0.156)
 in single-seed CPU runs, with paired-bootstrap confidence intervals excluding zero.
@@ -97,11 +98,13 @@ pending human verification; they are not a final published dataset.
 Validation checks include Pydantic schema enforcement, duplicate ID detection, Unicode
 checks (replacement characters, control/format/surrogate code points, unexpected
 whitespace, Myanmar script presence, leading combining marks), exact/normalized
-deduplication, and optional semantic near-duplicate detection. Semantic review uses an
-independent reviewer prompt/model and sets only `machine_reviewed` or `rejected`; it never
+deduplication, and optional semantic near-duplicate detection. Machine review uses a
+separate reviewer prompt/session and sets only `machine_reviewed` or `rejected`; it never
 sets `human_verified`. Human review follows the rubric in
 `research/annotation_guidelines.md` (naturalness, intent correctness, variation
-correctness, meaning preservation, final decision).
+correctness, meaning preservation, final decision). For the PoC, the project owner
+reviewed all 200 records and accepted them as a single reviewer (`human_verified` logged
+in `metadata/human_review_log.json`); no second reviewer or Cohen's kappa is available.
 
 ### 3.4 Splitting
 
@@ -139,9 +142,9 @@ human-written test set (Evaluation B).
 
 ## 5. Results
 
-> **Pending:** No experimental results are reported yet. This section must be populated
-> from actual evaluation runs (see `experiments/` output reports) before any claims are
-> made. Placeholder tables must not be filled with estimates.
+Results below come from actual validation, review, and evaluation artifacts
+(`data/validated/`, `experiments/poc_baselines/`). They are preliminary proof-of-concept
+results, not a full-scale benchmark.
 
 ### 5.1 Proof-of-concept validation results
 
@@ -151,6 +154,9 @@ Actual pipeline output for the initial 50-scenario candidate set:
 - Duplicate records removed: 0
 - Semantic groups: 50 (all complete, 4 variations each)
 - Records per variation: 50 standard, 50 conversational, 50 code-switched, 50 informal
+- Machine review: 200 `machine_reviewed`; 16 initial flags repaired and re-reviewed
+- Human verification: 200 `human_verified` by project owner as single reviewer (no
+  second reviewer / inter-annotator agreement)
 
 ### 5.2 Model results
 
@@ -187,8 +193,11 @@ predictions (`experiments/poc_baselines/summary.json`).
 
 ### 5.3 Human evaluation results
 
-Pending human review and independent human test-set collection. No human-verification
-statistics or inter-annotator agreement are reported because none have been collected.
+Single-reviewer human verification of the synthetic PoC was completed: the project owner
+checked all 200 records and accepted them (`human_verified`, logged in
+`metadata/human_review_log.json`). Per-field rubric ratings were not separately recorded,
+and no second reviewer or Cohen's kappa is available; no inter-annotator agreement is
+reported. Evaluation on an independently human-written test set is still pending.
 
 ## 6. Discussion
 
@@ -216,9 +225,8 @@ made.
 ## 7. Limitations
 
 - Synthetic data does not represent all Myanmar speakers or regional Burmese varieties.
-- Proof-of-concept records are machine-generated and machine-reviewed only; all 200
-  records are `machine_reviewed`, none are `human_verified`. Human verification is
-  required before publication or real-world robustness claims.
+- Proof-of-concept records are synthetic and were human-verified by a single reviewer
+  (project owner); no independent second reviewer or inter-annotator agreement exists.
 - Machine review was performed by separate subagent sessions of the same model family,
   not an independently trained reviewer model, and is assistive only.
 - The independent human-written evaluation set has not yet been collected.
@@ -231,8 +239,8 @@ made.
 
 The current artifact provides a documented research gap, annotation guidelines, taxonomy,
 a reproducible generation/validation/evaluation pipeline, a validated and
-machine-reviewed 200-record proof-of-concept candidate set, and preliminary baseline
-results. Before publication or claims of real-world robustness, the dataset requires
-human verification, the human-written test set requires independent collection, and the
-baseline experiments should be repeated across multiple seeds and additional model
-families on a larger human-verified dataset.
+human-verified (single reviewer) 200-record proof-of-concept candidate set, and
+preliminary baseline results. Before publication or claims of real-world robustness, the
+human-written test set requires independent collection, the baseline experiments should
+be repeated across multiple seeds and additional model families, and the dataset should
+be scaled beyond the PoC with independent second-reviewer checks on a subset.

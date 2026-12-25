@@ -8,11 +8,12 @@ synthetic variation-aware training improves robustness on independently written 
 
 > **Status:** Proof-of-concept stage complete. The research foundation, dataset design,
 > generation/validation/evaluation pipeline, a 200-record synthetic candidate set
-> (50 scenarios; all `machine_reviewed`), grouped splits, release artifacts, and
-> preliminary XLM-R/mBERT baselines are done. Human verification and an independent
-> human-written test set are still pending; no record is `human_verified` yet. See
-> `plan.md` for the full execution plan and `research/` for literature review, research
-> gap, methodology, annotation guidelines, quality report, and draft paper.
+> (50 scenarios; all 200 `human_verified` by the project owner as single reviewer),
+> grouped splits, release artifacts, and preliminary XLM-R/mBERT baselines are done.
+> No independent second reviewer / inter-annotator agreement exists, and an independent
+> human-written test set is still pending. See `plan.md` for the full execution plan and
+> `research/` for literature review, research gap, methodology, annotation guidelines,
+> quality report, and draft paper.
 
 ## Project outputs
 
@@ -67,8 +68,10 @@ Copy-Item .env.example .env  # fill in provider credentials
 ## Proof-of-concept artifacts
 
 - `data/validated/poc_validated.jsonl` — 200 schema/Unicode-valid candidates
-- `data/validated/poc_reviewed.jsonl` — 200 `machine_reviewed` records (no `human_verified`)
+- `data/validated/poc_reviewed.jsonl` — 200 `machine_reviewed` records (machine-review history)
+- `data/validated/poc_human_verified.jsonl` — 200 `human_verified` records (final status)
 - `data/validated/{validation_report,review_report,quality_report}.json`
+- `metadata/human_review_log.json` — single-reviewer human verification log
 - `data/final/{train,validation,test}.jsonl` — grouped stratified splits (136/32/32)
 - `data/release/{train,validation,test}.parquet` — Hugging Face-ready splits
 - `metadata/{labels,domains,variations,generation_metadata,release_summary}.json*`
@@ -120,9 +123,10 @@ Verified entrypoints (40 tests passing):
 
 ## Human verification status
 
-All 200 PoC records are `machine_reviewed`; **none are `human_verified`**. Use
-`research/human_review_sheet.csv` with the rubric in
-`research/annotation_guidelines.md` for human review, then update statuses accordingly.
+All 200 PoC records are `human_verified` (reviewer: project owner; single reviewer;
+decision: accept; logged in `metadata/human_review_log.json`). Machine review history
+remains in `data/validated/poc_reviewed.jsonl` and `review_report.json`. No independent
+second reviewer or Cohen's kappa is available; per-field rubric ratings were not recorded.
 An independent human-written test set is still required for RQ4.
 
 ## Evaluations planned

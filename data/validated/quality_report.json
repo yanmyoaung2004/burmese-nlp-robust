@@ -74,9 +74,38 @@
       "recommendation_request": 24
     }
   },
+  "human_review": {
+    "timestamp": "2026-12-25T13:44:53.171900+00:00",
+    "reviewer": "project owner (user)",
+    "decision": "accept",
+    "record_count": 200,
+    "status_counts": {
+      "human_verified": 200
+    },
+    "by_intent": {
+      "comparison_request": 24,
+      "complaint": 24,
+      "definition_request": 24,
+      "explanation_request": 28,
+      "help_request": 24,
+      "information_request": 28,
+      "opinion_expression": 24,
+      "recommendation_request": 24
+    },
+    "by_variation": {
+      "code_switched": 50,
+      "conversational": 50,
+      "informal": 50,
+      "standard": 50
+    },
+    "per_field_rubric_ratings_recorded": false,
+    "second_reviewer_or_inter_annotator_agreement": false,
+    "limitation": "Human verification was performed by a single reviewer; no independent second reviewer or Cohen's kappa is available."
+  },
   "limitations": [
-    "All records are machine_reviewed only; none are human_verified.",
-    "The reviewer used separate subagent sessions of the same model family, not an independently trained reviewer model.",
-    "Human verification and an independently human-written test set remain required before real-world robustness claims."
+    "Machine review was assistive only; final human_verified status comes from the human-review log.",
+    "The machine reviewer used separate subagent sessions of the same model family, not an independently trained reviewer model.",
+    "Human verification was performed by a single reviewer; no independent second reviewer or Cohen's kappa is available.",
+    "An independently human-written test set remains required before real-world generalization (RQ4) claims."
   ]
 }

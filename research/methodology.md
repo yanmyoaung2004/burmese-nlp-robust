@@ -138,6 +138,11 @@ diversity. Semantic dedup thresholds are configurable and must be documented whe
   measure Cohen's kappa; document disagreement resolution rules.
 - If a second reviewer is unavailable, disclose that limitation rather than claiming
   independent agreement.
+- **PoC outcome:** the project owner reviewed all 200 records and accepted them; all
+  200 are recorded as `human_verified` in `data/validated/poc_human_verified.jsonl` and
+  `metadata/human_review_log.json`. This was a **single-reviewer** review: per-field
+  rubric ratings were not separately recorded, and no second reviewer or Cohen's kappa
+  is available. The independent human-written test set is still pending.
 
 ### 4.6 Quality reports
 

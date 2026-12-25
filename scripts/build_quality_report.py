@@ -33,6 +33,11 @@ def main() -> int:
         default=ROOT / "data" / "raw" / "generation_metadata.jsonl",
     )
     parser.add_argument(
+        "--human-review-log",
+        type=Path,
+        default=ROOT / "metadata" / "human_review_log.json",
+    )
+    parser.add_argument(
         "--json-output",
         type=Path,
         default=ROOT / "data" / "validated" / "quality_report.json",
@@ -46,6 +51,11 @@ def main() -> int:
 
     validation = json.loads(args.validation_report.read_text(encoding="utf-8"))
     review = json.loads(args.review_report.read_text(encoding="utf-8"))
+    human_review = (
+        json.loads(args.human_review_log.read_text(encoding="utf-8"))
+        if args.human_review_log.exists()
+        else None
+    )
     batches = load_jsonl(args.generation_metadata) if args.generation_metadata.exists() else []
 
     total_requested = sum(int(b.get("requested_count", 0)) for b in batches)
@@ -87,10 +97,31 @@ def main() -> int:
             "accepted_by_variation": review.get("accepted_by_variation", {}),
             "accepted_by_intent": review.get("accepted_by_intent", {}),
         },
+        "human_review": (
+            {
+                "timestamp": human_review.get("timestamp"),
+                "reviewer": human_review.get("reviewer"),
+                "decision": human_review.get("decision"),
+                "record_count": human_review.get("record_count"),
+                "status_counts": human_review.get("status_counts", {}),
+                "by_intent": human_review.get("by_intent", {}),
+                "by_variation": human_review.get("by_variation", {}),
+                "per_field_rubric_ratings_recorded": human_review.get(
+                    "per_field_rubric_ratings_recorded"
+                ),
+                "second_reviewer_or_inter_annotator_agreement": human_review.get(
+                    "second_reviewer_or_inter_annotator_agreement"
+                ),
+                "limitation": human_review.get("limitation"),
+            }
+            if human_review
+            else None
+        ),
         "limitations": [
-            "All records are machine_reviewed only; none are human_verified.",
-            "The reviewer used separate subagent sessions of the same model family, not an independently trained reviewer model.",
-            "Human verification and an independently human-written test set remain required before real-world robustness claims.",
+            "Machine review was assistive only; final human_verified status comes from the human-review log.",
+            "The machine reviewer used separate subagent sessions of the same model family, not an independently trained reviewer model.",
+            "Human verification was performed by a single reviewer; no independent second reviewer or Cohen's kappa is available.",
+            "An independently human-written test set remains required before real-world generalization (RQ4) claims.",
         ],
     }
 
@@ -134,11 +165,32 @@ def main() -> int:
         f"- Machine rejected: {report['review']['machine_rejected_count']}",
         f"- Status counts: {json.dumps(report['review']['status_counts'], ensure_ascii=False)}",
         "",
-        "> **Limitation:** Machine review is assistive only. All records are",
-        "> `machine_reviewed`, not `human_verified`. The reviewer used separate subagent",
-        "> sessions of the same model family, not an independently trained reviewer model.",
+        "> **Limitation:** Machine review is assistive only. The machine reviewer used",
+        "> separate subagent sessions of the same model family, not an independently",
+        "> trained reviewer model.",
         "",
+        "## Human Verification",
     ]
+    human = report.get("human_review")
+    if human:
+        lines += [
+            f"- Reviewer: {human['reviewer']}",
+            f"- Timestamp: {human['timestamp']}",
+            f"- Decision: {human['decision']}",
+            f"- Records updated: {human['record_count']}",
+            f"- Final status counts: {json.dumps(human['status_counts'], ensure_ascii=False)}",
+            f"- Per-field rubric ratings recorded: {human['per_field_rubric_ratings_recorded']}",
+            f"- Second reviewer / inter-annotator agreement: {human['second_reviewer_or_inter_annotator_agreement']}",
+            "",
+            f"> **Limitation:** {human['limitation']} An independently human-written",
+            "> test set is still required for RQ4.",
+            "",
+        ]
+    else:
+        lines += [
+            "- No human-review log found; records remain at machine review status.",
+            "",
+        ]
     args.markdown_output.parent.mkdir(parents=True, exist_ok=True)
     args.markdown_output.write_text("\n".join(lines), encoding="utf-8")
     print(f"Wrote {args.json_output} and {args.markdown_output}")
