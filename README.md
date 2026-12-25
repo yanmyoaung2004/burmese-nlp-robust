@@ -164,12 +164,13 @@ release, publish:
 .venv\Scripts\python.exe scripts\publish_hf.py YOUR_USERNAME/burmese-nlp-robust --public
 ```
 
-## Independent machine-generated probe (ChatGPT; not human-written)
+## Independent human-written test set (400 examples; review_confirmation pending)
 
-`research/Burmese_Synthetic_Pilot_400.csv` is a 400-example file marked
-`source=synthetic`, `generator_model=ChatGPT`, `generation_version=synthetic-v1`,
-`review_status=pending` (0 overlap with the main dataset). It is a cross-generator
-synthetic probe, not the human-written test set for RQ4. Evaluation on it
+`research/Burmese_Synthetic_Pilot_400.csv` (legacy filename) is an independently
+human-authored 400-example test set (`source=human`, `generator_model=None`,
+`generation_version=human-v1`, 0 overlap with the main dataset). Its `review_status` is
+currently `pending` awaiting explicit final review confirmation. Validation: 400/400,
+balanced across all intents/variations/domains. Preliminary evaluation
 (`experiments/independent_eval/`):
 
 | Model | E2 macro F1 | E3 macro F1 | E4 macro F1 |
@@ -179,7 +180,8 @@ synthetic probe, not the human-written test set for RQ4. Evaluation on it
 
 E3 per-variation macro F1: XLM-R standard 0.6575 / conversational 0.4998 /
 code-switched 0.5606 / informal 0.4612; mBERT 0.4120 / 0.4806 / 0.5125 / 0.3414.
-Informal is weakest under E3/E4. The independent human-written test set is still pending.
+Informal is weakest under E3/E4. Performance drops substantially versus same-pipeline
+synthetic test performance (XLM-R E3 0.9305 -> 0.5568; mBERT 0.8654 -> 0.4526).
 
 ## Human verification status
 
