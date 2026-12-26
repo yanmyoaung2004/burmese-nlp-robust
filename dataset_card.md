@@ -43,9 +43,10 @@ evaluating multilingual NLP models across four writing-style variations:
 
 The dataset contains **2,400 records** from **600 semantic scenarios** (4 variants per
 scenario), balanced across 8 intents (300 records each), 4 variations (600 records
-each), and 6 domains (400 records each). All records are `human_verified` by the project
-owner as a single reviewer; no independent second reviewer or inter-annotator agreement
-is available.
+each), and 6 domains (400 records each). All synthetic records are `human_verified` by
+the project owner as a single reviewer. Separately, the independent 400-example
+human-authored test set was blind second-reviewed on 200 examples by two additional
+reviewers with 100% agreement with original labels (Cohen's kappa = 1.000).
 
 ## Research motivation
 
@@ -131,9 +132,12 @@ project's local artifacts.
 - All 600 semantic groups contain exactly one record per variation.
 - Machine review initially flagged 49 records (16 PoC + 33 full cells); all were repaired
   and re-reviewed.
-- Human verification: all 2,400 records `human_verified` by the project owner as a single
-  reviewer (review log kept in the project's local artifacts). Per-field rubric ratings
-  were not separately recorded; no second reviewer or Cohen's kappa is available.
+- Human verification: all 2,400 synthetic records `human_verified` by the project owner
+  as a single reviewer (review log kept in the project's local artifacts). Per-field
+  rubric ratings were not separately recorded for the synthetic data. The independent
+  400-example human-authored test set had a blind 200-example second review by two
+  additional reviewers: 200/200 intent and variation agreement, Cohen's kappa = 1.000
+  (each reviewer and pairwise). This is a ceiling effect; 200/400 were second-reviewed.
 
 ## Splitting methodology
 
@@ -174,20 +178,23 @@ establish generalization to independently written human Burmese.
 
 **External human-written evaluation:** an independent 400-example human-authored test
 set was collected separately (not included in this repository), validated (0 overlap
-with this dataset), and human-verified by a single reviewer. On it, E3 macro F1 drops to
-0.5568 for XLM-RoBERTa and 0.4526 for mBERT (informal weakest: 0.4612 / 0.3414),
-demonstrating that synthetic in-distribution scores overstate performance on
-independently written Burmese.
+with this dataset), and human-verified. On a blind stratified 200-example subset, two
+additional independent reviewers matched the original labels on all 200 examples for
+both intent and variation (Cohen's kappa = 1.000 each; pairwise = 1.000). On the test set,
+E3 macro F1 drops to 0.5568 for XLM-RoBERTa and 0.4526 for mBERT (informal weakest:
+0.4612 / 0.3414), demonstrating that synthetic in-distribution scores overstate
+performance on independently written Burmese.
 
 ## Known limitations
 
 - Synthetic data does not represent all Myanmar speakers or regional Burmese varieties.
-- Human verification was performed by a single reviewer; no independent second reviewer
-  or inter-annotator agreement exists.
+- Human verification of the 2,400 synthetic records was performed by a single reviewer;
+  no second review was performed on the synthetic records.
 - The independent 400-example human-authored test set is kept separate from this
-  repository and is single-reviewer human-verified; performance drops substantially on it
-  (E3 macro F1 0.5568 XLM-RoBERTa / 0.4526 mBERT vs. synthetic in-distribution 0.9305 /
-  0.8654).
+  repository; its labels were verified by the original annotator and second-reviewed for
+  two additional reviewers on 200 examples (perfect agreement/ceiling effect), not all
+  400. Performance drops substantially on it (E3 macro F1 0.5568 XLM-RoBERTa / 0.4526
+  mBERT vs. synthetic in-distribution 0.9305 / 0.8654).
 - Baseline experiments are CPU-limited: E3 has two seeds (42, 123), while E2/E4/E5 use
   seed 42 only; 1 epoch, max length 64, and no instruction-tuned baseline. The E2→E3
   gain is confounded by training budget; the controlled equal-budget E5 did not beat E2.

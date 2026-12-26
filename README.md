@@ -12,13 +12,16 @@ synthetic variation-aware training improves robustness on independently written 
 > **Status:** Full synthetic dataset generated (600 scenarios / 2,400 records: 300 per
 > intent, 600 per variation, 400 per domain), validated (2,400/2,400), machine-reviewed,
 > and split into grouped stratified 1,696 / 352 / 352 train/validation/test sets. All
-> 2,400 records are now `human_verified` by the project owner as single reviewer (no
-> independent second reviewer / inter-annotator agreement; per-field rubric ratings not
-> recorded). An independent 400-example human-authored test set is also collected and
-> `human_verified` (single reviewer), with RQ4 results showing substantial degradation
-> vs. same-pipeline synthetic scores. See `plan.md` for the full execution plan and
-> `research/` for literature review, research gap, methodology, annotation guidelines,
-> quality reports, and draft paper.
+> 2,400 synthetic records are `human_verified` by the project owner as single reviewer
+> (per-field rubric ratings not recorded for synthetic records). An independent
+> 400-example human-authored test set is also collected and `human_verified`; two
+> additional reviewers blind second-reviewed a stratified 200-example subset and matched
+> all original intent/variation labels (Cohen's kappa = 1.000 each; pairwise = 1.000).
+> RQ4 results show substantial degradation vs. same-pipeline synthetic scores, and the
+> controlled equal-budget E5 experiment shows the E2→E3 gain is confounded by training
+> budget. See `plan.md` for the full execution plan and `research/` for literature
+> review, research gap, methodology, annotation guidelines, quality reports, reviewer
+> agreement report, and draft paper.
 
 ## Project outputs
 
@@ -219,8 +222,12 @@ release, publish:
 `research/Burmese_Synthetic_Pilot_400.csv` (legacy filename) is an independently
 human-authored 400-example test set (`source=human`, `generator_model=None`,
 `generation_version=human-v1`, 0 overlap with the main dataset). All 400 records are
-`human_verified` by the project owner as single reviewer (`data/independent_eval/independent_test_human_verified.jsonl`;
-log `data/independent_eval/human_review_log.json`; no second reviewer or kappa).
+`human_verified` by the project owner (`data/independent_eval/independent_test_human_verified.jsonl`;
+log `data/independent_eval/human_review_log.json`). Two additional identical blind
+reviewers independently annotated a stratified 200-example subset; both agreed with
+original labels on 200/200 intent and 200/200 variation (Cohen's kappa = **1.000** each;
+pairwise kappa = **1.000**; no disagreements/adjudication needed; ceiling effect caveat;
+200/400 second-reviewed). Details: `research/reviewer_agreement_report.md`.
 Validation: 400/400, balanced across all intents/variations/domains. Evaluation
 (`experiments/independent_eval/`):
 
@@ -236,13 +243,14 @@ synthetic test performance (XLM-R E3 0.9305 -> 0.5568; mBERT 0.8654 -> 0.4526).
 
 ## Human verification status
 
-All 2,400 records are `human_verified` (reviewer: project owner; single reviewer;
-decision: accept; logged in `metadata/human_review_log.json`). Machine review history
-remains in `data/validated/full_reviewed.jsonl`, `full_review_report.json`,
-`data/validated/poc_reviewed.jsonl`, and `review_report.json`. No independent second
-reviewer or Cohen's kappa is available; per-field rubric ratings were not recorded. The
-independent human-written test set (400 examples) is also `human_verified` by a single
-reviewer and kept separate from the synthetic release.
+All 2,400 synthetic records are `human_verified` (reviewer: project owner; single
+reviewer; decision: accept; logged in `metadata/human_review_log.json`). Machine review
+history remains in `data/validated/full_reviewed.jsonl`, `full_review_report.json`,
+`data/validated/poc_reviewed.jsonl`, and `review_report.json`. Per-field rubric ratings
+were not recorded for the synthetic dataset, and no second review was performed on the
+2,400 synthetic records. The independent human-written test set (400 examples) is kept
+separate from the synthetic release and has second-reviewer agreement on a blind
+200-example subset (Cohen's kappa = 1.000; two additional reviewers; ceiling effect).
 
 ## Evaluations planned
 
@@ -264,7 +272,7 @@ No results are reported yet; result tables must be populated only from actual ru
   correctness.
 - Unicode normalization/corruption is kept separate from the four natural writing-style
   categories.
-- The independent human test set is kept separate from the synthetic pipeline and HF release; its verification is single-reviewer only.
+- The independent human test set is kept separate from the synthetic pipeline and HF release; its original labels were second-reviewed on a blind 200/400 subset by two additional reviewers (perfect agreement; kappa = 1.000), while synthetic records remain single-reviewer verified.
 
 ## Documentation
 

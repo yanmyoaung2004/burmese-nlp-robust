@@ -9,6 +9,10 @@
 - Automated dataset audit (`scripts/audit_dataset.py`; 31 checks) and
   `research/technical_audit.md`.
 - Blind 200-example second-reviewer package and Cohen's kappa/adjudication script.
+- Completed independent second review by two additional reviewers on the blind
+  200-example subset: 100% agreement with original intent and variation labels
+  (Cohen's kappa 1.000 each; pairwise 1.000; no disagreements/adjudication;
+  `research/reviewer_agreement_report.md`).
 - Taxonomy v2 proposal (not retrofitted to v1 data).
 - GitHub Actions CI, `VERSION` 1.0.0, `.zenodo.json`, Zenodo release guide, and
   `research/reviewer_response.md`.
@@ -42,7 +46,9 @@
 - Automated dataset audit (`scripts/audit_dataset.py`) and GitHub Actions CI.
 
 ### Known limitations
-- Human verification is single-reviewer only; no second reviewer or Cohen's kappa yet.
+- The 2,400 synthetic records were verified by a single reviewer; the independent test
+  set had two additional reviewers on a blind 200/400 subset (perfect agreement; kappa
+  1.000; ceiling effect).
 - No independently trained reviewer model; machine review was assistive.
 - CPU-limited experiments (1 epoch, max length 64, batch 16); no instruction-tuned
   baseline; multi-seed coverage is limited to E3 (seeds 42 and 123).

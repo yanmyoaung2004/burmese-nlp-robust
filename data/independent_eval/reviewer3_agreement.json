@@ -1,0 +1,33 @@
+{
+  "reviewed_examples": 200,
+  "intent": {
+    "n": 200,
+    "percent_agreement": 1.0,
+    "cohen_kappa": 1.0,
+    "confusion_pairs": []
+  },
+  "variation": {
+    "n": 200,
+    "percent_agreement": 1.0,
+    "cohen_kappa": 1.0,
+    "confusion_pairs": []
+  },
+  "disagreement_count": 0,
+  "adjudication_note": "Original labels are preserved; disagreements are listed in the adjudication CSV and must be resolved separately with documented notes.",
+  "reviewer_vs_reviewer": {
+    "compared_with": "research\\reviews\\Reviewer2_Review_200.csv",
+    "n": 200,
+    "intent": {
+      "n": 200,
+      "percent_agreement": 1.0,
+      "cohen_kappa": 1.0,
+      "confusion_pairs": []
+    },
+    "variation": {
+      "n": 200,
+      "percent_agreement": 1.0,
+      "cohen_kappa": 1.0,
+      "confusion_pairs": []
+    }
+  }
+}

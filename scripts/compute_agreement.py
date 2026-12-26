@@ -52,6 +52,12 @@ def main() -> int:
         type=Path,
         default=ROOT / "research" / "second_review_adjudication.csv",
     )
+    parser.add_argument(
+        "--compare-second",
+        type=Path,
+        default=None,
+        help="Optional second completed reviewer CSV to compute pairwise agreement",
+    )
     args = parser.parse_args()
 
     with args.second_csv.open(encoding="utf-8-sig", newline="") as handle:
@@ -115,6 +121,25 @@ def main() -> int:
             "and must be resolved separately with documented notes."
         ),
     }
+
+    if args.compare_second is not None:
+        with args.compare_second.open(encoding="utf-8-sig", newline="") as handle:
+            other_rows = {row["id"]: row for row in csv.DictReader(handle)}
+        common_ids = [row["id"] for row in rows if row["id"] in other_rows]
+        if len(common_ids) != len(rows):
+            print("Second-reviewer files do not cover the same IDs", file=sys.stderr)
+            return 1
+        this_by_id = {row["id"]: row for row in rows}
+        int_a = [this_by_id[i]["reviewer_intent"].strip() for i in common_ids]
+        int_b = [other_rows[i]["reviewer_intent"].strip() for i in common_ids]
+        var_a = [this_by_id[i]["reviewer_variation"].strip() for i in common_ids]
+        var_b = [other_rows[i]["reviewer_variation"].strip() for i in common_ids]
+        report["reviewer_vs_reviewer"] = {
+            "compared_with": str(args.compare_second),
+            "n": len(common_ids),
+            "intent": agreement_section(int_a, int_b, list(INTENTS)),
+            "variation": agreement_section(var_a, var_b, list(VARIATIONS)),
+        }
     args.report.parent.mkdir(parents=True, exist_ok=True)
     args.report.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     args.adjudication.parent.mkdir(parents=True, exist_ok=True)

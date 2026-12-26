@@ -6,10 +6,12 @@
 
 > **Draft status (2026-12-25):** Working paper draft (all reported numbers are actual
 > pipeline outputs). Dataset construction, validation, machine-review, single-reviewer
-> human verification of all 2,400 synthetic records and the 400-example independent
-> human-authored test set, full-data baseline results, and RQ1–RQ4 analysis are included.
-> No independent second reviewer or inter-annotator agreement is available. Author
-> name/affiliation and venue formatting should be confirmed before submission.
+> human verification of all 2,400 synthetic records, human verification of the
+> 400-example independent human-authored test set plus blind 200-example second review
+> by two additional reviewers (Cohen's kappa = 1.000 for intent and variation), full-data
+> baseline results, and RQ1–RQ4 analysis are included. The synthetic 2,400 records remain
+> single-reviewer verified. Author name/affiliation and venue formatting should be
+> confirmed before submission.
 
 ## Abstract
 
@@ -24,8 +26,10 @@ and includes a reproducible generation, validation, and evaluation pipeline. The
 dataset contains 2,400 synthetic records (600 scenarios; 300 records per intent, 600 per
 variation, 400 per domain) that passed structural/Unicode validation, normalized
 deduplication, independent machine review, and human verification by the project owner
-as a single reviewer (no second reviewer or inter-annotator agreement available). On the
-grouped synthetic test split
+as a single reviewer. The independent 400-example human-authored test set was additionally
+second-reviewed on a blind 200-example subset by two additional reviewers, who matched
+all original intent and variation labels (Cohen's kappa = 1.000 each; pairwise = 1.000).
+On the grouped synthetic test split
 (n=352), training with all four variations (E3; 1,696 records) achieved macro F1 of 0.931
 for XLM-RoBERTa and 0.865 for mBERT (seed 42; two-seed means 0.950 and 0.854), versus
 0.033 and 0.247 for standard-only training (E2; 424 records) in CPU runs. However, a
@@ -121,8 +125,10 @@ sets `human_verified`. Human review follows the rubric in
 correctness, meaning preservation, final decision). The project owner reviewed all
 2,400 synthetic records (first the 200-record PoC subset, then the full set) and accepted
 them as a single reviewer (`human_verified`; logs in `metadata/human_review_log.json`
-and `metadata/human_review_log_poc.json`); no second reviewer or Cohen's kappa is
-available. The public Hugging Face release exposes only the six essential columns
+and `metadata/human_review_log_poc.json`); the synthetic records remain single-reviewer
+verified. Separately, 200 of the 400 independent test examples were blind second-reviewed
+by two additional reviewers (Section 5.4; Cohen's kappa = 1.000). The public Hugging Face
+release exposes only the six essential columns
 (`id`, `text`, `intent`, `variation`, `domain`, `semantic_group_id`); internal fields
 (`source`, `review_status`, `normalized_text`, `generator_model`, `generation_version`)
 and provenance/review logs remain local.
@@ -190,8 +196,9 @@ Actual pipeline output for the full 600-scenario / 2,400-record dataset:
 - Per variation: 600 standard, 600 conversational, 600 code-switched, 600 informal
 - Per intent: 300 each across 8 intents; per domain: 400 each across 6 domains
 - Machine review: 2,200 new records reviewed (33 initial flags repaired and re-reviewed)
-- Human verification: all 2,400 `human_verified` (project owner, single reviewer; no
-  second reviewer / inter-annotator agreement)
+- Human verification: all 2,400 synthetic records `human_verified` (project owner,
+  single reviewer); independent test set 400 `human_verified` + blind 200-example
+  second review by two additional reviewers (kappa = 1.000)
 - Grouped stratified split: 1,696 train / 352 validation / 352 test records (424 / 88 /
   88 scenarios), balanced across all 8 intents and 4 variations in every split
 
@@ -278,14 +285,14 @@ the independent human test set (right column).*
 
 ### 5.3 Human evaluation results
 
-Single-reviewer human verification of the full dataset was completed: the project owner
-checked all 2,400 records and accepted them (`human_verified`, final log in
+Single-reviewer human verification of the full synthetic dataset was completed: the
+project owner checked all 2,400 records and accepted them (`human_verified`, final log in
 `metadata/human_review_log.json`; PoC-only log preserved in
 `metadata/human_review_log_poc.json`). Per-field rubric ratings were not separately
-recorded, and no second reviewer or Cohen's kappa is available; no inter-annotator
-agreement is reported.
+recorded for the synthetic dataset; no second review was performed on the 2,400 synthetic
+records. The independent test set's second-review results are reported next.
 
-### 5.4 Independent human-written test set (400 examples; human-verified)
+### 5.4 Independent human-written test set (400 examples; human-verified; 200 second-reviewed)
 
 An independently authored 400-example file (`research/Burmese_Synthetic_Pilot_400.csv`,
 legacy filename) was provided by the project owner. The file originally carried
@@ -295,8 +302,17 @@ placeholder metadata from a template/export; the author corrected the records to
 `indep-scenario-000001`...`indep-scenario-000100`. It passed validation (400/400
 schema/Unicode-valid; 0 overlap with the main synthetic dataset) and is balanced across
 all intents, variations, and domains. All 400 records are `human_verified`
-(`data/independent_eval/independent_test_human_verified.jsonl`; single reviewer, project
-owner; log `data/independent_eval/human_review_log.json`; no second reviewer or kappa).
+(`data/independent_eval/independent_test_human_verified.jsonl`; project owner; log
+`data/independent_eval/human_review_log.json`).
+
+**Second-reviewer reliability.** Two additional reviewers independently annotated a
+stratified blind 200-example subset (25/intent, 50/variation) without seeing original
+labels, model predictions, or each other's labels. Both matched the original labels on
+**200/200 examples for intent and 200/200 for variation** (Cohen's kappa = **1.000** for
+each reviewer for both fields); pairwise Reviewer-2 vs Reviewer-3 agreement was also
+200/200 (kappa = 1.000). No disagreements occurred, so no adjudication was required;
+original labels were unchanged (`research/reviewer_agreement_report.md`). A caveat is
+perfect agreement/ceiling effect, and 200 of 400 examples were second-reviewed.
 
 | Model | Condition | Accuracy | Macro F1 | 95% bootstrap CI |
 |---|---|---:|---:|---|
@@ -365,13 +381,17 @@ independently written Burmese.
 ## 7. Limitations
 
 - Synthetic data does not represent all Myanmar speakers or regional Burmese varieties.
-- Human verification covers all 2,400 records but was performed by a single reviewer
-  (project owner); no independent second reviewer or inter-annotator agreement exists,
-  and per-field rubric ratings were not separately recorded.
+- Human verification of the 2,400 synthetic records was performed by a single reviewer
+  (project owner); no second review was performed on the synthetic records and per-field
+  rubric ratings were not separately recorded.
 - Machine review was performed by separate subagent sessions of the same model family,
   not an independently trained reviewer model, and is assistive only.
-- Human verification of the 400-example independent test set was also performed by a
-  single reviewer (project owner); no independent second reviewer or kappa is available.
+- For the 400-example independent test set, two additional reviewers independently
+  second-reviewed a blind 200-example subset and matched original labels on all 200
+  examples (Cohen's kappa = 1.000 intent and variation; pairwise = 1.000). This is a
+  perfect-agreement ceiling effect, and the remaining 200 examples were reviewed only by
+  the original annotator; reviewer qualifications/independence declarations should be
+  recorded before formal submission.
 - Full-dataset baselines are preliminary and CPU-limited: E3 has two seeds (42, 123),
   while E2/E4/E5 use seed 42 only; 1 epoch, max length 64, batch size 16, no
   instruction-tuned baseline. E2 and E3 differ in both variation coverage and training
@@ -386,9 +406,12 @@ independently written Burmese.
 
 The current artifact provides a documented research gap, annotation guidelines, taxonomy,
 a reproducible generation/validation/evaluation pipeline, a validated and
-human-verified (single reviewer) 2,400-record synthetic benchmark (600 complete
-scenarios), grouped stratified splits, release artifacts, and full-data XLM-R/mBERT
-baseline results. The dataset is publicly available at
+human-verified (single reviewer for synthetic records) 2,400-record synthetic benchmark
+(600 complete scenarios), grouped stratified splits, release artifacts, and full-data
+XLM-R/mBERT baseline results. The independent 400-example human-authored test set was
+additionally blind second-reviewed on 200 examples by two reviewers, matching original
+intent/variation labels on 100% of examples (kappa = 1.000). The dataset is publicly
+available at
 https://huggingface.co/datasets/yanmyoaung/burmese-nlp-robust; the independent
 human-written test set is kept separately (`data/independent_eval/`) and is not included
 in the synthetic release. RQ4 evaluation shows that synthetic in-distribution scores
@@ -416,8 +439,11 @@ independent second reviewers.
   remain in `data/final/`, `data/release/`, and `metadata/`.
 - **Reproduction:** `scripts/process_full.py`, `scripts/apply_reviews.py`,
   `scripts/build_full_metadata.py`, `scripts/build_splits.py`,
-  `scripts/run_baseline_experiments.py`, `scripts/run_independent_eval.py`, and
-  `scripts/build_paper_assets.py`; environment pins in `requirements.lock.txt`.
+  `scripts/run_baseline_experiments.py`, `scripts/run_independent_eval.py`,
+  `scripts/compute_agreement.py`, and `scripts/build_paper_assets.py`, plus
+  `scripts/audit_dataset.py` (31/31 invariant checks); environment pins in
+  `requirements.lock.txt`. Second-review files and agreement report are in
+  `research/reviews/` and `research/reviewer_agreement_report.md`.
 
 ## 10. References
 

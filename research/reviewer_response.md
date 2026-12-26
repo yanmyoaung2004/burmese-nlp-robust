@@ -33,23 +33,26 @@ changes both variation coverage and dataset size/steps.
 - Paper, README, dataset card, and generated tables/figures updated to state this
   correction and remove the earlier overclaim.
 
-## 2. Independent human evaluation needs stronger verification — TOOLKIT READY; HUMAN PENDING
+## 2. Independent human evaluation needs stronger verification — COMPLETED (200-example blind second review)
 
 **Concern:** single-reviewer verification; need second independent Burmese reviewer and
 inter-annotator agreement.
 
 **Action taken:**
-- Created blind 200-example stratified second-reviewer package:
-  `research/second_review_blind_200.csv` (25/intent, 50/variation; original labels
-  withheld) and `research/second_reviewer_guide.md`.
-- Implemented `scripts/compute_agreement.py`: Cohen's kappa separately for intent and
-  variation, percent agreement, confusion pairs, and adjudication CSV preserving original
-  and second labels (no overwriting).
-- Verified the agreement script on a sanity test (self-consistency kappa = 1.0).
-
-**Pending:** actual second Burmese-speaking reviewer must annotate the 200 blind examples;
-then I can compute agreement and document adjudication. This cannot be truthfully
-completed by the same reviewer or an LLM.
+- Created blind stratified 200-example package (25/intent, 50/variation; original labels
+  withheld) and reviewer cheat sheet/guide.
+- Two additional reviewers independently annotated the blind 200-example subset
+  (`research/reviews/Reviewer2_Review_200.csv`, `Reviewer3_Review_200.csv`).
+- Computed Cohen's kappa (`scripts/compute_agreement.py`):
+  - Reviewer 2 vs original: intent 200/200, kappa **1.000**; variation 200/200, kappa **1.000**
+  - Reviewer 3 vs original: intent 200/200, kappa **1.000**; variation 200/200, kappa **1.000**
+  - Reviewer 2 vs Reviewer 3: 200/200, kappa **1.000** for both fields
+  - 0 disagreements; adjudication not required; original labels unchanged.
+- Reviewer notes recorded on 21/200 (R2) and 20/200 (R3) rows; full report in
+  `research/reviewer_agreement_report.md`; JSONs in `data/independent_eval/`.
+- Caveats documented: perfect-agreement ceiling effect; only 200 of 400 independent test
+  examples were second-reviewed; reviewer qualifications/independence declarations should
+  be recorded before publication.
 
 ## 3. Generation provenance not sufficiently public — FIXED
 

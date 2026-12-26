@@ -145,9 +145,14 @@ diversity. Semantic dedup thresholds are configurable and must be documented whe
   with the final log in `metadata/human_review_log.json`. The independent 400-example
   human-authored test set was likewise reviewed and accepted by the project owner
   (`data/independent_eval/independent_test_human_verified.jsonl`;
-  `data/independent_eval/human_review_log.json`). Both reviews are **single-reviewer**:
-  per-field rubric ratings were not separately recorded, and no second reviewer or
-  Cohen's kappa is available.
+  `data/independent_eval/human_review_log.json`). The 2,400 synthetic records remain
+  single-reviewer verified (per-field rubric ratings not separately recorded). For the
+  independent test set, two additional reviewers blind second-reviewed a stratified
+  200-example subset (25/intent, 50/variation) and matched original labels on all 200
+  examples for intent and variation (Cohen's kappa = 1.000 each; pairwise = 1.000;
+  `research/reviewer_agreement_report.md`). This perfect-agreement ceiling effect and the
+  fact that 200/400 examples were second-reviewed are disclosed; no disagreements
+  required adjudication.
 
 ### 4.6 Quality reports
 
