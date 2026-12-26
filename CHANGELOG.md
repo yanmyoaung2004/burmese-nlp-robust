@@ -20,6 +20,9 @@
   `10.5281/zenodo.25653922` (concept DOI `10.5281/zenodo.25653921`).
 - ACL/ARR-style LaTeX manuscript (`paper/main.tex`, `references.bib`, official ACL
   style files, figures, compiled preprint/anonymous PDFs, Overleaf zip).
+- arXiv-ready source bundle (`paper/arxiv_source.zip`) and upload guide
+  (`paper/arxiv_submission_guide.md`); submission requires the owner's arXiv account.
+- Polished preprint wording (removed "project owner"/internal-draft phrasing).
 
 ### Corrected
 - **E2 vs E3 confound:** E2 (424 records) and E3 (1,696 records) differ in training

@@ -10,6 +10,8 @@ This folder contains the ACL/ARR-style LaTeX version of the paper draft
 - `acl.sty`, `acl_natbib.bst` — official ACL style files
 - `figures/` — four figures copied from `research/figures/`
 - `acl_latex_overleaf.zip` — ready-to-upload Overleaf source bundle
+- `arxiv_source.zip` — arXiv-ready LaTeX source bundle (includes compiled `main.bbl`)
+- `arxiv_submission_guide.md` — step-by-step arXiv upload instructions and metadata
 - `main.pdf` — compiled non-anonymous preprint version
 - `main_anonymous.pdf` — compiled anonymous review version (line numbers, author/URLs hidden)
 
@@ -28,6 +30,12 @@ tectonic -X compile main.tex --outdir build
 ```
 
 The draft was compiled with Tectonic 0.17.0 (10 pages total).
+
+### Rebuilding arXiv source zip
+
+After editing `main.tex`, recompile with `--keep-intermediates`, copy the resulting
+`build/main.bbl` next to `main.tex`, then zip `main.tex`, `references.bib`, `main.bbl`,
+`acl.sty`, `acl_natbib.bst`, and `figures/`. Upload `arxiv_source.zip` to arXiv.
 
 ## Review vs. preprint mode
 
