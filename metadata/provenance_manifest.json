@@ -1,0 +1,230 @@
+{
+  "dataset": {
+    "total_records": 2400,
+    "scenarios": 600,
+    "intents": {
+      "information_request": {
+        "description": "A request for factual or general information.\n"
+      },
+      "explanation_request": {
+        "description": "A request to explain a concept, process, or subject.\n"
+      },
+      "recommendation_request": {
+        "description": "A request for suggestions or recommendations.\n"
+      },
+      "comparison_request": {
+        "description": "A request to compare two or more things.\n"
+      },
+      "help_request": {
+        "description": "A request for practical assistance.\n"
+      },
+      "complaint": {
+        "description": "An expression of dissatisfaction about an issue.\n"
+      },
+      "opinion_expression": {
+        "description": "An expression of a personal view or judgment.\n"
+      },
+      "definition_request": {
+        "description": "A request for the meaning of a term or concept.\n"
+      }
+    },
+    "variations": {
+      "standard": {
+        "description": "Grammatically conventional written Burmese.\n",
+        "example": "ကျေးဇူးပြု၍ Python အကြောင်း ရှင်းပြပေးပါ။"
+      },
+      "conversational": {
+        "description": "Natural everyday conversational expressions.\n",
+        "example": "Python အကြောင်း ပြောပြပေးပါ။"
+      },
+      "code_switched": {
+        "description": "Burmese-English code-switching mixed naturally.\n",
+        "example": "Python အကြောင်း explain လုပ်ပေးပါ။"
+      },
+      "informal": {
+        "description": "Informal spelling, contractions, colloquial expressions.\n",
+        "example": "Python အကြောင်း explain လုပ်ပေးပါကွာ။"
+      }
+    },
+    "domains": {
+      "technology": {
+        "description": "Software, devices, internet, AI, and programming.\n",
+        "examples": [
+          "Python",
+          "smartphone",
+          "internet"
+        ]
+      },
+      "education": {
+        "description": "Studying, schools, courses, learning, and exams.\n",
+        "examples": [
+          "university",
+          "online course",
+          "exam preparation"
+        ]
+      },
+      "daily_life": {
+        "description": "Routine life, food, family, health, home, and social plans.\n",
+        "examples": [
+          "cooking",
+          "health checkup",
+          "family plans"
+        ]
+      },
+      "finance": {
+        "description": "Money, banking, payments, budgeting, and investing.\n",
+        "examples": [
+          "bank transfer",
+          "budget",
+          "savings"
+        ]
+      },
+      "shopping": {
+        "description": "Buying products, prices, stores, delivery, and returns.\n",
+        "examples": [
+          "online shopping",
+          "price",
+          "refund"
+        ]
+      },
+      "travel": {
+        "description": "Trips, transport, booking, destinations, and directions.\n",
+        "examples": [
+          "flight",
+          "hotel",
+          "visa"
+        ]
+      }
+    },
+    "records_by_intent": {
+      "comparison_request": 300,
+      "complaint": 300,
+      "definition_request": 300,
+      "explanation_request": 300,
+      "help_request": 300,
+      "information_request": 300,
+      "opinion_expression": 300,
+      "recommendation_request": 300
+    },
+    "records_by_variation": {
+      "code_switched": 600,
+      "conversational": 600,
+      "informal": 600,
+      "standard": 600
+    },
+    "records_by_domain": {
+      "daily_life": 400,
+      "education": 400,
+      "finance": 400,
+      "shopping": 400,
+      "technology": 400,
+      "travel": 400
+    },
+    "splits": {
+      "train": 1696,
+      "validation": 352,
+      "test": 352
+    },
+    "public_parquet_columns": [
+      "id",
+      "text",
+      "intent",
+      "variation",
+      "domain",
+      "semantic_group_id"
+    ],
+    "public_column_notes": {
+      "source": "all 2,400 public synthetic records are `synthetic`",
+      "review_status": "all 2,400 records are `human_verified` (single reviewer)",
+      "normalized_text": "kept local only; NFC normalization can be recomputed from text",
+      "generator_model": "kept local only; see generation.generator_models",
+      "generation_version": "kept local only; dataset version 1.0.0"
+    }
+  },
+  "version": "1.0.0",
+  "release_date": "2026-12-26",
+  "license": "CC-BY-4.0",
+  "hugging_face_dataset": "https://huggingface.co/datasets/yanmyoaung/burmese-nlp-robust",
+  "source_code": "https://github.com/yanmyoaung2004/burmese-nlp-robust",
+  "dataset_language": [
+    "Burmese (my)",
+    "English (en, code-switched subset)"
+  ],
+  "task": "single-label intent classification",
+  "generation": {
+    "method": "hierarchical synthetic generation in parallel LLM subagent batches",
+    "providers": [
+      "opencode-subagent"
+    ],
+    "generator_models": [
+      "opencode-go/deepseek-v4.1-flash"
+    ],
+    "prompt_versions": [
+      "full-subagent-generation-v1",
+      "poc-subagent-generation-v1"
+    ],
+    "generation_settings": {
+      "temperature": null,
+      "top_p": null,
+      "max_tokens": null,
+      "note": "session defaults; not explicitly set per batch"
+    },
+    "batch_count": 56,
+    "requested_examples": 2400,
+    "accepted_examples": 2400,
+    "rejected_examples": 0,
+    "initial_review_flags": 49,
+    "repair_rounds": 32,
+    "batches_with_repairs": 28
+  },
+  "validation": {
+    "schema_and_unicode_accepted": 2400,
+    "rejected": 0,
+    "warnings": 0,
+    "exact_or_normalized_duplicates_removed": 0,
+    "complete_semantic_groups": 600,
+    "incomplete_semantic_groups": 0,
+    "split_strategy": "GroupShuffleSplit by semantic_group_id, stratified by intent",
+    "split_overlap": "none"
+  },
+  "machine_review": {
+    "reviewer": "independent reviewer subagent sessions (same model family)",
+    "reviewed_new_records": 2200,
+    "accepted": 2200,
+    "rejected": 0,
+    "note": "assistive only; not an independently trained reviewer model"
+  },
+  "human_review": {
+    "synthetic_reviewer": "project owner (Yan Myo Aung), single reviewer",
+    "synthetic_records_human_verified": 2400,
+    "independent_test_reviewer": "project owner (Yan Myo Aung), single reviewer",
+    "independent_test_records_human_verified": 400,
+    "second_independent_reviewer": false,
+    "inter_annotator_agreement": "not available (single reviewer)",
+    "per_field_rubric_ratings_recorded": false
+  },
+  "independent_human_test_set": {
+    "examples": 400,
+    "authorship": "human-authored independently of the synthetic dataset",
+    "overlap_with_synthetic_dataset": 0,
+    "included_in_public_synthetic_release": false,
+    "by_intent": {
+      "comparison_request": 52,
+      "complaint": 48,
+      "definition_request": 48,
+      "explanation_request": 52,
+      "help_request": 48,
+      "information_request": 52,
+      "opinion_expression": 48,
+      "recommendation_request": 52
+    },
+    "by_variation": {
+      "code_switched": 100,
+      "conversational": 100,
+      "informal": 100,
+      "standard": 100
+    }
+  },
+  "privacy": "No API credentials, personal data, or raw internal review logs are included.",
+  "notes": "This is a sanitized public provenance summary. Detailed local artifacts (batch metadata, review logs, internal columns) remain in the project's local files; full generation metadata is summarized here."
+}

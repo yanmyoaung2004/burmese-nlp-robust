@@ -81,10 +81,13 @@ regional varieties.
 - `metadata/labels.json` — 8 intent labels and descriptions
 - `metadata/domains.json` — 6 domains
 - `metadata/variations.json` — 4 variation categories
+- `metadata/provenance_manifest.json` — sanitized public provenance summary
+  (generator/provider/prompt version, counts, validation, review procedure)
 
-Internal provenance and review logs (`generation_metadata.jsonl`,
-`human_review_log.json`, `human_review_log_poc.json`, `release_summary.json`) are kept
-in the project's local artifacts and are not part of the public dataset repository.
+Detailed internal artifacts (`generation_metadata.jsonl`, review logs,
+`release_summary.json`) are kept in the project's local artifacts and summarized in
+`provenance_manifest.json`. All public synthetic records have `source=synthetic` and
+`review_status=human_verified` (single reviewer).
 
 ### Record schema
 
@@ -118,8 +121,9 @@ intent/domain, then equivalent conversational, code-switched, and informal varia
 were generated for each scenario sharing one `semantic_group_id`. Batches were produced
 by separate generation sessions with explicit schema/variation rules, validated for
 schema and Unicode correctness, independently machine-reviewed, and repaired when
-flagged. Full generation metadata is retained in the project's local artifacts (not
-published in this dataset repository).
+flagged. A sanitized public provenance summary is provided in
+`metadata/provenance_manifest.json`; full generation metadata is retained in the
+project's local artifacts.
 
 ## Validation and human verification
 

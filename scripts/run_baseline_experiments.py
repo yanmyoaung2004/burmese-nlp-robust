@@ -20,9 +20,13 @@ from src.utils import load_jsonl, write_jsonl  # noqa: E402
 from src.validation.schema import INTENTS  # noqa: E402
 
 CONDITIONS = {
-    "E2_standard": "standard",
-    "E3_all_variations": None,
-    "E4_standard_code_switched": "standard,code_switched",
+    "E2_standard": {"variation_filter": "standard"},
+    "E3_all_variations": {"variation_filter": None},
+    "E4_standard_code_switched": {"variation_filter": "standard,code_switched"},
+    "E5_balanced_mixed_424": {
+        "variation_filter": None,
+        "train_file": "train_mixed_424.jsonl",
+    },
 }
 
 
@@ -74,11 +78,18 @@ def main() -> int:
         model_slug = _slug(model_name)
         summary[model_slug] = {}
         for condition in args.conditions:
-            variation_filter = CONDITIONS[condition]
+            condition_cfg = CONDITIONS[condition]
+            variation_filter = condition_cfg.get("variation_filter")
+            train_for_condition = args.data_dir / condition_cfg.get(
+                "train_file", "train.jsonl"
+            )
+            if not train_for_condition.exists():
+                print(f"Missing condition train file: {train_for_condition}", file=sys.stderr)
+                return 1
             run_dir = args.output_dir / model_slug / condition / f"seed_{args.seed}"
             config = TrainingConfig(
                 model_name=model_name,
-                train_path=str(train_path),
+                train_path=str(train_for_condition),
                 validation_path=str(validation_path),
                 output_dir=str(run_dir),
                 variation_filter=variation_filter,

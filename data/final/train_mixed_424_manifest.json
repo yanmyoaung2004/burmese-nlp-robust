@@ -1,0 +1,31 @@
+{
+  "source": "D:\\Projects_And_Learning\\AI\\hf-dataset\\dev\\data\\final\\train.jsonl",
+  "output": "D:\\Projects_And_Learning\\AI\\hf-dataset\\dev\\data\\final\\train_mixed_424.jsonl",
+  "total_records": 424,
+  "distinct_scenarios": 424,
+  "by_intent": {
+    "comparison_request": 53,
+    "complaint": 53,
+    "definition_request": 53,
+    "explanation_request": 53,
+    "help_request": 53,
+    "information_request": 53,
+    "opinion_expression": 53,
+    "recommendation_request": 53
+  },
+  "by_variation": {
+    "code_switched": 106,
+    "conversational": 106,
+    "informal": 106,
+    "standard": 106
+  },
+  "by_domain": {
+    "daily_life": 74,
+    "education": 70,
+    "finance": 71,
+    "shopping": 72,
+    "technology": 69,
+    "travel": 68
+  },
+  "construction": "One record per semantic scenario; variation assigned round-robin within intent with intent-dependent offset to balance variations; same 424-example budget and 424-scenario diversity as E2 standard-only."
+}

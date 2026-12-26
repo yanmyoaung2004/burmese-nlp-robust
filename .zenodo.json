@@ -1,0 +1,35 @@
+{
+  "title": "BurmeseNLP-Robust: A Synthetic Benchmark for Burmese Linguistic Variation and NLP Robustness",
+  "upload_type": "dataset",
+  "description": "Synthetic Burmese intent-classification benchmark (2,400 records; 600 scenarios; 8 intents; 4 writing-style variations; 6 domains) with grouped splits, validation/evaluation pipeline, independent human-authored test set, and baseline experiments. v1.0.0.",
+  "creators": [
+    {
+      "name": "Aung, Yan Myo"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "version": "1.0.0",
+  "publication_date": "2026-12-26",
+  "keywords": [
+    "Burmese",
+    "Myanmar",
+    "NLP",
+    "intent classification",
+    "code-switching",
+    "linguistic variation",
+    "synthetic data",
+    "benchmark"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://huggingface.co/datasets/yanmyoaung/burmese-nlp-robust",
+      "relation": "isSupplementTo",
+      "resource_type": "dataset"
+    },
+    {
+      "identifier": "https://github.com/yanmyoaung2004/burmese-nlp-robust",
+      "relation": "isSupplementedBy",
+      "resource_type": "software"
+    }
+  ]
+}

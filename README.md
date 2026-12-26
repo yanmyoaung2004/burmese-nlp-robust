@@ -80,6 +80,12 @@ Copy-Item .env.example .env  # fill in provider credentials
 - `data/validated/{validation_report,review_report,quality_report}.json` — PoC reports
 - `metadata/human_review_log.json` — final single-reviewer human verification log (2,400 records)
 - `metadata/human_review_log_poc.json` — earlier PoC-only human verification log (200 records)
+- `metadata/provenance_manifest.json` — sanitized public provenance summary (uploaded to HF)
+- `research/technical_audit.md` — 31/31 automated invariant checks passed (`scripts/audit_dataset.py`)
+- `research/second_reviewer_guide.md` + `research/second_review_blind_200.csv` — blind 200-example second-reviewer package
+- `scripts/compute_agreement.py` — Cohen's kappa intent/variation agreement + adjudication CSV
+- `research/taxonomy_v2_proposal.md` — proposed finer-grained variation subtypes (not applied to v1)
+- `CHANGELOG.md`, `VERSION` (1.0.0), `.zenodo.json`, `research/zenodo_release_guide.md`, `.github/workflows/ci.yml`
 - `metadata/generation_metadata.jsonl` — 56 generation batches (8 PoC + 48 full cells)
 - `data/final/{train,validation,test}.jsonl` — grouped stratified splits (1,696 / 352 / 352)
 - `data/release/{train,validation,test}.parquet` — full local release splits (retain `generator_model`, `generation_version`)
@@ -126,6 +132,24 @@ code-switched 0.8544, informal 0.3941). PoC pilot results (n=32) are in
 These are synthetic-only, in-distribution results and likely optimistic; on the
 independent human-written test set, E3 macro F1 drops to 0.5568 (XLM-R) and 0.4526
 (mBERT), showing that synthetic held-out scores do not establish real-world robustness.
+
+## Review follow-up commands
+
+```powershell
+# Automated dataset/split/release invariant audit -> research/technical_audit.md
+.venv\Scripts\python.exe scripts\audit_dataset.py
+
+# Sanitized public provenance manifest
+.venv\Scripts\python.exe scripts\build_provenance_manifest.py
+
+# Controlled equal-budget experiment: 424 balanced mixed examples (same budget as E2)
+.venv\Scripts\python.exe scripts\build_matched_mixed_subset.py
+.venv\Scripts\python.exe scripts\run_baseline_experiments.py --conditions E5_balanced_mixed_424 --epochs 1 --max-length 64 --batch-size 16 --seed 42 --output-dir experiments\full_e5_matched
+
+# Second reviewer blind sheet and Cohen's kappa after annotation
+.venv\Scripts\python.exe scripts\make_second_review_blind.py
+.venv\Scripts\python.exe scripts\compute_agreement.py research\second_review_blind_200.csv --reference data\independent_eval\independent_test_human_verified.jsonl
+```
 
 ## Pipeline commands
 

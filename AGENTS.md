@@ -25,6 +25,10 @@
   - Publish HF (private-first; requires `hf auth login` or `HF_TOKEN` in `.env`): `.venv\Scripts\python.exe scripts\publish_hf.py <username>/burmese-nlp-robust` (add `--public` after verification)
   - Independent test set: follow `research/independent_test_set_guide.md`; validate with `scripts/validate_independent_test.py`; evaluate saved models with `scripts/run_independent_eval.py`
   - Paper assets: `.venv\Scripts\python.exe scripts\build_paper_assets.py` (writes `research/results_tables.md` + `research/figures/*.png`); independent held-out eval is in `experiments/independent_eval/`
+  - Audit: `.venv\Scripts\python.exe scripts\audit_dataset.py` (31 checks -> `research/technical_audit.md`)
+  - Provenance manifest: `.venv\Scripts\python.exe scripts\build_provenance_manifest.py` -> `metadata/provenance_manifest.json` (public on HF)
+  - Controlled equal-budget experiment: `scripts\build_matched_mixed_subset.py` builds `data/final/train_mixed_424.jsonl`; run condition `E5_balanced_mixed_424` (424 train records / 424 scenarios, matching E2 budget) -> `experiments/full_e5_matched/`
+  - Second reviewer: `scripts\make_second_review_blind.py`, `scripts\compute_agreement.py` (Cohen's kappa; package in `research/second_reviewer_guide.md` / `research/second_review_blind_200.csv`)
 - `transformers` is 5.x; ML imports in `src/evaluation/{train,predict}.py` are lazy so core tests run without torch. CPU training is slow (~4 min per E3 run at max_length 96).
 - `scripts/*.py` insert repo root into `sys.path`; run from repo root.
 

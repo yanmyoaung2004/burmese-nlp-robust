@@ -131,7 +131,12 @@ def main() -> int:
         folder_path=str(args.release_dir),
         path_in_repo="data",
     )
-    public_metadata_files = ["labels.json", "domains.json", "variations.json"]
+    public_metadata_files = [
+        "labels.json",
+        "domains.json",
+        "variations.json",
+        "provenance_manifest.json",
+    ]
     for filename in public_metadata_files:
         path = args.metadata_dir / filename
         if path.exists():
