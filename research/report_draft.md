@@ -1,10 +1,15 @@
 # Evaluating Linguistic Robustness in Burmese NLP: A Synthetic Benchmark for Code-Switching and Orthographic Variation
 
-> **Draft status (2026-12-25):** Working paper draft. Dataset construction, validation,
-> machine-review, single-reviewer human verification of all 2,400 records, full-data
-> baseline results, and an independently human-authored 400-example test set (reviewed
-> and human-verified by the project owner as single reviewer) are actual pipeline
-> outputs. No independent second reviewer or inter-annotator agreement is available.
+**Author:** Yan Myo Aung (project owner)
+**Year:** 2026
+**Keywords:** Burmese NLP, Myanmar, intent classification, code-switching, linguistic variation, synthetic data, robustness, benchmark
+
+> **Draft status (2026-12-25):** Working paper draft (all reported numbers are actual
+> pipeline outputs). Dataset construction, validation, machine-review, single-reviewer
+> human verification of all 2,400 synthetic records and the 400-example independent
+> human-authored test set, full-data baseline results, and RQ1–RQ4 analysis are included.
+> No independent second reviewer or inter-annotator agreement is available. Author
+> name/affiliation and venue formatting should be confirmed before submission.
 
 ## Abstract
 
@@ -109,9 +114,14 @@ deduplication, and optional semantic near-duplicate detection. Machine review us
 separate reviewer prompt/session and sets only `machine_reviewed` or `rejected`; it never
 sets `human_verified`. Human review follows the rubric in
 `research/annotation_guidelines.md` (naturalness, intent correctness, variation
-correctness, meaning preservation, final decision). For the PoC, the project owner
-reviewed all 200 records and accepted them as a single reviewer (`human_verified` logged
-in `metadata/human_review_log.json`); no second reviewer or Cohen's kappa is available.
+correctness, meaning preservation, final decision). The project owner reviewed all
+2,400 synthetic records (first the 200-record PoC subset, then the full set) and accepted
+them as a single reviewer (`human_verified`; logs in `metadata/human_review_log.json`
+and `metadata/human_review_log_poc.json`); no second reviewer or Cohen's kappa is
+available. The public Hugging Face release exposes only the six essential columns
+(`id`, `text`, `intent`, `variation`, `domain`, `semantic_group_id`); internal fields
+(`source`, `review_status`, `normalized_text`, `generator_model`, `generation_version`)
+and provenance/review logs remain local.
 
 ### 3.4 Splitting
 
@@ -125,20 +135,24 @@ and is not part of the synthetic generation pipeline or public synthetic release
 
 ### 4.1 Models
 
-Planned baselines include multilingual encoders XLM-RoBERTa (Conneau et al., 2020) and
-mBERT (Devlin et al., 2019), plus an instruction-tuned model (e.g., Qwen3; Yang et al.,
-2025) or a regional model (SEA-LION; Ng et al., 2025) after verifying tokenizer support,
-license, and compute requirements.
+We fine-tune two multilingual encoders: XLM-RoBERTa-base (Conneau et al., 2020) and
+mBERT (Devlin et al., 2019). Instruction-tuned baselines (e.g., Qwen3; Yang et al.,
+2025; SEA-LION; Ng et al., 2025) were planned but not run because the available compute
+was CPU-only; they remain future work.
 
 ### 4.2 Training conditions
 
 | ID | Training data |
 |---|---|
-| E1 | No fine-tuning (zero-shot / documented baseline protocol) |
+| E1 | No fine-tuning / zero-shot baseline (not run; needs an instruction-tuned model or documented protocol) |
 | E2 | Synthetic standard Burmese only |
 | E3 | Synthetic examples across all variations |
 | E4 | Standard Burmese + code-switching |
-| E5 | Standard Burmese + all variations |
+| E5 | Standard Burmese + all variations (same trainable variation set as E3; not separately run) |
+
+All reported full-data runs use seed 42, 1 epoch, max sequence length 64, batch size 16,
+and CPU training. A second-seed E3 run (seed 123) is included in
+`experiments/full_seed123/` when completed.
 
 ### 4.3 Metrics and statistics
 
@@ -151,8 +165,10 @@ human-verified test set (Evaluation B, 400 examples).
 ## 5. Results
 
 Results below come from actual validation, review, and evaluation artifacts
-(`data/validated/`, `experiments/poc_baselines/`). They are preliminary proof-of-concept
-results, not a full-scale benchmark.
+(`data/validated/`, `experiments/`). Complete generated tables are in
+`research/results_tables.md` and figures in `research/figures/`. Synthetic held-out
+results (Evaluation A) are in-distribution and likely optimistic; the independent human
+test results (Evaluation B) are the primary evidence for RQ4.
 
 ### 5.1 Dataset validation results
 
@@ -168,6 +184,10 @@ Actual pipeline output for the full 600-scenario / 2,400-record dataset:
   second reviewer / inter-annotator agreement)
 - Grouped stratified split: 1,696 train / 352 validation / 352 test records (424 / 88 /
   88 scenarios), balanced across all 8 intents and 4 variations in every split
+
+![Dataset distribution by intent and domain](figures/fig4_dataset_distribution.png)
+
+*Figure 1. Dataset balance across intents and domains (2,400 synthetic records).*
 
 ### 5.2 Model results
 
@@ -210,6 +230,20 @@ seed. Metrics below are computed from actual test predictions
 `experiments/poc_baselines/`) showed the same direction: XLM-R E2 0.0286 vs E3 0.2658
 macro F1; mBERT E2 0.1561 vs E3 0.3514 macro F1.
 
+![Overall macro F1 on synthetic and independent tests](figures/fig1_overall_macro_f1.png)
+
+*Figure 2. Overall macro F1 on the synthetic held-out test (left) and the independent
+human-written test set (right) across E2, E3, and E4.*
+
+![Per-variation macro F1 for E3](figures/fig2_per_variation_e3.png)
+
+*Figure 3. E3 per-variation macro F1 on the synthetic held-out test (left column) and
+the independent human test set (right column).*
+
+![Confusion matrices for E3 on the synthetic test](figures/fig3_confusion_e3_synthetic.png)
+
+*Figure 4. Confusion matrices for E3 (all variations) on the synthetic held-out test.*
+
 ### 5.3 Human evaluation results
 
 Single-reviewer human verification of the full dataset was completed: the project owner
@@ -245,9 +279,9 @@ E3 per-variation macro F1 on the independent test set — XLM-R: standard 0.6575
 conversational 0.4998, code-switched 0.5606, informal 0.4612; mBERT: standard 0.4120,
 conversational 0.4806, code-switched 0.5125, informal 0.3414. Performance drops
 substantially relative to the same-pipeline synthetic test split (e.g., XLM-R E3 macro
-F1 0.9305 -> 0.5568), and informal is weakest for both models under E3/E4. This
-confirms that the same-pipeline synthetic results are optimistic and demonstrates the
-value of independent human-authored evaluation.
+F1 0.9305 -> 0.5568), and informal is weakest for both models under E3/E4 (Figures 2–3).
+This confirms that the same-pipeline synthetic results are optimistic and demonstrates
+the value of independent human-authored evaluation.
 
 ## 6. Discussion
 
@@ -314,5 +348,51 @@ https://huggingface.co/datasets/yanmyoaung/burmese-nlp-robust; the independent
 human-written test set is kept separately (`data/independent_eval/`) and is not included
 in the synthetic release. RQ4 evaluation shows that synthetic in-distribution scores
 overstate performance on independently written Burmese (E3 macro F1 drops to 0.557 for
-XLM-R and 0.453 for mBERT). Experiments should be repeated across multiple seeds,
-instruction-tuned models, and independent second reviewers.
+XLM-R and 0.453 for mBERT). Source code is available at
+https://github.com/yanmyoaung2004/burmese-nlp-robust. Experiments should be repeated
+across multiple seeds, instruction-tuned models, and independent second reviewers.
+
+## 9. Reproducibility and Data Availability
+
+- **Synthetic dataset (public):** https://huggingface.co/datasets/yanmyoaung/burmese-nlp-robust
+  (CC-BY-4.0; 2,400 records; public parquet fields `id`, `text`, `intent`, `variation`,
+  `domain`, `semantic_group_id`; label/domain/variation metadata included).
+- **Source code:** https://github.com/yanmyoaung2004/burmese-nlp-robust
+  (pipeline, validation, evaluation, experiment outputs, documentation, and this draft).
+- **Independent human-written test set (400 examples):** kept separately at
+  `data/independent_eval/independent_test_human_verified.jsonl`; not included in the
+  public synthetic release.
+- **Local-only artifacts:** full records with internal fields (`source`, `review_status`,
+  `normalized_text`, `generator_model`, `generation_version`) and provenance/review logs
+  remain in `data/final/`, `data/release/`, and `metadata/`.
+- **Reproduction:** `scripts/process_full.py`, `scripts/apply_reviews.py`,
+  `scripts/build_full_metadata.py`, `scripts/build_splits.py`,
+  `scripts/run_baseline_experiments.py`, `scripts/run_independent_eval.py`, and
+  `scripts/build_paper_assets.py`; environment pins in `requirements.lock.txt`.
+
+## 10. References
+
+1. Aguilar, G., Kar, S., & Solorio, T. (2020). LinCE: A Centralized Benchmark for Linguistic Code-switching Evaluation. *LREC 2020*. https://aclanthology.org/2020.lrec-1.223/
+2. Aung, T., Montalan, J. R., Ngui, J. G., & Limkonchotiwat, P. (2026). BURMESE-SAN: Burmese NLP Benchmark for Evaluating Large Language Models. *arXiv:2602.18788*. https://arxiv.org/abs/2602.18788
+3. Aye, T., Pa Pa, W., & Naing, H. M. S. (2025). Myanmar-English Code-Switching Speech Dataset: MEASR. *O-COCOSDA 2025*. https://ieeexplore.ieee.org/document/11385063/
+4. Conneau, A., Khandelwal, K., Goyal, N., Chaudhary, V., Wenzek, G., Guzman, F., Grave, E., Ott, M., Zettlemoyer, L., & Stoyanov, V. (2020). Unsupervised Cross-lingual Representation Learning at Scale. *ACL 2020*. https://arxiv.org/abs/1911.02116
+5. de Gibert, O., Attieh, J., Vahtola, T., Aulamo, M., Li, Z., Vazquez, R., Hu, T., & Tiedemann, J. (2025). Scaling Low-Resource MT via Synthetic Data Generation with LLMs. *EMNLP 2025*. https://aclanthology.org/2025.emnlp-main.1408/
+6. Devlin, J., Chang, M.-W., Lee, K., & Toutanova, K. (2019). BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding. *NAACL-HLT 2019*. https://arxiv.org/abs/1810.04805
+7. Heinn, K. S. (2026). Burmese-English Code-Mixed Corpus. *Hugging Face Datasets*. https://huggingface.co/datasets/DatarrX/Burmese-English-Code-Mixed-Corpus
+8. Hlaing, A. M., & Pa Pa, W. (2022). MyanBERTa: A Pre-trained Language Model For Myanmar. *ICCR 2022*. https://huggingface.co/UCSYNLP/MyanBERTa
+9. Hosken, M. (2012). Representing Myanmar in Unicode: Details and Examples (UTN #11, Version 4). *Unicode Technical Note #11*. https://www.unicode.org/notes/tn11/
+10. Htet, A. K., & Dras, M. (2025). Myanmar XNLI: Building a Dataset and Exploring Low-resource Approaches to Natural Language Inference with Myanmar. *Language Resources and Evaluation*. https://arxiv.org/abs/2504.09645
+11. Htike, K. W. W., Thu, Y. K., Zhang, Z., Pa Pa, W., Sagisaka, Y., & Iwahashi, N. (2017). Comparison of Six POS Tagging Methods on 10K Sentences Myanmar Language (Burmese) POS Tagged Corpus. *CICLING 2017*. https://github.com/ye-kyaw-thu/myPOS
+12. Jiang, S., Huang, X., Cai, X., & Lin, N. (2021). Pre-trained Models and Evaluation Data for the Myanmar Language. *ICONIP 2021*.
+13. Khanuja, S., Dandapat, S., Srinivasan, A., Sitaram, S., & Choudhury, M. (2020). GLUECoS: An Evaluation Benchmark for Code-Switched NLP. *ACL 2020*. https://aclanthology.org/2020.acl-main.329/
+14. Ng, R., Nguyen, T. N., Huang, Y., et al. (2025). SEA-LION: Southeast Asian Languages in One Network. *IJCNLP-AACL 2025*. https://arxiv.org/abs/2504.05747
+15. Oo, Y. M., Wattanavekin, T., Li, C., et al. (2020). Burmese Speech Corpus, Finite-State Text Normalization and Pronunciation Grammars with an Application to Text-to-Speech. *LREC 2020*. https://aclanthology.org/2020.lrec-1.777/
+16. Panahi, S., Nedumpozhimana, V., & Kelleher, J. (2026). SynthLLM: An LLM-based Scalable Synthetic Data Generation Pipeline for Low-Resource Languages. *LREC 2026*. https://lrec.elra.info/lrec2026-main-844
+17. Pecher, B., Cegin, J., Belanec, R., Srba, I., Simko, J., & Bielikova, M. (2026). Better as Generators Than Classifiers: Leveraging LLMs and Synthetic Data for Low-Resource Multilingual Classification. *Findings of EACL 2026*. https://arxiv.org/abs/2601.16278
+18. Stickland, A. C., Sengupta, S., Krone, J., Mansour, S., & He, H. (2023). Robustification of Multilingual Language Models to Real-world Noise in Crosslingual Zero-shot Settings with Robust Contrastive Pretraining. *EACL 2023*. https://aclanthology.org/2023.eacl-main.100/
+19. Thant, K. L., Nongpong, K., Thu, Y. K., Aung, T., Wai, K. H., & Oo, T. M. (2025). myNER: Contextualized Burmese Named Entity Recognition with Bidirectional LSTM and fastText Embeddings via Joint Training with POS Tagging. *IEEE ICCI-2025*. https://arxiv.org/abs/2504.04038
+20. Thu, Y. K., Aung, T., Oo, T. M., & Supnithi, T. (2025). KAConvText: Novel Approach to Burmese Sentence Classification using Kolmogorov-Arnold Convolution. *arXiv:2507.06753*. https://arxiv.org/abs/2507.06753
+21. Win, S., & Pa Pa, W. (2021). MyanmarBERT: Myanmar Pre-trained Language Model using BERT. *ICCA 2021*. http://www.nlpresearch-ucsy.edu.mm/mybert.html
+22. Winata, G. I., Cahyawijaya, S., Liu, Z., Lin, Z., Madotto, A., & Fung, P. (2021). Are Multilingual Models Effective in Code-Switching? *CALCS 2021*. https://arxiv.org/abs/2103.13309
+23. Yang, A., Li, A., Yang, B., et al. (2025). Qwen3 Technical Report. *arXiv:2505.09388*. https://arxiv.org/abs/2505.09388
+24. Zhao, R., Liu, Y., Altinger, L., Schuetze, H., & Hedderich, M. A. (2026). Evaluating Robustness of Large Language Models Against Multilingual Typographical Errors. *ACL 2026*. https://aclanthology.org/2026.acl-long.729/

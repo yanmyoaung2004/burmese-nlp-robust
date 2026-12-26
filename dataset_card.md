@@ -193,6 +193,16 @@ CC-BY-4.0. See `LICENSE`.
 
 ## Citation
 
-Citation information will be finalized with the research paper. Until then, cite the
-dataset as **BurmeseNLP-Robust (2026), A Synthetic Benchmark for Burmese Linguistic
-Variation and NLP Robustness**.
+```bibtex
+@dataset{aung_2026_burmese_nlp_robust,
+  author       = {Yan Myo Aung},
+  title        = {BurmeseNLP-Robust: A Synthetic Benchmark for Burmese Linguistic Variation and NLP Robustness},
+  year         = {2026},
+  publisher    = {Hugging Face},
+  howpublished = {Hugging Face Datasets},
+  url          = {https://huggingface.co/datasets/yanmyoaung/burmese-nlp-robust},
+  note         = {Code and working paper: https://github.com/yanmyoaung2004/burmese-nlp-robust}
+}
+```
+
+Please update the author list, paper title, and venue before formal submission.

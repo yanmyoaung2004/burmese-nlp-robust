@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use this dataset or code, please cite it as below."
+type: dataset
+title: "BurmeseNLP-Robust: A Synthetic Benchmark for Burmese Linguistic Variation and NLP Robustness"
+authors:
+  - family-names: Aung
+    given-names: Yan Myo
+year: 2026
+version: 1.0.0
+license: CC-BY-4.0
+repository-code: "https://github.com/yanmyoaung2004/burmese-nlp-robust"
+url: "https://huggingface.co/datasets/yanmyoaung/burmese-nlp-robust"
+keywords:
+  - Burmese
+  - Myanmar
+  - intent classification
+  - code-switching
+  - linguistic variation
+  - synthetic data
+  - robustness
+preferred-citation:
+  type: dataset
+  title: "BurmeseNLP-Robust: A Synthetic Benchmark for Burmese Linguistic Variation and NLP Robustness"
+  authors:
+    - family-names: Aung
+      given-names: Yan Myo
+  year: 2026
+  publisher:
+    name: Hugging Face
+  url: "https://huggingface.co/datasets/yanmyoaung/burmese-nlp-robust"

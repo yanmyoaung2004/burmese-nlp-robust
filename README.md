@@ -3,6 +3,7 @@
 **A Synthetic Benchmark for Burmese Linguistic Variation and NLP Robustness**
 
 **Hugging Face dataset (public):** https://huggingface.co/datasets/yanmyoaung/burmese-nlp-robust
+**Source code:** https://github.com/yanmyoaung2004/burmese-nlp-robust
 
 Research project investigating how multilingual NLP models classify Burmese user intents
 across Standard, Conversational, Code-switched, and Informal writing styles, and whether
@@ -237,4 +238,20 @@ No results are reported yet; result tables must be populated only from actual ru
 
 ## License
 
-To be finalized before dataset publication.
+CC-BY-4.0. See `LICENSE`.
+
+## Citation
+
+```bibtex
+@dataset{aung_2026_burmese_nlp_robust,
+  author       = {Yan Myo Aung},
+  title        = {BurmeseNLP-Robust: A Synthetic Benchmark for Burmese Linguistic Variation and NLP Robustness},
+  year         = {2026},
+  publisher    = {Hugging Face},
+  howpublished = {Hugging Face Datasets},
+  url          = {https://huggingface.co/datasets/yanmyoaung/burmese-nlp-robust},
+  note         = {Code and working paper: https://github.com/yanmyoaung2004/burmese-nlp-robust}
+}
+```
+
+Update author list, paper title, and venue before formal submission.
