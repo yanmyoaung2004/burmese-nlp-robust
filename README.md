@@ -103,27 +103,38 @@ Copy-Item .env.example .env  # fill in provider credentials
 - `dataset_card.md` + `LICENSE` (CC-BY-4.0) — Hugging Face dataset card and license
 - `experiments/poc_baselines/` — PoC baseline summaries, predictions, evaluation reports
 - `experiments/full_baselines/` — full-dataset baseline runs (E2/E3)
-- `experiments/full_e4/` — full-dataset E4 (standard + code-switched) runs (if completed)
+- `experiments/full_e4/` — full-dataset E4 (standard + code-switched) runs
+- `experiments/full_e5_matched/` — controlled equal-budget E5 (424 balanced mixed records)
+- `experiments/full_seed123/` — E3 seed-123 replication
+- `experiments/independent_eval/` — E2/E3/E4/E5 on independent human test set
+- `data/final/train_mixed_424.jsonl` — controlled E5 subset (424 records/424 scenarios, balanced variations)
 
 ### Full-dataset baseline results (test n = 352; seed 42; CPU; 1 epoch; max_length 64)
 
 | Model | Condition | Test accuracy | Test macro F1 | Macro F1 95% bootstrap CI |
 |---|---|---:|---:|---|
-| XLM-RoBERTa-base | E2 standard only | 0.1278 | 0.0333 | [0.023, 0.046] |
-| XLM-RoBERTa-base | E3 all variations | 0.9318 | 0.9305 | [0.902, 0.953] |
-| mBERT | E2 standard only | 0.3153 | 0.2474 | [0.207, 0.286] |
-| mBERT | E3 all variations | 0.8693 | 0.8654 | [0.829, 0.899] |
+| XLM-RoBERTa-base | E2 standard only (424) | 0.1278 | 0.0333 | [0.023, 0.046] |
+| XLM-RoBERTa-base | E3 all variations (1,696) | 0.9318 | 0.9305 | [0.902, 0.953] |
+| XLM-RoBERTa-base | E4 standard + code-switched (848) | 0.6278 | 0.5543 | [0.514, 0.587] |
+| XLM-RoBERTa-base | E5 balanced mixed (424) | 0.1307 | 0.0388 | [0.025, 0.058] |
+| mBERT | E2 standard only (424) | 0.3153 | 0.2474 | [0.207, 0.286] |
+| mBERT | E3 all variations (1,696) | 0.8693 | 0.8654 | [0.829, 0.899] |
+| mBERT | E4 standard + code-switched (848) | 0.6193 | 0.6108 | [0.562, 0.656] |
+| mBERT | E5 balanced mixed (424) | 0.2500 | 0.2047 | [0.171, 0.235] |
+
+**Controlled comparison caveat:** E2 (424 records) and E3 (1,696 records) differ in
+training budget. The equal-budget E5 control (424 balanced mixed records, same 424
+scenarios) did **not** improve over E2 (XLM-R +0.0055 [−0.0111, 0.0230]; mBERT −0.0427
+[−0.0940, 0.0106]), while E3−E5 remains large (XLM-R +0.8918; mBERT +0.6607). The E2→E3
+gain therefore cannot be attributed solely to variation coverage; training budget is a
+major confound. On the independent human test set E5 is also low (XLM-R 0.0268, mBERT
+0.1115); E3 drops to 0.5568 / 0.4526.
 
 Per-variation macro F1 (E3): XLM-R standard 0.9073, conversational 0.9162,
 code-switched 0.9424, informal 0.9564; mBERT standard 0.7418, conversational 0.8840,
-code-switched 0.9658, informal 0.8629. Paired bootstrap E3−E2 macro F1: XLM-R +0.8972
-[0.8658, 0.9258]; mBERT +0.6180 [0.5641, 0.6720].
-
-E4 (standard + code-switched) results: XLM-R accuracy 0.6278, macro F1 0.5543
-(standard 0.6117, conversational 0.5440, code-switched 0.6484, informal 0.3772);
-mBERT accuracy 0.6193, macro F1 0.6108 (standard 0.5844, conversational 0.5189,
-code-switched 0.8544, informal 0.3941). PoC pilot results (n=32) are in
-`experiments/poc_baselines/`.
+code-switched 0.9658, informal 0.8629. E4 per-variation (synthetic): XLM-R standard
+0.6117, conversational 0.5440, code-switched 0.6484, informal 0.3772; mBERT 0.5844,
+0.5189, 0.8544, 0.3941. PoC pilot results (n=32) are in `experiments/poc_baselines/`.
 
 **Second-seed E3 (seed 123):** XLM-R macro F1 0.9687 / accuracy 0.9688; mBERT 0.8421 /
 0.8466. Two-seed E3 mean macro F1: XLM-R **0.9496** (0.9305–0.9687), mBERT **0.8537**
@@ -132,6 +143,7 @@ code-switched 0.8544, informal 0.3941). PoC pilot results (n=32) are in
 These are synthetic-only, in-distribution results and likely optimistic; on the
 independent human-written test set, E3 macro F1 drops to 0.5568 (XLM-R) and 0.4526
 (mBERT), showing that synthetic held-out scores do not establish real-world robustness.
+Also see `research/reviewer_response.md` for the honest methodological correction.
 
 ## Review follow-up commands
 
@@ -239,7 +251,7 @@ reviewer and kept separate from the synthetic release.
 - **Baselines:** XLM-RoBERTa, mBERT, and an instruction-tuned model (checkpoint to be
   chosen after verifying tokenizer support, license, and hardware).
 - **Conditions:** E1 no fine-tuning; E2 standard only; E3 all variations; E4 standard +
-  code-switching; E5 standard + all variations.
+  code-switching; E5 controlled equal-budget balanced mixed 424 (same budget/scenarios as E2).
 - **Metrics:** accuracy, macro F1, per-class and per-variation metrics, confusion
   matrices, semantic-group consistency, confidence intervals, multiple seeds.
 

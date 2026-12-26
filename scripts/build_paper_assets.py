@@ -19,11 +19,17 @@ MODEL_LABELS = {
     "FacebookAI_xlm-roberta-base": "XLM-RoBERTa",
     "google-bert_bert-base-multilingual-cased": "mBERT",
 }
-CONDITIONS = ["E2_standard", "E3_all_variations", "E4_standard_code_switched"]
+CONDITIONS = [
+    "E2_standard",
+    "E3_all_variations",
+    "E4_standard_code_switched",
+    "E5_balanced_mixed_424",
+]
 CONDITION_LABELS = {
     "E2_standard": "E2 standard only",
     "E3_all_variations": "E3 all variations",
     "E4_standard_code_switched": "E4 standard + code-switched",
+    "E5_balanced_mixed_424": "E5 balanced mixed 424",
 }
 VARIATIONS = ["standard", "conversational", "code_switched", "informal"]
 VARIATION_SHORT = ["standard", "conversational", "code-switched", "informal"]
@@ -46,9 +52,12 @@ def find_independent_eval_file(model_slug: str, condition: str) -> Path | None:
         "E2_standard": "E2_standard",
         "E3_all_variations": "E3_all_variations",
         "E4_standard_code_switched": "E4_standard_code_switched",
+        "E5_balanced_mixed_424": "E5_balanced_mixed_424",
     }[condition]
     if condition.startswith("E4"):
         folder = f"experiments_full_e4_{model_slug}_{condition_part}_seed_42_model"
+    elif condition.startswith("E5"):
+        folder = f"experiments_full_e5_matched_{model_slug}_{condition_part}_seed_42_model"
     else:
         folder = f"experiments_full_baselines_{model_slug}_{condition_part}_seed_42_model"
     path = base / folder / "evaluation.json"
@@ -61,6 +70,16 @@ def get_predictions(model_slug: str, condition: str) -> list[dict]:
             ROOT
             / "experiments"
             / "full_e4"
+            / model_slug
+            / condition
+            / "seed_42"
+            / "test_predictions.jsonl"
+        )
+    elif condition.startswith("E5"):
+        path = (
+            ROOT
+            / "experiments"
+            / "full_e5_matched"
             / model_slug
             / condition
             / "seed_42"
@@ -98,6 +117,8 @@ def main() -> int:
         for condition in CONDITIONS:
             if condition == "E4_standard_code_switched":
                 path = ROOT / "experiments" / "full_e4" / model_slug / condition / "seed_42" / "test_evaluation.json"
+            elif condition == "E5_balanced_mixed_424":
+                path = ROOT / "experiments" / "full_e5_matched" / model_slug / condition / "seed_42" / "test_evaluation.json"
             else:
                 path = ROOT / "experiments" / "full_baselines" / model_slug / condition / "seed_42" / "test_evaluation.json"
             if path.exists():
@@ -217,6 +238,21 @@ def main() -> int:
             f"| {model_label} | E3 vs E4 | {comparison_e3_e4['point_difference']:.4f} | "
             f"[{comparison_e3_e4['lower']:.4f}, {comparison_e3_e4['upper']:.4f}] | {comparison_e3_e4['prob_a_better']:.3f} |"
         )
+        for label, a, b in [
+            ("E5 vs E2", "E5_balanced_mixed_424", "E2_standard"),
+            ("E3 vs E5", "E3_all_variations", "E5_balanced_mixed_424"),
+        ]:
+            comp = paired_bootstrap_difference(
+                y_true,
+                [r["y_pred"] for r in preds[a]],
+                [r["y_pred"] for r in preds[b]],
+                n_resamples=1000,
+                seed=42,
+            )
+            markdown.append(
+                f"| {model_label} | {label} | {comp['point_difference']:.4f} | "
+                f"[{comp['lower']:.4f}, {comp['upper']:.4f}] | {comp['prob_a_better']:.3f} |"
+            )
 
     markdown.append("\n## Table 6. Per-intent metrics for E3 (synthetic test)\n")
     markdown.append("| Model | Intent | Precision | Recall | F1 | Support |")
@@ -300,7 +336,7 @@ def main() -> int:
             ]
             ax.bar(x + (i - 0.5) * width, vals, width, label=model_label)
         ax.set_xticks(x)
-        ax.set_xticklabels(["E2", "E3", "E4"])
+        ax.set_xticklabels(["E2", "E3", "E4", "E5*"][: len(CONDITIONS)])
         ax.set_title(title)
         ax.set_ylim(0, 1)
     axes[0].set_ylabel("Macro F1")

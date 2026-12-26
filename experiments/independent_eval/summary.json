@@ -161,6 +161,60 @@
       "n_resamples": 1000
     }
   },
+  "experiments\\full_e5_matched\\FacebookAI_xlm-roberta-base\\E5_balanced_mixed_424\\seed_42\\model": {
+    "overall": {
+      "accuracy": 0.12,
+      "macro_precision": 0.015,
+      "macro_recall": 0.125,
+      "macro_f1": 0.026785714285714284,
+      "support": 400
+    },
+    "variations": {
+      "code_switched": {
+        "accuracy": 0.12,
+        "macro_precision": 0.015,
+        "macro_recall": 0.125,
+        "macro_f1": 0.026785714285714284,
+        "support": 100
+      },
+      "conversational": {
+        "accuracy": 0.12,
+        "macro_precision": 0.015,
+        "macro_recall": 0.125,
+        "macro_f1": 0.026785714285714284,
+        "support": 100
+      },
+      "informal": {
+        "accuracy": 0.12,
+        "macro_precision": 0.015,
+        "macro_recall": 0.125,
+        "macro_f1": 0.026785714285714284,
+        "support": 100
+      },
+      "standard": {
+        "accuracy": 0.12,
+        "macro_precision": 0.015,
+        "macro_recall": 0.125,
+        "macro_f1": 0.026785714285714284,
+        "support": 100
+      }
+    },
+    "worst_variation": "code_switched",
+    "accuracy_ci": {
+      "point": 0.12,
+      "lower": 0.09,
+      "upper": 0.155,
+      "confidence": 0.95,
+      "n_resamples": 1000
+    },
+    "macro_f1_ci": {
+      "point": 0.026785714285714284,
+      "lower": 0.020642201834862386,
+      "upper": 0.03354978354978355,
+      "confidence": 0.95,
+      "n_resamples": 1000
+    }
+  },
   "experiments\\full_baselines\\google-bert_bert-base-multilingual-cased\\E2_standard\\seed_42\\model": {
     "overall": {
       "accuracy": 0.1875,
@@ -319,6 +373,60 @@
       "point": 0.26360305507574033,
       "lower": 0.22477801300307854,
       "upper": 0.2986355213951556,
+      "confidence": 0.95,
+      "n_resamples": 1000
+    }
+  },
+  "experiments\\full_e5_matched\\google-bert_bert-base-multilingual-cased\\E5_balanced_mixed_424\\seed_42\\model": {
+    "overall": {
+      "accuracy": 0.22,
+      "macro_precision": 0.0833013844515442,
+      "macro_recall": 0.21915064102564102,
+      "macro_f1": 0.11148234770018933,
+      "support": 400
+    },
+    "variations": {
+      "code_switched": {
+        "accuracy": 0.25,
+        "macro_precision": 0.09226190476190475,
+        "macro_recall": 0.25,
+        "macro_f1": 0.12662337662337664,
+        "support": 100
+      },
+      "conversational": {
+        "accuracy": 0.23,
+        "macro_precision": 0.1228448275862069,
+        "macro_recall": 0.22916666666666669,
+        "macro_f1": 0.13666666666666666,
+        "support": 100
+      },
+      "informal": {
+        "accuracy": 0.18,
+        "macro_precision": 0.09794207317073171,
+        "macro_recall": 0.17708333333333334,
+        "macro_f1": 0.09671052631578947,
+        "support": 100
+      },
+      "standard": {
+        "accuracy": 0.22,
+        "macro_precision": 0.06127450980392157,
+        "macro_recall": 0.2203525641025641,
+        "macro_f1": 0.09459273527793066,
+        "support": 100
+      }
+    },
+    "worst_variation": "standard",
+    "accuracy_ci": {
+      "point": 0.22,
+      "lower": 0.17993750000000006,
+      "upper": 0.26,
+      "confidence": 0.95,
+      "n_resamples": 1000
+    },
+    "macro_f1_ci": {
+      "point": 0.11148234770018933,
+      "lower": 0.09605069411422232,
+      "upper": 0.1258298022297193,
       "confidence": 0.95,
       "n_resamples": 1000
     }

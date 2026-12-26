@@ -1,5 +1,25 @@
 # Changelog
 
+## Unreleased — review follow-up (2026-12-26)
+
+### Added
+- Controlled equal-budget E5 (424 balanced mixed records / 424 scenarios) for XLM-R and
+  mBERT, with synthetic and independent human-test evaluations.
+- Sanitized public provenance manifest (`metadata/provenance_manifest.json`).
+- Automated dataset audit (`scripts/audit_dataset.py`; 31 checks) and
+  `research/technical_audit.md`.
+- Blind 200-example second-reviewer package and Cohen's kappa/adjudication script.
+- Taxonomy v2 proposal (not retrofitted to v1 data).
+- GitHub Actions CI, `VERSION` 1.0.0, `.zenodo.json`, Zenodo release guide, and
+  `research/reviewer_response.md`.
+
+### Corrected
+- **E2 vs E3 confound:** E2 (424 records) and E3 (1,696 records) differ in training
+  budget. E5 equal-budget balanced mixed training did **not** beat E2 (synthetic macro
+  F1: XLM-R 0.0388 vs 0.0333; mBERT 0.2047 vs 0.2474; independent: 0.0268 vs 0.0531;
+  0.1115 vs 0.0827). Claims that E2→E3 gains are due to variation coverage alone were
+  removed/qualified; RQ3 remains open pending budget-matched controls.
+
 ## 1.0.0 — 2026-12-26
 
 ### Added
@@ -29,8 +49,8 @@
 - Independent test set is not included in the public synthetic dataset release.
 
 ### Planned / v1.1+
-- Apply controlled equal-budget variation experiments (E5 balanced mixed 424) and
-  multi-seed E2/E4 runs.
+- Run multi-seed E2/E4/E5 and compute-matched equal-step controls (E5 seed 42 completed;
+  see Unreleased entry).
 - Complete second-reviewer annotation and agreement report.
 - Expand taxonomy annotations after independent linguistic verification.
 - Instruction-tuned baseline (Qwen / SEA-LION) on GPU.

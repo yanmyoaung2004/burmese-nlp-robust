@@ -26,13 +26,16 @@ variation, 400 per domain) that passed structural/Unicode validation, normalized
 deduplication, independent machine review, and human verification by the project owner
 as a single reviewer (no second reviewer or inter-annotator agreement available). On the
 grouped synthetic test split
-(n=352), training with all four variations (E3) achieved macro F1 of 0.931 for
-XLM-RoBERTa and 0.865 for mBERT (seed 42; two-seed means 0.950 and 0.854), versus 0.033
-and 0.247 for standard-only training (E2) in CPU runs, with paired-bootstrap confidence
-intervals excluding zero. On
-the independent human-authored, human-verified test set (400 examples), E3 macro F1
-drops to 0.557 (XLM-RoBERTa) and 0.453 (mBERT), with informal and conversational styles
-weakest. Multiple seeds and instruction-tuned baselines remain future work.
+(n=352), training with all four variations (E3; 1,696 records) achieved macro F1 of 0.931
+for XLM-RoBERTa and 0.865 for mBERT (seed 42; two-seed means 0.950 and 0.854), versus
+0.033 and 0.247 for standard-only training (E2; 424 records) in CPU runs. However, a
+controlled equal-budget experiment (E5; 424 balanced mixed records from 424 scenarios)
+did not outperform E2 (macro F1 0.039 vs 0.033 for XLM-RoBERTa; 0.205 vs 0.247 for
+mBERT), showing that the E2→E3 gain is confounded by the 4× training budget. On the
+independent human-authored, human-verified test set (400 examples), E3 macro F1 drops to
+0.557 (XLM-RoBERTa) and 0.453 (mBERT), with informal and conversational styles weakest.
+Multiple seeds, equal-step/budget controls, and instruction-tuned baselines remain
+future work.
 
 ## 1. Introduction
 
@@ -148,11 +151,18 @@ was CPU-only; they remain future work.
 | E1 | No fine-tuning / zero-shot baseline (not run; needs an instruction-tuned model or documented protocol) |
 | E2 | Synthetic standard Burmese only |
 | E3 | Synthetic examples across all variations |
-| E4 | Standard Burmese + code-switching |
-| E5 | Standard Burmese + all variations (same trainable variation set as E3; not separately run) |
+| E4 | Standard Burmese + code-switching (848 records) |
+| E5 | Controlled equal-budget balanced mixed 424 records (424 scenarios; 106 per variation, 53 per intent) |
 
 All reported full-data runs use seed 42, 1 epoch, max sequence length 64, batch size 16,
 and CPU training, except the E3 seed-123 replication in `experiments/full_seed123/`.
+
+**Controlled comparison design.** E2 uses 424 records from 424 scenarios (standard only).
+E3 uses all 1,696 training records (4× budget). To isolate variation coverage from
+training budget, E5 uses the same 424-example budget and 424 distinct scenarios as E2,
+selecting one variation per scenario balanced across the four variations and intents
+(`data/final/train_mixed_424.jsonl`). Any difference between E2 and E5 is therefore not
+explained by training-set size or scenario count.
 
 ### 4.3 Metrics and statistics
 
@@ -204,9 +214,11 @@ seed. Metrics below are computed from actual test predictions
 | XLM-RoBERTa-base | E2 standard only | 0.1278 | 0.0574 | 0.1278 | 0.0333 | [0.023, 0.046] |
 | XLM-RoBERTa-base | E3 all variations | 0.9318 | 0.9408 | 0.9318 | 0.9305 | [0.902, 0.953] |
 | XLM-RoBERTa-base | E4 standard + code-switched | 0.6278 | 0.6662 | 0.6278 | 0.5543 | [0.514, 0.587] |
+| XLM-RoBERTa-base | E5 balanced mixed 424 | 0.1307 | 0.1407 | 0.1307 | 0.0388 | [0.025, 0.058] |
 | mBERT | E2 standard only | 0.3153 | 0.3581 | 0.3153 | 0.2474 | [0.207, 0.286] |
 | mBERT | E3 all variations | 0.8693 | 0.8730 | 0.8693 | 0.8654 | [0.829, 0.899] |
 | mBERT | E4 standard + code-switched | 0.6193 | 0.6901 | 0.6193 | 0.6108 | [0.562, 0.656] |
+| mBERT | E5 balanced mixed 424 | 0.2500 | 0.3246 | 0.2500 | 0.2047 | [0.171, 0.235] |
 
 **Per-variation macro F1 (full test set, 88 records per variation):**
 
@@ -215,9 +227,11 @@ seed. Metrics below are computed from actual test predictions
 | XLM-RoBERTa-base | E2 standard only | 0.0489 | 0.0278 | 0.0281 | 0.0281 |
 | XLM-RoBERTa-base | E3 all variations | 0.9073 | 0.9162 | 0.9424 | 0.9564 |
 | XLM-RoBERTa-base | E4 standard + code-switched | 0.6117 | 0.5440 | 0.6484 | 0.3772 |
+| XLM-RoBERTa-base | E5 balanced mixed 424 | 0.0668 | 0.0278 | 0.0278 | 0.0278 |
 | mBERT | E2 standard only | 0.3560 | 0.2454 | 0.1443 | 0.1759 |
 | mBERT | E3 all variations | 0.7418 | 0.8840 | 0.9658 | 0.8629 |
 | mBERT | E4 standard + code-switched | 0.5844 | 0.5189 | 0.8544 | 0.3941 |
+| mBERT | E5 balanced mixed 424 | 0.1493 | 0.2327 | 0.2143 | 0.1809 |
 
 **Paired bootstrap difference (E3 − E2 macro F1, 1000 resamples, full test set):**
 
@@ -233,6 +247,16 @@ accuracy 0.8466. Across the two seeds, E3 mean macro F1 is **0.9496** (range
 large E2→E3 gap with modest seed variance. Per-variation seed-123 macro F1: XLM-R
 standard 0.9886, conversational 0.9657, code-switched 0.9886, informal 0.9319; mBERT
 standard 0.7422, conversational 0.8848, code-switched 0.9415, informal 0.7867.
+
+**Controlled equal-budget result (E5 vs E2).** E5 (424 balanced mixed records, 424
+scenarios) did not improve over E2 (424 standard records, 424 scenarios):
+- XLM-RoBERTa: E5 0.0388 vs E2 0.0333 macro F1; paired difference +0.0055, 95% CI
+  [−0.0111, 0.0230], probability E5 better 0.710.
+- mBERT: E5 0.2047 vs E2 0.2474 macro F1; paired difference −0.0427, 95% CI
+  [−0.0940, 0.0106], probability E5 better 0.052 (E2 slightly favored).
+- E3 vs E5 differences are large for both models (XLM-R +0.8918 [0.8573, 0.9227];
+  mBERT +0.6607 [0.6159, 0.7077]), showing that the E3 advantage coincides with its 4×
+  larger training budget/steps rather than variation coverage at equal budget.
 
 **PoC pilot results** (n = 32 test; seed 42; 3 epochs; max length 96; CPU; stored in
 `experiments/poc_baselines/`) showed the same direction: XLM-R E2 0.0286 vs E3 0.2658
@@ -279,46 +303,56 @@ owner; log `data/independent_eval/human_review_log.json`; no second reviewer or 
 | XLM-RoBERTa-base | E2 standard only | 0.1225 | 0.0531 | [0.037, 0.070] |
 | XLM-RoBERTa-base | E3 all variations | 0.5825 | 0.5568 | [0.522, 0.590] |
 | XLM-RoBERTa-base | E4 standard + code-switched | 0.4125 | 0.3636 | [0.326, 0.397] |
+| XLM-RoBERTa-base | E5 balanced mixed 424 | 0.1200 | 0.0268 | [0.021, 0.034] |
 | mBERT | E2 standard only | 0.1875 | 0.0827 | [0.067, 0.096] |
 | mBERT | E3 all variations | 0.4850 | 0.4526 | [0.415, 0.489] |
 | mBERT | E4 standard + code-switched | 0.3225 | 0.2636 | [0.225, 0.299] |
+| mBERT | E5 balanced mixed 424 | 0.2200 | 0.1115 | [0.096, 0.126] |
 
 E3 per-variation macro F1 on the independent test set — XLM-R: standard 0.6575,
 conversational 0.4998, code-switched 0.5606, informal 0.4612; mBERT: standard 0.4120,
 conversational 0.4806, code-switched 0.5125, informal 0.3414. Performance drops
 substantially relative to the same-pipeline synthetic test split (e.g., XLM-R E3 macro
 F1 0.9305 -> 0.5568), and informal is weakest for both models under E3/E4 (Figures 2–3).
-This confirms that the same-pipeline synthetic results are optimistic and demonstrates
-the value of independent human-authored evaluation.
+E5 on the independent test set is also low (XLM-R 0.0268; mBERT 0.1115), consistent
+with the equal-budget synthetic finding. This confirms that the same-pipeline synthetic
+results are optimistic and demonstrates the value of independent human-authored
+evaluation.
 
 ## 6. Discussion
 
 **RQ1 (accuracy across variations):** On the synthetic held-out full test split (n=352),
 E3 (all variations) achieved high in-distribution accuracy/macro F1 for XLM-R
-(0.9318 accuracy; 0.9305 macro F1) and mBERT (0.8693 accuracy; 0.8654 macro F1), whereas
-E2 (standard-only training) performed much worse overall (XLM-R 0.0333 macro F1; mBERT
-0.2474 macro F1). The high E3 scores are synthetic-only, single-seed results and likely
-benefit from shared generation distribution/templates; they do not establish real-world
-accuracy.
+(0.9318 accuracy; 0.9305 macro F1 seed 42; two-seed mean 0.9496) and mBERT (0.8693
+accuracy; 0.8654 macro F1 seed 42; two-seed mean 0.8537), whereas E2 (standard-only
+training) performed much worse overall (XLM-R 0.0333 macro F1; mBERT 0.2474 macro F1).
+The high E3 scores are synthetic-only and likely benefit from shared generation
+distribution/templates; they do not establish real-world accuracy.
 
 **RQ2 (which variation causes the largest drop):** Under E2, code-switched and informal
 variations were weakest for mBERT (0.1443 and 0.1759 macro F1 vs 0.3560 standard); XLM-R
-E2 was near chance across all variations. E4 (standard + code-switched) transferred
-strongly to code-switched test examples (XLM-R 0.6484; mBERT 0.8544) but remained weak
-on unseen informal style (XLM-R 0.3772; mBERT 0.3941), showing that variation coverage
-during training matters more than a generic "multilingual" advantage. Under E3, per-
-variation differences were small and did not consistently single out code-switching
-(XLM-R worst: standard 0.9073; mBERT worst: standard 0.7418, with code-switched highest
-at 0.9658). These patterns are likely affected by the synthetic generation/template
-distribution and must not be interpreted as intrinsic linguistic difficulty without
-human-written evaluation.
+E2 was near chance across all variations. E4 (standard + code-switched, 848 records)
+produced stronger code-switched synthetic scores (XLM-R 0.6484; mBERT 0.8544) but
+remained weak on unseen informal style (XLM-R 0.3772; mBERT 0.3941); however, E4 also
+has 2× E2's training budget, so this is not a clean budget-matched causal comparison.
+Under E3, per-variation differences were small and did not consistently single out
+code-switching (XLM-R worst: standard 0.9073; mBERT worst: standard 0.7418, with
+code-switched highest at 0.9658). These patterns are likely affected by the synthetic
+generation/template distribution and must not be interpreted as intrinsic linguistic
+difficulty without human-written evaluation.
 
-**RQ3 (synthetic data for robustness):** E3 improved macro F1 over E2 for both encoders
-with large paired-bootstrap intervals excluding zero (XLM-R +0.8972; mBERT +0.6180),
-while E4 was intermediate (XLM-R 0.5543; mBERT 0.6108 macro F1). This demonstrates that
-variation-aware synthetic training is necessary to handle variations within this
-synthetic benchmark, but it is an in-distribution result on synthetic data and does not
-yet establish robustness to independently written Burmese.
+**RQ3 (synthetic data for robustness):** Although E3 improved macro F1 over E2 for both
+encoders (XLM-R +0.8972; mBERT +0.6180), **this comparison is confounded by training
+budget**: E3 uses 1,696 training records while E2 uses 424. The controlled equal-budget
+E5 experiment (424 balanced mixed records, 424 scenarios) shows **no improvement over
+E2**: synthetic macro F1 is 0.0388 vs 0.0333 for XLM-R and 0.2047 vs 0.2474 for mBERT;
+on the independent human test set E5 is 0.0268 vs 0.0531 for XLM and 0.1115 vs 0.0827
+for mBERT. Paired differences for E5−E2 include zero (XLM +0.0055 [−0.0111, 0.0230];
+mBERT −0.0427 [−0.0940, 0.0106]). Therefore the E2→E3 gain cannot be attributed solely to
+variation-aware data; it is at least largely a data-scale/optimization-budget effect.
+RQ3 remains open and requires compute-matched and equal-step controls, tuned
+hyperparameters, and multi-seed evaluation before claiming robustness benefits from
+synthetic variation-aware training.
 
 **RQ4 (generalization to human-written data):** Evaluation on the independently
 human-authored, human-verified 400-example test set (Section 5.4) shows substantial
@@ -339,9 +373,12 @@ independently written Burmese.
 - Human verification of the 400-example independent test set was also performed by a
   single reviewer (project owner); no independent second reviewer or kappa is available.
 - Full-dataset baselines are preliminary and CPU-limited: E3 has two seeds (42, 123),
-  while E2/E4 use seed 42 only; 1 epoch, max length 64, batch size 16, no
-  instruction-tuned baseline. The high synthetic E3 scores likely reflect same-pipeline
-  synthetic distribution overlap rather than real-world generalization.
+  while E2/E4/E5 use seed 42 only; 1 epoch, max length 64, batch size 16, no
+  instruction-tuned baseline. E2 and E3 differ in both variation coverage and training
+  budget; the controlled equal-budget E5 did not beat E2, so the E3 gain is confounded
+  with data scale/steps. E4 has 848 records and is likewise not budget-matched to E2/E5.
+  The high synthetic E3 scores likely reflect same-pipeline synthetic distribution
+  overlap rather than real-world generalization.
 - Unicode corruption and normalization differences are intentionally kept separate from
   natural writing-style variation.
 
@@ -356,9 +393,13 @@ https://huggingface.co/datasets/yanmyoaung/burmese-nlp-robust; the independent
 human-written test set is kept separately (`data/independent_eval/`) and is not included
 in the synthetic release. RQ4 evaluation shows that synthetic in-distribution scores
 overstate performance on independently written Burmese (E3 macro F1 drops to 0.557 for
-XLM-R and 0.453 for mBERT). Source code is available at
+XLM-R and 0.453 for mBERT). The controlled equal-budget E5 experiment also shows that
+the E2→E3 gap cannot be attributed solely to variation coverage: at 424 training
+examples, balanced mixed training did not beat standard-only training (0.039 vs 0.033
+XLM-R; 0.205 vs 0.247 mBERT macro F1). Source code is available at
 https://github.com/yanmyoaung2004/burmese-nlp-robust. Experiments should be repeated
-across multiple seeds, instruction-tuned models, and independent second reviewers.
+across multiple seeds, compute-matched controls, instruction-tuned models, and
+independent second reviewers.
 
 ## 9. Reproducibility and Data Availability
 

@@ -142,26 +142,32 @@ split) and stratified by `intent` so every split contains all 8 intents and all 
 variations. No semantic group appears in more than one split. Split sizes: 1,696 / 352 /
 352 records (424 / 88 / 88 scenarios).
 
-## Baseline results (actual runs; synthetic test n = 352; single seed; CPU; 1 epoch; max length 64)
+## Baseline results (actual runs; synthetic test n = 352; CPU; 1 epoch; max length 64; E3 has two seeds 42/123, others seed 42)
 
-| Model | Condition | Accuracy | Macro F1 | 95% bootstrap CI |
-|---|---|---:|---:|---|
-| XLM-RoBERTa-base | E2 standard only | 0.1278 | 0.0333 | [0.023, 0.046] |
-| XLM-RoBERTa-base | E3 all variations | 0.9318 | 0.9305 | [0.902, 0.953] |
-| XLM-RoBERTa-base | E4 standard + code-switched | 0.6278 | 0.5543 | [0.514, 0.587] |
-| mBERT | E2 standard only | 0.3153 | 0.2474 | [0.207, 0.286] |
-| mBERT | E3 all variations | 0.8693 | 0.8654 | [0.829, 0.899] |
-| mBERT | E4 standard + code-switched | 0.6193 | 0.6108 | [0.562, 0.656] |
+| Model | Condition | Training size | Accuracy | Macro F1 | 95% bootstrap CI |
+|---|---|---:|---:|---:|---|
+| XLM-RoBERTa-base | E2 standard only | 424 | 0.1278 | 0.0333 | [0.023, 0.046] |
+| XLM-RoBERTa-base | E3 all variations | 1,696 | 0.9318 | 0.9305 | [0.902, 0.953] |
+| XLM-RoBERTa-base | E4 standard + code-switched | 848 | 0.6278 | 0.5543 | [0.514, 0.587] |
+| XLM-RoBERTa-base | E5 balanced mixed | 424 | 0.1307 | 0.0388 | [0.025, 0.058] |
+| mBERT | E2 standard only | 424 | 0.3153 | 0.2474 | [0.207, 0.286] |
+| mBERT | E3 all variations | 1,696 | 0.8693 | 0.8654 | [0.829, 0.899] |
+| mBERT | E4 standard + code-switched | 848 | 0.6193 | 0.6108 | [0.562, 0.656] |
+| mBERT | E5 balanced mixed | 424 | 0.2500 | 0.2047 | [0.171, 0.235] |
 
 E3 per-variation macro F1 — XLM-R: standard 0.9073, conversational 0.9162,
 code-switched 0.9424, informal 0.9564; mBERT: standard 0.7418, conversational 0.8840,
 code-switched 0.9658, informal 0.8629.
 
 Paired bootstrap E3−E2 macro F1: XLM-R +0.8972 [0.8658, 0.9258]; mBERT +0.6180
-[0.5641, 0.6720].
+[0.5641, 0.6720]. A second E3 seed (123) gave macro F1 0.9687 for XLM-RoBERTa and
+0.8421 for mBERT (two-seed means 0.9496 and 0.8537).
 
-A second E3 seed (123) gave macro F1 0.9687 for XLM-RoBERTa and 0.8421 for mBERT
-(two-seed means 0.9496 and 0.8537).
+**Controlled equal-budget caveat:** E2 (424 standard records) and E3 (1,696 records)
+differ in training budget. E5 (424 balanced mixed records from the same 424 scenarios
+as E2) did not outperform E2 (XLM-R 0.0388 vs 0.0333; mBERT 0.2047 vs 0.2474; paired
+differences include zero), while E3−E5 remains large. The E2→E3 gain therefore cannot be
+attributed solely to variation coverage; training budget is a major confound.
 
 These are synthetic-only in-distribution results and are likely optimistic; they do not
 establish generalization to independently written human Burmese.
@@ -182,8 +188,9 @@ independently written Burmese.
   repository and is single-reviewer human-verified; performance drops substantially on it
   (E3 macro F1 0.5568 XLM-RoBERTa / 0.4526 mBERT vs. synthetic in-distribution 0.9305 /
   0.8654).
-- Baseline experiments are CPU-limited: single seed, 1 epoch, max length 64, and no
-  instruction-tuned baseline.
+- Baseline experiments are CPU-limited: E3 has two seeds (42, 123), while E2/E4/E5 use
+  seed 42 only; 1 epoch, max length 64, and no instruction-tuned baseline. The E2→E3
+  gain is confounded by training budget; the controlled equal-budget E5 did not beat E2.
 - Unicode corruption/normalization differences are intentionally kept separate from the
   four natural writing-style variation categories.
 
