@@ -100,6 +100,9 @@ Copy-Item .env.example .env  # fill in provider credentials
 - `research/independent_test_set_guide.md`, `research/independent_test_set_howto.md`,
   `research/independent_test_set_template.csv`, `research/independent_test_set_fillable.csv`
   — workflow/templates for the independent human-written evaluation set (RQ4)
+- `paper/main.tex`, `paper/references.bib`, `paper/acl_latex_overleaf.zip` — ACL/ARR-style
+  LaTeX manuscript with 24 BibTeX references, figures, and anonymous-review toggle;
+  compiled PDFs at `paper/main.pdf` (preprint) and `paper/main_anonymous.pdf`
 - `research/Burmese_Synthetic_Pilot_400.csv` — 400-example independent human-authored test set (legacy filename)
 - `data/independent_eval/independent_test_human_verified.jsonl` — 400 `human_verified` independent test records
 - `data/independent_eval/human_review_log.json`, `validation_report.json`

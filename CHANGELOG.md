@@ -18,6 +18,8 @@
   `research/reviewer_response.md`.
 - Zenodo archival of GitHub release `v1.0.0`: version DOI
   `10.5281/zenodo.25653922` (concept DOI `10.5281/zenodo.25653921`).
+- ACL/ARR-style LaTeX manuscript (`paper/main.tex`, `references.bib`, official ACL
+  style files, figures, compiled preprint/anonymous PDFs, Overleaf zip).
 
 ### Corrected
 - **E2 vs E3 confound:** E2 (424 records) and E3 (1,696 records) differ in training

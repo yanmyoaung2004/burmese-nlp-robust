@@ -1,24 +1,24 @@
 # Submission Metadata and Declarations (Fill-in Template)
 
-**Status:** Draft placeholders — complete every `[ ]` before submission.
-**Recommended format:** LaTeX (ACL/ARR style, compiled on Overleaf) unless the chosen venue requires Word.
+**Status:** LaTeX paper generated at `paper/main.tex` (ACL/ARR style). Confirm the remaining `[ ]` items before submission.
+**Format chosen:** LaTeX (ACL/ARR style, compiled on Overleaf).
 
 ## 1. Author information
 
 - Full name: Yan Myo Aung
 - Affiliation (proposed): University of Bedfordshire (via STI Myanmar College), Myanmar — `[confirm exact wording and country]`
 - Email: ymyo44277@gmail.com
-- ORCID iD (optional): `[not in vault — create at orcid.org or leave blank]`
-- Single author? `[confirm; current CITATION.cff lists one author]`
+- ORCID iD (optional): skipped (optional; create at orcid.org if wanted later)
+- Single author? confirmed: sole author
 - Current status: final-year B.Sc. (Hons) Computer Science student (expected April 2027)
 - CRediT roles (draft for single author): Conceptualization, Data curation, Methodology, Software, Validation, Investigation, Writing – original draft, Writing – review & editing
 
 ## 2. Target venue
 
 - Venue / workshop / journal: `[ ]`
-- Template (ACL/ARR recommended; use venue template if different): `[ ]`
-- Anonymous / double-blind review? `[ ]`
-- Page limit: `[ ]`
+- Template: ACL/ARR style (`paper/main.tex`)
+- Anonymous / double-blind review?: supported via `\reviewsubmissiontrue` toggle
+- Page limit: `[ ]` (current compiled draft: 10 pages total; main content ~9 pages before references — likely needs trimming for an 8-page limit)
 
 ## 3. Second reviewers (for Acknowledgments)
 

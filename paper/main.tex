@@ -1,0 +1,340 @@
+\documentclass[11pt]{article}
+
+% Build mode:
+%   \reviewsubmissionfalse -> non-anonymous preprint (author block shown, URLs shown)
+%   \reviewsubmissiontrue  -> anonymous ACL/ARR review build (author hidden, identifying URLs hidden)
+% Before an anonymous submission, also check the text for self-identifying details.
+\newif\ifreviewsubmission
+\reviewsubmissionfalse
+
+\ifreviewsubmission
+  \usepackage[review]{acl}
+\else
+  \usepackage[preprint]{acl}
+\fi
+
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{inconsolata}
+\usepackage{graphicx}
+\usepackage{booktabs}
+
+% URLs used in the paper; withheld automatically in anonymous review mode.
+\newcommand{\repoURL}{%
+  \ifreviewsubmission\emph{(URL withheld for anonymous review)}%
+  \else\url{https://github.com/yanmyoaung2004/burmese-nlp-robust}\fi}
+\newcommand{\hfURL}{%
+  \ifreviewsubmission\emph{(URL withheld for anonymous review)}%
+  \else\url{https://huggingface.co/datasets/yanmyoaung/burmese-nlp-robust}\fi}
+\newcommand{\doiURL}{%
+  \ifreviewsubmission\emph{(DOI withheld for anonymous review)}%
+  \else\url{https://doi.org/10.5281/zenodo.25653922}\fi}
+\newcommand{\conceptDOIURL}{%
+  \ifreviewsubmission\emph{(DOI withheld for anonymous review)}%
+  \else\url{https://doi.org/10.5281/zenodo.25653921}\fi}
+
+\title{Evaluating Linguistic Robustness in Burmese NLP: A Synthetic Benchmark for Code-Switching and Orthographic Variation}
+
+\author{Yan Myo Aung \\
+  University of Bedfordshire \\
+  via STI Myanmar College, Myanmar \\
+  \texttt{ymyo44277@gmail.com}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Burmese (Myanmar) is a low-resource language with limited NLP resources, and existing benchmarks do not systematically evaluate how multilingual models handle natural linguistic variation in user intent classification. We present \textbf{BurmeseNLP-Robust}, a synthetic benchmark design for Burmese intent classification across four primary variations (Standard, Conversational, Burmese-English code-switched, and Informal) and six domains. The benchmark uses eight intent categories, links equivalent variants via semantic group IDs, enforces stratified group-based splits to prevent scenario leakage, and includes a reproducible generation, validation, and evaluation pipeline. The full dataset contains 2,400 synthetic records (600 scenarios; 300 records per intent, 600 per variation, 400 per domain) that passed structural/Unicode validation, normalized deduplication, independent machine review, and human verification by the project owner as a single reviewer. The independent 400-example human-authored test set was additionally second-reviewed on a blind 200-example subset by two additional reviewers, who matched all original intent and variation labels (Cohen's kappa = 1.000 each; pairwise = 1.000). On the grouped synthetic test split ($n=352$), training with all four variations (E3; 1,696 records) achieved macro F1 of 0.931 for XLM-RoBERTa and 0.865 for mBERT (seed 42; two-seed means 0.950 and 0.854), versus 0.033 and 0.247 for standard-only training (E2; 424 records) in CPU runs. However, a controlled equal-budget experiment (E5; 424 balanced mixed records from 424 scenarios) did not outperform E2 (macro F1 0.039 vs.\ 0.033 for XLM-RoBERTa; 0.205 vs.\ 0.247 for mBERT), showing that the E2$\rightarrow$E3 gain is confounded by the 4$\times$ training budget. On the independent human-authored, human-verified test set (400 examples), E3 macro F1 drops to 0.557 (XLM-RoBERTa) and 0.453 (mBERT), with informal and conversational styles weakest. Multiple seeds, equal-step/budget controls, and instruction-tuned baselines remain future work.
+\end{abstract}
+
+\section{Introduction}
+
+Burmese speakers express the same intent differently across formal writing, everyday conversation, code-switching with English, and informal chat styles. Multilingual NLP models may degrade under such variation, but existing Burmese resources focus on other tasks or standard monolingual text: myXNLI extends NLI to Myanmar \citep{htet2025myanmar}, BURMESE-SAN evaluates LLMs on seven broad subtasks \citep{aung2026burmese}, and resources such as myPOS and myNER target POS tagging and named entity recognition \citep{htike2017comparison,thant2025myner}. Burmese-English code-switching resources are scarce and either unlabeled \citep{heinn2026burmese} or speech-only \citep{aye2025myanmar}.
+
+This project asks four research questions:
+\begin{itemize}
+  \item \textbf{RQ1:} How accurately do multilingual NLP models classify Burmese user intents across different linguistic variations?
+  \item \textbf{RQ2:} Which types of Burmese linguistic variation cause the greatest reduction in classification performance?
+  \item \textbf{RQ3:} Can synthetic Burmese training data improve model robustness across linguistic variations?
+  \item \textbf{RQ4:} Does training with synthetic data generalize to independently written, human-validated Burmese examples?
+\end{itemize}
+
+\section{Related Work}
+
+Burmese pre-trained encoders include MyanmarBERT \citep{win2021myanmarbert}, Burmese BERT/ELECTRA \citep{jiang2021pre}, and MyanBERTa \citep{hlaing2022myanberta}. Evaluation resources include myXNLI with community construction plus expert verification \citep{htet2025myanmar} and BURMESE-SAN \citep{aung2026burmese}. Burmese resources also include speech corpora with finite-state text normalization and pronunciation grammars \citep{oo2020burmese}. Burmese sentence classification datasets exist for hate speech, news classification, and ethnic language identification \citep{thu2025kaconvtext}, but not for a controlled intent taxonomy across writing styles.
+
+Code-switching benchmarks such as GLUECoS \citep{khanuja2020gluecos} and LinCE \citep{aguilar2020lince} do not cover Burmese, and prior work shows multilingual models do not automatically handle code-switching well \citep{winata2021multilingual}. Synthetic data can help low-resource classification and translation \citep{pecher2026better,degibert2025scaling,panahi2026synthllm}, while multilingual robustness studies show noise and typographical errors disproportionately affect lower-resource languages \citep{zhao2026evaluating,stickland2023robustification}. Our project separates Unicode normalization/corruption from natural writing style variation and evaluates variation-aware training with human verification as a prerequisite for real-world claims.
+
+\section{Dataset Construction}
+
+\subsection{Taxonomy and Schema}
+
+The dataset uses eight intents (\path{information_request}, \path{explanation_request}, \path{recommendation_request}, \path{comparison_request}, \path{help_request}, \path{complaint}, \path{opinion_expression}, \path{definition_request}), four primary variations (\path{standard}, \path{conversational}, \path{code_switched}, \path{informal}), and six domains (\path{technology}, \path{education}, \path{daily_life}, \path{finance}, \path{shopping}, \path{travel}). Each record follows a Pydantic-enforced schema with \path{id}, \path{text}, \path{intent}, \path{variation}, \path{domain}, \path{source}, \path{generator_model}, \path{semantic_group_id}, \path{generation_version}, and \path{review_status}. Original \path{text} is preserved; NFC-normalized text is stored separately.
+
+Ambiguous label boundaries (e.g., \path{information_request} vs.\ \path{explanation_request} vs.\ \path{definition_request}, and \path{complaint} vs.\ \path{opinion_expression}) are governed by \path{research/annotation_guidelines.md}.
+
+\subsection{Generation}
+
+The proof of concept targeted 50 semantic scenarios (200 records); after single-reviewer human verification it was scaled to the full target of 600 scenarios / 2,400 records. The full dataset is balanced: 300 records per intent (75 scenarios $\times$ 4 variations), 600 records per variation, and 400 records per domain (100 scenarios $\times$ 4). Generation used 48 parallel intent$\times$domain cell batches (plus the original 8 PoC batches) with each batch validated for schema, Unicode, duplicate text, and semantic-group completeness. Across all 600 semantic groups, every group contains exactly one standard, conversational, code-switched, and informal variant. All 2,400 records passed structural/Unicode validation and normalization deduplication. Machine review initially flagged 49 records (16 in the PoC + 33 in the full cells), all of which were repaired and re-reviewed. Human verification was completed by the project owner as a single reviewer for all 2,400 records (\path{human_verified}).
+
+\subsection{Validation and Review Pipeline}
+
+Validation checks include Pydantic schema enforcement, duplicate ID detection, Unicode checks (replacement characters, control/format/surrogate code points, unexpected whitespace, Myanmar script presence, leading combining marks; following Myanmar Unicode representation guidance \citep{hosken2012representing}), NFC normalization deduplication, and optional semantic near-duplicate detection. Machine review uses a separate reviewer prompt/session and sets only \path{machine_reviewed} or \path{rejected}; it never sets \path{human_verified}. Human review follows the rubric in \path{research/annotation_guidelines.md} (naturalness, intent correctness, variation correctness, meaning preservation, final decision). The project owner reviewed all 2,400 synthetic records (first the 200-record PoC subset, then the full set) and accepted them as a single reviewer (\path{human_verified}; logs in \path{metadata/human_review_log.json} and \path{metadata/human_review_log_poc.json}); the synthetic records remain single-reviewer verified. Separately, 200 of the 400 independent test examples were blind second-reviewed by two additional reviewers (Section~\ref{sec:independent}; Cohen's kappa = 1.000). The public Hugging Face release exposes only the six essential columns (\path{id}, \path{text}, \path{intent}, \path{variation}, \path{domain}, \path{semantic_group_id}); internal fields (\path{source}, \path{review_status}, \path{normalized_text}, \path{generator_model}, \path{generation_version}) and provenance/review logs remain local.
+
+\subsection{Splitting}
+
+Splits are group-based by \path{semantic_group_id} using scikit-learn \path{GroupShuffleSplit}, keeping all variants of a scenario in the same split. The planned synthetic split ratio is 70\% train / 15\% validation / 15\% test. An independently human-authored 400-example test set was collected separately (\path{data/independent_eval/independent_test_human_verified.jsonl}) and is not part of the synthetic generation pipeline or public synthetic release.
+
+\section{Methodology}
+
+\subsection{Models}
+
+We fine-tune two multilingual encoders: XLM-RoBERTa-base \citep{conneau2020unsupervised} and mBERT \citep{devlin2019bert}. Instruction-tuned baselines (e.g., Qwen3; \citealp{yang2025qwen3}; SEA-LION; \citealp{ng2025sea}) were planned but not run because the available compute was CPU-only; they remain future work.
+
+\subsection{Training Conditions}
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lp{0.72\columnwidth}@{}}
+\toprule
+ID & Training data \\
+\midrule
+E1 & No fine-tuning / zero-shot baseline (not run; needs an instruction-tuned model or documented protocol) \\
+E2 & Synthetic standard Burmese only \\
+E3 & Synthetic examples across all variations \\
+E4 & Standard Burmese + code-switching (848 records) \\
+E5 & Controlled equal-budget balanced mixed 424 records (424 scenarios; 106 per variation, 53 per intent) \\
+\bottomrule
+\end{tabular}
+\caption{Training conditions.}
+\label{tab:conditions}
+\end{table}
+
+All reported full-data runs use seed 42, 1 epoch, max sequence length 64, batch size 16, and CPU training, except the E3 seed-123 replication in \path{experiments/full_seed123/}.
+
+\textbf{Controlled comparison design.} E2 uses 424 records from 424 scenarios (standard only). E3 uses all 1,696 training records (4$\times$ budget). To isolate variation coverage from training budget, E5 uses the same 424-example budget and 424 distinct scenarios as E2, selecting one variation per scenario balanced across the four variations and intents (\path{data/final/train_mixed_424.jsonl}). Any difference between E2 and E5 is therefore not explained by training-set size or scenario count.
+
+\subsection{Metrics and Statistics}
+
+Metrics include accuracy, macro precision/recall/F1, per-class metrics, per-variation macro F1, confusion matrices, semantic-group consistency, bootstrap confidence intervals, paired bootstrap comparisons, and multiple random seeds where feasible. Evaluation includes synthetic held-out test (Evaluation A) and the independent human-authored human-verified test set (Evaluation B, 400 examples).
+
+\section{Results}\label{sec:results}
+
+Results below come from actual validation, review, and evaluation artifacts (\path{data/validated/}, \path{experiments/}). Complete generated tables are in \path{research/results_tables.md} and figures in \path{research/figures/}. Synthetic held-out results (Evaluation A) are in-distribution and likely optimistic; the independent human test results (Evaluation B) are the primary evidence for RQ4.
+
+\subsection{Dataset Validation Results}
+
+Actual pipeline output for the full 600-scenario / 2,400-record dataset:
+\begin{itemize}
+  \item Raw candidate records: 2,400
+  \item Structurally/Unicode-valid records: 2,400 (0 rejected, 0 warnings)
+  \item Duplicate records removed (exact + normalized): 0
+  \item Semantic groups: 600 (all complete, 4 variations each)
+  \item Per variation: 600 standard, 600 conversational, 600 code-switched, 600 informal
+  \item Per intent: 300 each across 8 intents; per domain: 400 each across 6 domains
+  \item Machine review: 2,200 new records reviewed (33 initial flags repaired and re-reviewed)
+  \item Human verification: all 2,400 synthetic records \path{human_verified} (project owner, single reviewer); independent test set 400 \path{human_verified} + blind 200-example second review by two additional reviewers (kappa = 1.000)
+  \item Grouped stratified split: 1,696 train / 352 validation / 352 test records (424 / 88 / 88 scenarios), balanced across all 8 intents and 4 variations in every split
+\end{itemize}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4_dataset_distribution.png}
+\caption{Dataset balance across intents and domains (2,400 synthetic records).}
+\label{fig:distribution}
+\end{figure*}
+
+\subsection{Model Results}
+
+\textbf{Full-dataset runs} used the grouped stratified split (1,696 train / 352 validation / 352 test records; 424 / 88 / 88 scenarios; all 8 intents and 4 variations in each split). Settings: seed 42, 1 epoch, max length 64, batch size 16, CPU training, single seed. Metrics below are computed from actual test predictions (\path{experiments/full_baselines/summary.json}).
+
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+Model & Cond. & Accuracy & Macro precision & Macro recall & Macro F1 & 95\% bootstrap CI \\
+\midrule
+XLM-RoBERTa-base & E2 & 0.1278 & 0.0574 & 0.1278 & 0.0333 & [0.023, 0.046] \\
+XLM-RoBERTa-base & E3 & 0.9318 & 0.9408 & 0.9318 & 0.9305 & [0.902, 0.953] \\
+XLM-RoBERTa-base & E4 & 0.6278 & 0.6662 & 0.6278 & 0.5543 & [0.514, 0.587] \\
+XLM-RoBERTa-base & E5 & 0.1307 & 0.1407 & 0.1307 & 0.0388 & [0.025, 0.058] \\
+mBERT & E2 & 0.3153 & 0.3581 & 0.3153 & 0.2474 & [0.207, 0.286] \\
+mBERT & E3 & 0.8693 & 0.8730 & 0.8693 & 0.8654 & [0.829, 0.899] \\
+mBERT & E4 & 0.6193 & 0.6901 & 0.6193 & 0.6108 & [0.562, 0.656] \\
+mBERT & E5 & 0.2500 & 0.3246 & 0.2500 & 0.2047 & [0.171, 0.235] \\
+\bottomrule
+\end{tabular}
+\caption{Overall full-test results on the synthetic held-out test ($n=352$). Conditions are defined in Table~\ref{tab:conditions}: E2 standard only; E3 all variations; E4 standard + code-switched; E5 balanced mixed 424.}
+\label{tab:overall-synthetic}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+Model & Cond. & Standard & Conversational & Code-switched & Informal \\
+\midrule
+XLM-RoBERTa-base & E2 & 0.0489 & 0.0278 & 0.0281 & 0.0281 \\
+XLM-RoBERTa-base & E3 & 0.9073 & 0.9162 & 0.9424 & 0.9564 \\
+XLM-RoBERTa-base & E4 & 0.6117 & 0.5440 & 0.6484 & 0.3772 \\
+XLM-RoBERTa-base & E5 & 0.0668 & 0.0278 & 0.0278 & 0.0278 \\
+mBERT & E2 & 0.3560 & 0.2454 & 0.1443 & 0.1759 \\
+mBERT & E3 & 0.7418 & 0.8840 & 0.9658 & 0.8629 \\
+mBERT & E4 & 0.5844 & 0.5189 & 0.8544 & 0.3941 \\
+mBERT & E5 & 0.1493 & 0.2327 & 0.2143 & 0.1809 \\
+\bottomrule
+\end{tabular}
+\caption{Per-variation macro F1 on the synthetic held-out test (88 records per variation).}
+\label{tab:per-variation}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+Model & Comparison & Point difference & 95\% CI & Probability first better \\
+\midrule
+XLM-RoBERTa-base & E3 $-$ E2 & +0.8972 & [0.8658, 0.9258] & 1.000 \\
+mBERT & E3 $-$ E2 & +0.6180 & [0.5641, 0.6720] & 1.000 \\
+\bottomrule
+\end{tabular}
+\caption{Paired bootstrap difference (E3 $-$ E2 macro F1, 1000 resamples, full test set).}
+\label{tab:bootstrap}
+\end{table*}
+
+\textbf{Multi-seed E3 check (seed 123).} E3 was repeated with seed 123 (same CPU settings). XLM-R achieved macro F1 0.9687 / accuracy 0.9688; mBERT achieved macro F1 0.8421 / accuracy 0.8466. Across the two seeds, E3 mean macro F1 is \textbf{0.9496} (range 0.9305--0.9687) for XLM-R and \textbf{0.8537} (range 0.8421--0.8654) for mBERT, confirming the large E2$\rightarrow$E3 gap with modest seed variance. Per-variation seed-123 macro F1: XLM-R standard 0.9886, conversational 0.9657, code-switched 0.9886, informal 0.9319; mBERT standard 0.7422, conversational 0.8848, code-switched 0.9415, informal 0.7867.
+
+\textbf{Controlled equal-budget result (E5 vs.\ E2).} E5 (424 balanced mixed records, 424 scenarios) did not improve over E2 (424 standard records, 424 scenarios):
+\begin{itemize}
+  \item XLM-RoBERTa: E5 0.0388 vs.\ E2 0.0333 macro F1; paired difference +0.0055, 95\% CI [$-$0.0111, 0.0230], probability E5 better 0.710.
+  \item mBERT: E5 0.2047 vs.\ E2 0.2474 macro F1; paired difference $-$0.0427, 95\% CI [$-$0.0940, 0.0106], probability E5 better 0.052 (E2 slightly favored).
+  \item E3 vs.\ E5 differences are large for both models (XLM-R +0.8918 [0.8573, 0.9227]; mBERT +0.6607 [0.6159, 0.7077]), showing that the E3 advantage coincides with its 4$\times$ larger training budget/steps rather than variation coverage at equal budget.
+\end{itemize}
+
+\textbf{PoC pilot results} ($n=32$ test; seed 42; 3 epochs; max length 96; CPU; stored in \path{experiments/poc_baselines/}) showed the same direction: XLM-R E2 0.0286 vs.\ E3 0.2658 macro F1; mBERT E2 0.1561 vs.\ E3 0.3514 macro F1.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_overall_macro_f1.png}
+\caption{Overall macro F1 on the synthetic held-out test (left) and the independent human-written test set (right) across E2, E3, and E4.}
+\label{fig:overall-f1}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_per_variation_e3.png}
+\caption{E3 per-variation macro F1 on the synthetic held-out test (left column) and the independent human test set (right column).}
+\label{fig:per-variation-f1}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_confusion_e3_synthetic.png}
+\caption{Confusion matrices for E3 (all variations) on the synthetic held-out test.}
+\label{fig:confusion}
+\end{figure*}
+
+\subsection{Human Evaluation Results}
+
+Single-reviewer human verification of the full synthetic dataset was completed: the project owner checked all 2,400 records and accepted them (\path{human_verified}, final log in \path{metadata/human_review_log.json}; PoC-only log preserved in \path{metadata/human_review_log_poc.json}). Per-field rubric ratings were not separately recorded for the synthetic dataset; no second review was performed on the 2,400 synthetic records. The independent test set's second-review results are reported next.
+
+\subsection{Independent Human-Written Test Set}\label{sec:independent}
+
+An independently authored 400-example file (\path{research/Burmese_Synthetic_Pilot_400.csv}, legacy filename) was provided by the project owner. The file originally carried placeholder metadata from a template/export; the author corrected the records to \path{source=human}, \path{generator_model=None}, \path{generation_version=human-v1}, IDs \path{indep-000001} through \path{indep-000400}, and semantic groups \path{indep-scenario-000001} through \path{indep-scenario-000100}. It passed validation (400/400 schema/Unicode-valid; 0 overlap with the main synthetic dataset) and is balanced across all intents, variations, and domains. All 400 records are \path{human_verified} (\path{data/independent_eval/independent_test_human_verified.jsonl}; project owner; log \path{data/independent_eval/human_review_log.json}).
+
+\textbf{Second-reviewer reliability.} Two additional reviewers independently annotated a stratified blind 200-example subset (25/intent, 50/variation) without seeing original labels, model predictions, or each other's labels. Both matched the original labels on \textbf{200/200 examples for intent and 200/200 for variation} (Cohen's kappa = \textbf{1.000} for each reviewer for both fields); pairwise Reviewer-2 vs.\ Reviewer-3 agreement was also 200/200 (kappa = 1.000). No disagreements occurred, so no adjudication was required; original labels were unchanged (\path{research/reviewer_agreement_report.md}). A caveat is perfect agreement/ceiling effect, and 200 of 400 examples were second-reviewed.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+Model & Cond. & Accuracy & Macro F1 & 95\% bootstrap CI \\
+\midrule
+XLM-R & E2 & 0.1225 & 0.0531 & [0.037, 0.070] \\
+XLM-R & E3 & 0.5825 & 0.5568 & [0.522, 0.590] \\
+XLM-R & E4 & 0.4125 & 0.3636 & [0.326, 0.397] \\
+XLM-R & E5 & 0.1200 & 0.0268 & [0.021, 0.034] \\
+mBERT & E2 & 0.1875 & 0.0827 & [0.067, 0.096] \\
+mBERT & E3 & 0.4850 & 0.4526 & [0.415, 0.489] \\
+mBERT & E4 & 0.3225 & 0.2636 & [0.225, 0.299] \\
+mBERT & E5 & 0.2200 & 0.1115 & [0.096, 0.126] \\
+\bottomrule
+\end{tabular}
+\caption{Overall performance on the independent human-written test set ($n=400$). XLM-R = XLM-RoBERTa-base; conditions as in Table~\ref{tab:conditions}.}
+\label{tab:overall-independent}
+\end{table}
+
+E3 per-variation macro F1 on the independent test set---XLM-R: standard 0.6575, conversational 0.4998, code-switched 0.5606, informal 0.4612; mBERT: standard 0.4120, conversational 0.4806, code-switched 0.5125, informal 0.3414. Performance drops substantially relative to the same-pipeline synthetic test split (e.g., XLM-R E3 macro F1 0.9305 $\rightarrow$ 0.5568), and informal is weakest for both models under E3/E4 (Figures~\ref{fig:overall-f1}--\ref{fig:per-variation-f1}). E5 on the independent test set is also low (XLM-R 0.0268; mBERT 0.1115), consistent with the equal-budget synthetic finding. This confirms that the same-pipeline synthetic results are optimistic and demonstrates the value of independent human-authored evaluation.
+
+\section{Discussion}
+
+\textbf{RQ1 (accuracy across variations):} On the synthetic held-out full test split ($n=352$), E3 (all variations) achieved high in-distribution accuracy/macro F1 for XLM-R (0.9318 accuracy; 0.9305 macro F1 seed 42; two-seed mean 0.9496) and mBERT (0.8693 accuracy; 0.8654 macro F1 seed 42; two-seed mean 0.8537), whereas E2 (standard-only training) performed much worse overall (XLM-R 0.0333 macro F1; mBERT 0.2474 macro F1). The high E3 scores are synthetic-only and likely benefit from shared generation distribution/templates; they do not establish real-world accuracy.
+
+\textbf{RQ2 (which variation causes the largest drop):} Under E2, code-switched and informal variations were weakest for mBERT (0.1443 and 0.1759 macro F1 vs.\ 0.3560 standard); XLM-R E2 was near chance across all variations. E4 (standard + code-switched, 848 records) produced stronger code-switched synthetic scores (XLM-R 0.6484; mBERT 0.8544) but remained weak on unseen informal style (XLM-R 0.3772; mBERT 0.3941); however, E4 also has 2$\times$ E2's training budget, so this is not a clean budget-matched causal comparison. Under E3, per-variation differences were small and did not consistently single out code-switching (XLM-R worst: standard 0.9073; mBERT worst: standard 0.7418, with code-switched highest at 0.9658). These patterns are likely affected by the synthetic generation/template distribution and must not be interpreted as intrinsic linguistic difficulty without human-written evaluation.
+
+\textbf{RQ3 (synthetic data for robustness):} Although E3 improved macro F1 over E2 for both encoders (XLM-R +0.8972; mBERT +0.6180), \textbf{this comparison is confounded by training budget}: E3 uses 1,696 training records while E2 uses 424. The controlled equal-budget E5 experiment (424 balanced mixed records, 424 scenarios) shows \textbf{no improvement over E2}: synthetic macro F1 is 0.0388 vs.\ 0.0333 for XLM-R and 0.2047 vs.\ 0.2474 for mBERT; on the independent human test set E5 is 0.0268 vs.\ 0.0531 for XLM and 0.1115 vs.\ 0.0827 for mBERT. Paired differences for E5$-$E2 include zero (XLM +0.0055 [$-$0.0111, 0.0230]; mBERT $-$0.0427 [$-$0.0940, 0.0106]). Therefore the E2$\rightarrow$E3 gain cannot be attributed solely to variation-aware data; it is at least largely a data-scale/optimization-budget effect. RQ3 remains open and requires compute-matched and equal-step controls, tuned hyperparameters, and multi-seed evaluation before claiming robustness benefits from synthetic variation-aware training.
+
+\textbf{RQ4 (generalization to human-written data):} Evaluation on the independently human-authored, human-verified 400-example test set (Section~\ref{sec:independent}) shows substantial degradation relative to the same-pipeline synthetic test: E3 macro F1 is 0.5568 for XLM-R and 0.4526 for mBERT, with informal weakest (0.4612 and 0.3414). This supports the concern that synthetic held-out scores are optimistic and demonstrates that synthetic variation-aware training does not by itself guarantee generalization to independently written Burmese.
+
+\section{Limitations}
+
+\begin{itemize}
+  \item Synthetic data does not represent all Myanmar speakers or regional Burmese varieties.
+  \item Human verification of the 2,400 synthetic records was performed by a single reviewer (project owner); no second review was performed on the synthetic records and per-field rubric ratings were not separately recorded.
+  \item Machine review was performed by separate subagent sessions of the same model family, not an independently trained reviewer model, and is assistive only.
+  \item For the 400-example independent test set, two additional reviewers independently second-reviewed a blind 200-example subset and matched original labels on all 200 examples (Cohen's kappa = 1.000 intent and variation; pairwise = 1.000). This is a perfect-agreement ceiling effect, and the remaining 200 examples were reviewed only by the original annotator; reviewer names, qualifications, and explicit independence declarations were not recorded with the annotation files.
+  \item Full-dataset baselines are preliminary and CPU-limited: E3 has two seeds (42, 123), while E2/E4/E5 use seed 42 only; 1 epoch, max length 64, batch size 16, no instruction-tuned baseline. E2 and E3 differ in both variation coverage and training budget; the controlled equal-budget E5 did not beat E2, so the E3 gain is confounded with data scale/steps. E4 has 848 records and is likewise not budget-matched to E2/E5. The high synthetic E3 scores likely reflect same-pipeline synthetic distribution overlap rather than real-world generalization.
+  \item Unicode corruption and normalization differences are intentionally kept separate from natural writing-style variation.
+\end{itemize}
+
+\section{Conclusion}
+
+The current artifact provides a documented research gap, annotation guidelines, taxonomy, a reproducible generation/validation/evaluation pipeline, a validated and human-verified (single reviewer for synthetic records) 2,400-record synthetic benchmark (600 complete scenarios), grouped stratified splits, release artifacts, and full-data XLM-R/mBERT baseline results. The independent 400-example human-authored test set was additionally blind second-reviewed on 200 examples by two reviewers, matching original intent/variation labels on 100\% of examples (kappa = 1.000). The dataset is publicly available at \hfURL; the independent human-written test set is kept separately (\path{data/independent_eval/}) and is not included in the synthetic release. RQ4 evaluation shows that synthetic in-distribution scores overstate performance on independently written Burmese (E3 macro F1 drops to 0.557 for XLM-R and 0.453 for mBERT). The controlled equal-budget E5 experiment also shows that the E2$\rightarrow$E3 gap cannot be attributed solely to variation coverage: at 424 training examples, balanced mixed training did not beat standard-only training (0.039 vs.\ 0.033 XLM-R; 0.205 vs.\ 0.247 mBERT macro F1). Source code is available at \repoURL. Experiments should be repeated across multiple seeds, compute-matched controls, instruction-tuned models, and independent second reviewers.
+
+\section{Reproducibility and Data Availability}
+
+\begin{itemize}\raggedright
+  \item \textbf{Archival DOI (v1.0.0):} \doiURL{} (concept DOI: \conceptDOIURL; archived GitHub release \path{v1.0.0}).
+  \item \textbf{Synthetic dataset (public):} \hfURL{} (CC-BY-4.0; 2,400 records; public parquet fields \path{id}, \path{text}, \path{intent}, \path{variation}, \path{domain}, \path{semantic_group_id}; label/domain/variation metadata included).
+  \item \textbf{Source code:} \repoURL{} (pipeline, validation, evaluation, experiment outputs, documentation, and this draft).
+  \item \textbf{Independent human-written test set (400 examples):} kept separately at \path{data/independent_eval/independent_test_human_verified.jsonl}; not included in the public synthetic release.
+  \item \textbf{Local-only artifacts:} full records with internal fields (\path{source}, \path{review_status}, \path{normalized_text}, \path{generator_model}, \path{generation_version}) and provenance/review logs remain in \path{data/final/}, \path{data/release/}, and \path{metadata/}.
+  \item \textbf{Reproduction:} \path{scripts/process_full.py}, \path{scripts/apply_reviews.py}, \path{scripts/build_full_metadata.py}, \path{scripts/build_splits.py}, \path{scripts/run_baseline_experiments.py}, \path{scripts/run_independent_eval.py}, \path{scripts/compute_agreement.py}, and \path{scripts/build_paper_assets.py}, plus \path{scripts/audit_dataset.py} (31/31 invariant checks); environment pins in \path{requirements.lock.txt}. Second-review files and agreement report are in \path{research/reviews/} and \path{research/reviewer_agreement_report.md}.
+\end{itemize}
+
+\section*{Acknowledgments}
+
+The author thanks the two additional independent reviewers for annotating a blind 200-example subset of the independent test set.
+% TODO: If reviewers consent to be named, replace with their names (and any other acknowledgments).
+
+\section*{Declarations}
+
+\paragraph{Funding.} This research received no specific grant from any funding agency in the public, commercial, or not-for-profit sectors.
+% TODO: confirm no funding.
+
+\paragraph{Competing interests.} The author declares no competing interests.
+% TODO: confirm.
+
+\paragraph{Ethics.} This study analyzed text-only utterances and involved no personal or sensitive data. Annotation was performed voluntarily by the author and two additional reviewers on synthetic or independently authored Burmese text.
+% TODO: confirm.
+
+\paragraph{Use of AI tools.} Large language models were used to generate the synthetic utterances and to perform an assistive machine review; all synthetic records were subsequently human-verified by the author, who is responsible for the content of this work and the released dataset.
+
+\paragraph{Author contributions.} The sole author is responsible for conceptualization, data curation, methodology, software, validation, investigation, and writing.
+
+\bibliography{references}
+
+\end{document}
