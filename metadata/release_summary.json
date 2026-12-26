@@ -9,5 +9,13 @@
     "train.parquet",
     "validation.parquet",
     "test.parquet"
+  ],
+  "public_release_dir": "D:\\Projects_And_Learning\\AI\\hf-dataset\\dev\\data\\release_public",
+  "local_only_columns_removed_from_public": [
+    "generator_model",
+    "generation_version",
+    "normalized_text",
+    "source",
+    "review_status"
   ]
 }

@@ -30,7 +30,8 @@ def main() -> int:
     parser.add_argument(
         "--release-dir",
         type=Path,
-        default=ROOT / "data" / "release",
+        default=ROOT / "data" / "release_public",
+        help="Public parquet release directory (default: data/release_public)",
     )
     parser.add_argument(
         "--metadata-dir",
@@ -108,18 +109,38 @@ def main() -> int:
         private=private,
         exist_ok=True,
     )
+    # Remove internal-only artifacts if previously published.
+    internal_paths = [
+        "metadata/generation_metadata.jsonl",
+        "metadata/human_review_log.json",
+        "metadata/human_review_log_poc.json",
+        "metadata/release_summary.json",
+    ]
+    try:
+        api.delete_files(
+            repo_id=args.repo_id,
+            repo_type="dataset",
+            delete_patterns=internal_paths,
+            commit_message="Remove internal-only metadata from public dataset",
+        )
+    except Exception:
+        pass
     api.upload_folder(
         repo_id=args.repo_id,
         repo_type="dataset",
         folder_path=str(args.release_dir),
         path_in_repo="data",
     )
-    api.upload_folder(
-        repo_id=args.repo_id,
-        repo_type="dataset",
-        folder_path=str(args.metadata_dir),
-        path_in_repo="metadata",
-    )
+    public_metadata_files = ["labels.json", "domains.json", "variations.json"]
+    for filename in public_metadata_files:
+        path = args.metadata_dir / filename
+        if path.exists():
+            api.upload_file(
+                repo_id=args.repo_id,
+                repo_type="dataset",
+                path_or_fileobj=str(path),
+                path_in_repo=f"metadata/{filename}",
+            )
     api.upload_file(
         repo_id=args.repo_id,
         repo_type="dataset",

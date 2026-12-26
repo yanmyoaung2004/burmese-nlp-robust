@@ -81,9 +81,10 @@ regional varieties.
 - `metadata/labels.json` — 8 intent labels and descriptions
 - `metadata/domains.json` — 6 domains
 - `metadata/variations.json` — 4 variation categories
-- `metadata/generation_metadata.jsonl` — 56 generation batch metadata records
-- `metadata/human_review_log.json` — single-reviewer human verification log (2,400 records)
-- `metadata/human_review_log_poc.json` — earlier PoC-only human verification log (200 records)
+
+Internal provenance and review logs (`generation_metadata.jsonl`,
+`human_review_log.json`, `human_review_log_poc.json`, `release_summary.json`) are kept
+in the project's local artifacts and are not part of the public dataset repository.
 
 ### Record schema
 
@@ -91,15 +92,14 @@ regional varieties.
 |---|---|
 | `id` | Unique ID (`mmir-000001` ... `mmir-002400`) |
 | `text` | Original Burmese text (preserved unchanged) |
-| `normalized_text` | NFC-normalized text with collapsed whitespace, stored separately |
 | `intent` | One of 8 intent labels |
 | `variation` | One of 4 primary variation labels |
 | `domain` | One of 6 domains |
-| `source` | `synthetic` or `human` |
-| `generator_model` | Generator model identifier |
 | `semantic_group_id` | Links the 4 variants of the same scenario |
-| `generation_version` | Generation pipeline version |
-| `review_status` | `pending`, `machine_reviewed`, `human_verified`, or `rejected` |
+
+The public parquet files contain only these six fields. Full local artifacts retain
+additional internal fields (`source`, `review_status`, `normalized_text`,
+`generator_model`, `generation_version`) and batch-level provenance/review logs.
 
 ### Intent labels
 
@@ -118,7 +118,8 @@ intent/domain, then equivalent conversational, code-switched, and informal varia
 were generated for each scenario sharing one `semantic_group_id`. Batches were produced
 by separate generation sessions with explicit schema/variation rules, validated for
 schema and Unicode correctness, independently machine-reviewed, and repaired when
-flagged. Full generation metadata is provided in `metadata/generation_metadata.jsonl`.
+flagged. Full generation metadata is retained in the project's local artifacts (not
+published in this dataset repository).
 
 ## Validation and human verification
 
@@ -127,8 +128,8 @@ flagged. Full generation metadata is provided in `metadata/generation_metadata.j
 - Machine review initially flagged 49 records (16 PoC + 33 full cells); all were repaired
   and re-reviewed.
 - Human verification: all 2,400 records `human_verified` by the project owner as a single
-  reviewer (`metadata/human_review_log.json`). Per-field rubric ratings were not
-  separately recorded; no second reviewer or Cohen's kappa is available.
+  reviewer (review log kept in the project's local artifacts). Per-field rubric ratings
+  were not separately recorded; no second reviewer or Cohen's kappa is available.
 
 ## Splitting methodology
 

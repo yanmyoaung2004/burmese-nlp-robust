@@ -81,7 +81,8 @@ Copy-Item .env.example .env  # fill in provider credentials
 - `metadata/human_review_log_poc.json` — earlier PoC-only human verification log (200 records)
 - `metadata/generation_metadata.jsonl` — 56 generation batches (8 PoC + 48 full cells)
 - `data/final/{train,validation,test}.jsonl` — grouped stratified splits (1,696 / 352 / 352)
-- `data/release/{train,validation,test}.parquet` — Hugging Face-ready splits (2,400 total)
+- `data/release/{train,validation,test}.parquet` — full local release splits (retain `generator_model`, `generation_version`)
+- `data/release_public/{train,validation,test}.parquet` — public Hugging Face splits with only `id, text, intent, variation, domain, semantic_group_id` (2,400 total)
 - `metadata/{labels,domains,variations,release_summary}.json`
 - `research/full_quality_report.md`, `research/quality_report.md`, `research/report_draft.md`,
   `research/human_review_sheet.csv` (blank review sheet for human annotators)
