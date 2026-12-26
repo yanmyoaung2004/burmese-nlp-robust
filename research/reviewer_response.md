@@ -1,7 +1,7 @@
 # Response to Technical Review
 
 **Review basis:** external review of the public Hugging Face dataset and GitHub repository (December 26, 2026).
-**Status:** Point-by-point response and actions taken. Items requiring a second human reviewer, GPU/compute, or account authorization are explicitly marked pending.
+**Status:** Point-by-point response and actions taken. Items requiring GPU/compute remain explicitly marked pending; second-reviewer agreement and Zenodo DOI are complete.
 
 ## 1. E2/E3 comparison confounded by training budget — FIXED (design + control)
 
@@ -98,7 +98,7 @@ Burmese.
 **Pending:** three+ seeds for all conditions, instruction-tuned baseline (needs GPU/API),
 hyperparameter tuning on validation data. CPU-only environment documented.
 
-## 6. Repository and release improvements — DONE / PARTIAL
+## 6. Repository and release improvements — DONE
 
 - **Technical audit:** `scripts/audit_dataset.py` — **31/31 checks pass** (schema,
   Unicode, duplicates, group completeness, split leakage, parquet columns, independent
@@ -106,8 +106,10 @@ hyperparameter tuning on validation data. CPU-only environment documented.
 - **CI:** `.github/workflows/ci.yml` runs tests, audit, and independent-test validation
   on push/PR.
 - **Versioning:** `VERSION` = `1.0.0`, `CHANGELOG.md` added; v1.0.0 dataset frozen.
-- **Zenodo:** `.zenodo.json` and `research/zenodo_release_guide.md` prepared; minting the
-  DOI requires the owner's Zenodo–GitHub account authorization (pending).
+- **Zenodo:** GitHub release `v1.0.0` archived by Zenodo — version DOI
+  [10.5281/zenodo.25653922](https://doi.org/10.5281/zenodo.25653922), concept DOI
+  [10.5281/zenodo.25653921](https://doi.org/10.5281/zenodo.25653921); added to
+  `CITATION.cff`, `README.md`, `dataset_card.md`, and the paper.
 - **GitHub:** public repository at https://github.com/yanmyoaung2004/burmese-nlp-robust.
 - **HF dataset:** public minimal-column release at
   https://huggingface.co/datasets/yanmyoaung/burmese-nlp-robust.
