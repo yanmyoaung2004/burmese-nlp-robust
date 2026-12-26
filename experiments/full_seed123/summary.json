@@ -1,0 +1,176 @@
+{
+  "FacebookAI_xlm-roberta-base": {
+    "E3_all_variations": {
+      "training": {
+        "config": {
+          "model_name": "FacebookAI/xlm-roberta-base",
+          "train_path": "D:\\Projects_And_Learning\\AI\\hf-dataset\\dev\\data\\final\\train.jsonl",
+          "validation_path": "D:\\Projects_And_Learning\\AI\\hf-dataset\\dev\\data\\final\\validation.jsonl",
+          "output_dir": "experiments\\full_seed123\\FacebookAI_xlm-roberta-base\\E3_all_variations\\seed_123",
+          "label_field": "intent",
+          "text_field": "text",
+          "variation_filter": null,
+          "max_length": 64,
+          "learning_rate": 3e-05,
+          "batch_size": 16,
+          "eval_batch_size": 32,
+          "epochs": 1.0,
+          "weight_decay": 0.01,
+          "seed": 123
+        },
+        "validation_metrics": {
+          "eval_loss": 0.5892128348350525,
+          "eval_accuracy": 0.96875,
+          "eval_macro_f1": 0.9682513436435386,
+          "eval_macro_precision": 0.9702084922451055,
+          "eval_macro_recall": 0.96875,
+          "eval_runtime": 24.025,
+          "eval_samples_per_second": 14.651,
+          "eval_steps_per_second": 0.458,
+          "epoch": 1.0
+        },
+        "train_count": 1696,
+        "validation_count": 352
+      },
+      "test_overall": {
+        "accuracy": 0.96875,
+        "macro_precision": 0.9695465291209973,
+        "macro_recall": 0.96875,
+        "macro_f1": 0.9687374895461083,
+        "support": 352
+      },
+      "test_variations": {
+        "code_switched": {
+          "accuracy": 0.9886363636363636,
+          "macro_precision": 0.9895833333333333,
+          "macro_recall": 0.9886363636363636,
+          "macro_f1": 0.9886128364389234,
+          "support": 88
+        },
+        "conversational": {
+          "accuracy": 0.9659090909090909,
+          "macro_precision": 0.9703525641025641,
+          "macro_recall": 0.9659090909090909,
+          "macro_f1": 0.9656961697722568,
+          "support": 88
+        },
+        "informal": {
+          "accuracy": 0.9318181818181818,
+          "macro_precision": 0.939903846153846,
+          "macro_recall": 0.9318181818181819,
+          "macro_f1": 0.9319099378881988,
+          "support": 88
+        },
+        "standard": {
+          "accuracy": 0.9886363636363636,
+          "macro_precision": 0.9895833333333333,
+          "macro_recall": 0.9886363636363636,
+          "macro_f1": 0.9886128364389234,
+          "support": 88
+        }
+      },
+      "worst_variation": "informal",
+      "test_accuracy_ci": {
+        "point": 0.96875,
+        "lower": 0.9517045454545454,
+        "upper": 0.9857954545454546,
+        "confidence": 0.95,
+        "n_resamples": 500
+      },
+      "test_macro_f1_ci": {
+        "point": 0.9687374895461083,
+        "lower": 0.9519194301194466,
+        "upper": 0.985866609612081,
+        "confidence": 0.95,
+        "n_resamples": 500
+      }
+    }
+  },
+  "google-bert_bert-base-multilingual-cased": {
+    "E3_all_variations": {
+      "training": {
+        "config": {
+          "model_name": "google-bert/bert-base-multilingual-cased",
+          "train_path": "D:\\Projects_And_Learning\\AI\\hf-dataset\\dev\\data\\final\\train.jsonl",
+          "validation_path": "D:\\Projects_And_Learning\\AI\\hf-dataset\\dev\\data\\final\\validation.jsonl",
+          "output_dir": "experiments\\full_seed123\\google-bert_bert-base-multilingual-cased\\E3_all_variations\\seed_123",
+          "label_field": "intent",
+          "text_field": "text",
+          "variation_filter": null,
+          "max_length": 64,
+          "learning_rate": 3e-05,
+          "batch_size": 16,
+          "eval_batch_size": 32,
+          "epochs": 1.0,
+          "weight_decay": 0.01,
+          "seed": 123
+        },
+        "validation_metrics": {
+          "eval_loss": 0.8402838110923767,
+          "eval_accuracy": 0.8352272727272727,
+          "eval_macro_f1": 0.8305571533647762,
+          "eval_macro_precision": 0.8599433370437863,
+          "eval_macro_recall": 0.8352272727272727,
+          "eval_runtime": 26.3958,
+          "eval_samples_per_second": 13.335,
+          "eval_steps_per_second": 0.417,
+          "epoch": 1.0
+        },
+        "train_count": 1696,
+        "validation_count": 352
+      },
+      "test_overall": {
+        "accuracy": 0.8465909090909091,
+        "macro_precision": 0.8635560941524808,
+        "macro_recall": 0.8465909090909091,
+        "macro_f1": 0.8420859811596495,
+        "support": 352
+      },
+      "test_variations": {
+        "code_switched": {
+          "accuracy": 0.9431818181818182,
+          "macro_precision": 0.9511217948717949,
+          "macro_recall": 0.9431818181818182,
+          "macro_f1": 0.9414950419527078,
+          "support": 88
+        },
+        "conversational": {
+          "accuracy": 0.8863636363636364,
+          "macro_precision": 0.8930059523809524,
+          "macro_recall": 0.8863636363636364,
+          "macro_f1": 0.8848174784788057,
+          "support": 88
+        },
+        "informal": {
+          "accuracy": 0.7954545454545454,
+          "macro_precision": 0.844696093380304,
+          "macro_recall": 0.7954545454545454,
+          "macro_f1": 0.7866973304473305,
+          "support": 88
+        },
+        "standard": {
+          "accuracy": 0.7613636363636364,
+          "macro_precision": 0.8208562271062271,
+          "macro_recall": 0.7613636363636365,
+          "macro_f1": 0.7422126041051873,
+          "support": 88
+        }
+      },
+      "worst_variation": "standard",
+      "test_accuracy_ci": {
+        "point": 0.8465909090909091,
+        "lower": 0.8068181818181818,
+        "upper": 0.8806818181818182,
+        "confidence": 0.95,
+        "n_resamples": 500
+      },
+      "test_macro_f1_ci": {
+        "point": 0.8420859811596495,
+        "lower": 0.79977798607163,
+        "upper": 0.8761889875495612,
+        "confidence": 0.95,
+        "n_resamples": 500
+      }
+    }
+  }
+}

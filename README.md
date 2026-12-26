@@ -119,10 +119,13 @@ mBERT accuracy 0.6193, macro F1 0.6108 (standard 0.5844, conversational 0.5189,
 code-switched 0.8544, informal 0.3941). PoC pilot results (n=32) are in
 `experiments/poc_baselines/`.
 
-These are synthetic-only, single-seed, in-distribution results and likely optimistic;
-on the independent human-written test set, E3 macro F1 drops to 0.5568 (XLM-R) and
-0.4526 (mBERT), showing that synthetic held-out scores do not establish real-world
-robustness.
+**Second-seed E3 (seed 123):** XLM-R macro F1 0.9687 / accuracy 0.9688; mBERT 0.8421 /
+0.8466. Two-seed E3 mean macro F1: XLM-R **0.9496** (0.9305–0.9687), mBERT **0.8537**
+(0.8421–0.8654).
+
+These are synthetic-only, in-distribution results and likely optimistic; on the
+independent human-written test set, E3 macro F1 drops to 0.5568 (XLM-R) and 0.4526
+(mBERT), showing that synthetic held-out scores do not establish real-world robustness.
 
 ## Pipeline commands
 

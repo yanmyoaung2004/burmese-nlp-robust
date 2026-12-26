@@ -27,8 +27,9 @@ deduplication, independent machine review, and human verification by the project
 as a single reviewer (no second reviewer or inter-annotator agreement available). On the
 grouped synthetic test split
 (n=352), training with all four variations (E3) achieved macro F1 of 0.931 for
-XLM-RoBERTa and 0.865 for mBERT, versus 0.033 and 0.247 for standard-only training (E2)
-in single-seed CPU runs, with paired-bootstrap confidence intervals excluding zero. On
+XLM-RoBERTa and 0.865 for mBERT (seed 42; two-seed means 0.950 and 0.854), versus 0.033
+and 0.247 for standard-only training (E2) in CPU runs, with paired-bootstrap confidence
+intervals excluding zero. On
 the independent human-authored, human-verified test set (400 examples), E3 macro F1
 drops to 0.557 (XLM-RoBERTa) and 0.453 (mBERT), with informal and conversational styles
 weakest. Multiple seeds and instruction-tuned baselines remain future work.
@@ -151,8 +152,7 @@ was CPU-only; they remain future work.
 | E5 | Standard Burmese + all variations (same trainable variation set as E3; not separately run) |
 
 All reported full-data runs use seed 42, 1 epoch, max sequence length 64, batch size 16,
-and CPU training. A second-seed E3 run (seed 123) is included in
-`experiments/full_seed123/` when completed.
+and CPU training, except the E3 seed-123 replication in `experiments/full_seed123/`.
 
 ### 4.3 Metrics and statistics
 
@@ -225,6 +225,14 @@ seed. Metrics below are computed from actual test predictions
 |---|---:|---|---:|
 | XLM-RoBERTa-base | +0.8972 | [0.8658, 0.9258] | 1.000 |
 | mBERT | +0.6180 | [0.5641, 0.6720] | 1.000 |
+
+**Multi-seed E3 check (seed 123):** E3 was repeated with seed 123 (same CPU settings).
+XLM-R achieved macro F1 0.9687 / accuracy 0.9688; mBERT achieved macro F1 0.8421 /
+accuracy 0.8466. Across the two seeds, E3 mean macro F1 is **0.9496** (range
+0.9305–0.9687) for XLM-R and **0.8537** (range 0.8421–0.8654) for mBERT, confirming the
+large E2→E3 gap with modest seed variance. Per-variation seed-123 macro F1: XLM-R
+standard 0.9886, conversational 0.9657, code-switched 0.9886, informal 0.9319; mBERT
+standard 0.7422, conversational 0.8848, code-switched 0.9415, informal 0.7867.
 
 **PoC pilot results** (n = 32 test; seed 42; 3 epochs; max length 96; CPU; stored in
 `experiments/poc_baselines/`) showed the same direction: XLM-R E2 0.0286 vs E3 0.2658
@@ -330,10 +338,10 @@ independently written Burmese.
   not an independently trained reviewer model, and is assistive only.
 - Human verification of the 400-example independent test set was also performed by a
   single reviewer (project owner); no independent second reviewer or kappa is available.
-- Full-dataset baselines are preliminary and CPU-limited: single seed (42), 1 epoch,
-  max length 64, batch size 16, no instruction-tuned baseline. The high synthetic E3
-  scores likely reflect same-pipeline synthetic distribution overlap rather than
-  real-world generalization.
+- Full-dataset baselines are preliminary and CPU-limited: E3 has two seeds (42, 123),
+  while E2/E4 use seed 42 only; 1 epoch, max length 64, batch size 16, no
+  instruction-tuned baseline. The high synthetic E3 scores likely reflect same-pipeline
+  synthetic distribution overlap rather than real-world generalization.
 - Unicode corruption and normalization differences are intentionally kept separate from
   natural writing-style variation.
 

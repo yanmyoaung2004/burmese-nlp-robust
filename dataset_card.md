@@ -156,6 +156,9 @@ code-switched 0.9658, informal 0.8629.
 Paired bootstrap E3−E2 macro F1: XLM-R +0.8972 [0.8658, 0.9258]; mBERT +0.6180
 [0.5641, 0.6720].
 
+A second E3 seed (123) gave macro F1 0.9687 for XLM-RoBERTa and 0.8421 for mBERT
+(two-seed means 0.9496 and 0.8537).
+
 These are synthetic-only in-distribution results and are likely optimistic; they do not
 establish generalization to independently written human Burmese.
 

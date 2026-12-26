@@ -244,6 +244,41 @@ def main() -> int:
                 f"{values['f1']:.4f} | {values['support']} |"
             )
 
+    seed123_path = ROOT / "experiments" / "full_seed123" / "summary.json"
+    if seed123_path.exists():
+        seed123 = load_json(seed123_path)
+        markdown.append("\n## Table 8. Multi-seed E3 synthetic test performance (seeds 42 and 123)\n")
+        markdown.append("| Model | Seed 42 macro F1 | Seed 123 macro F1 | Mean macro F1 | Range | Mean accuracy |")
+        markdown.append("|---|---:|---:|---:|---|---:|")
+        for model_slug, conditions in seed123.items():
+            model_label = MODEL_LABELS.get(model_slug, model_slug)
+            result_123 = conditions.get("E3_all_variations")
+            result_42 = synthetic_results.get(model_label, {}).get("E3_all_variations")
+            if not result_123 or not result_42:
+                continue
+            f42 = result_42["overall"]["macro_f1"]
+            f123 = result_123["test_overall"]["macro_f1"]
+            a42 = result_42["overall"]["accuracy"]
+            a123 = result_123["test_overall"]["accuracy"]
+            markdown.append(
+                f"| {model_label} | {f42:.4f} | {f123:.4f} | {(f42 + f123) / 2:.4f} | "
+                f"{min(f42, f123):.4f}–{max(f42, f123):.4f} | {(a42 + a123) / 2:.4f} |"
+            )
+        markdown.append("\nPer-variation macro F1 for seed 123:\n")
+        markdown.append("| Model | Standard | Conversational | Code-switched | Informal |")
+        markdown.append("|---|---:|---:|---:|---:|")
+        for model_slug, conditions in seed123.items():
+            model_label = MODEL_LABELS.get(model_slug, model_slug)
+            result_123 = conditions.get("E3_all_variations")
+            if not result_123:
+                continue
+            values = [
+                result_123["test_variations"][v]["macro_f1"] for v in VARIATIONS
+            ]
+            markdown.append(
+                f"| {model_label} | " + " | ".join(f"{v:.4f}" for v in values) + " |"
+            )
+
     (ROOT / "research" / "results_tables.md").write_text(
         "\n".join(markdown) + "\n", encoding="utf-8"
     )

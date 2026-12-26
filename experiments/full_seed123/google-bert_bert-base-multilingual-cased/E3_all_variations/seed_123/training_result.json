@@ -1,0 +1,31 @@
+{
+  "config": {
+    "model_name": "google-bert/bert-base-multilingual-cased",
+    "train_path": "D:\\Projects_And_Learning\\AI\\hf-dataset\\dev\\data\\final\\train.jsonl",
+    "validation_path": "D:\\Projects_And_Learning\\AI\\hf-dataset\\dev\\data\\final\\validation.jsonl",
+    "output_dir": "experiments\\full_seed123\\google-bert_bert-base-multilingual-cased\\E3_all_variations\\seed_123",
+    "label_field": "intent",
+    "text_field": "text",
+    "variation_filter": null,
+    "max_length": 64,
+    "learning_rate": 3e-05,
+    "batch_size": 16,
+    "eval_batch_size": 32,
+    "epochs": 1.0,
+    "weight_decay": 0.01,
+    "seed": 123
+  },
+  "validation_metrics": {
+    "eval_loss": 0.8402838110923767,
+    "eval_accuracy": 0.8352272727272727,
+    "eval_macro_f1": 0.8305571533647762,
+    "eval_macro_precision": 0.8599433370437863,
+    "eval_macro_recall": 0.8352272727272727,
+    "eval_runtime": 26.3958,
+    "eval_samples_per_second": 13.335,
+    "eval_steps_per_second": 0.417,
+    "epoch": 1.0
+  },
+  "train_count": 1696,
+  "validation_count": 352
+}

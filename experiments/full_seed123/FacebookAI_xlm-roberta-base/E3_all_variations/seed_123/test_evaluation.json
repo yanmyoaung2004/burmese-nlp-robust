@@ -1,0 +1,216 @@
+{
+  "overall": {
+    "accuracy": 0.96875,
+    "macro_precision": 0.9695465291209973,
+    "macro_recall": 0.96875,
+    "macro_f1": 0.9687374895461083,
+    "support": 352,
+    "per_class": {
+      "information_request": {
+        "precision": 1.0,
+        "recall": 0.9318181818181818,
+        "f1": 0.9647058823529412,
+        "support": 44
+      },
+      "explanation_request": {
+        "precision": 0.9090909090909091,
+        "recall": 0.9090909090909091,
+        "f1": 0.9090909090909091,
+        "support": 44
+      },
+      "recommendation_request": {
+        "precision": 0.9777777777777777,
+        "recall": 1.0,
+        "f1": 0.9887640449438202,
+        "support": 44
+      },
+      "comparison_request": {
+        "precision": 0.9361702127659575,
+        "recall": 1.0,
+        "f1": 0.967032967032967,
+        "support": 44
+      },
+      "help_request": {
+        "precision": 1.0,
+        "recall": 0.9545454545454546,
+        "f1": 0.9767441860465116,
+        "support": 44
+      },
+      "complaint": {
+        "precision": 1.0,
+        "recall": 0.9772727272727273,
+        "f1": 0.9885057471264368,
+        "support": 44
+      },
+      "opinion_expression": {
+        "precision": 0.9777777777777777,
+        "recall": 1.0,
+        "f1": 0.9887640449438202,
+        "support": 44
+      },
+      "definition_request": {
+        "precision": 0.9555555555555556,
+        "recall": 0.9772727272727273,
+        "f1": 0.9662921348314607,
+        "support": 44
+      }
+    },
+    "classification_report": "                        precision    recall  f1-score   support\n\n   information_request       1.00      0.93      0.96        44\n   explanation_request       0.91      0.91      0.91        44\nrecommendation_request       0.98      1.00      0.99        44\n    comparison_request       0.94      1.00      0.97        44\n          help_request       1.00      0.95      0.98        44\n             complaint       1.00      0.98      0.99        44\n    opinion_expression       0.98      1.00      0.99        44\n    definition_request       0.96      0.98      0.97        44\n\n              accuracy                           0.97       352\n             macro avg       0.97      0.97      0.97       352\n          weighted avg       0.97      0.97      0.97       352\n"
+  },
+  "variation_breakdown": {
+    "variations": {
+      "code_switched": {
+        "accuracy": 0.9886363636363636,
+        "macro_precision": 0.9895833333333333,
+        "macro_recall": 0.9886363636363636,
+        "macro_f1": 0.9886128364389234,
+        "support": 88
+      },
+      "conversational": {
+        "accuracy": 0.9659090909090909,
+        "macro_precision": 0.9703525641025641,
+        "macro_recall": 0.9659090909090909,
+        "macro_f1": 0.9656961697722568,
+        "support": 88
+      },
+      "informal": {
+        "accuracy": 0.9318181818181818,
+        "macro_precision": 0.939903846153846,
+        "macro_recall": 0.9318181818181819,
+        "macro_f1": 0.9319099378881988,
+        "support": 88
+      },
+      "standard": {
+        "accuracy": 0.9886363636363636,
+        "macro_precision": 0.9895833333333333,
+        "macro_recall": 0.9886363636363636,
+        "macro_f1": 0.9886128364389234,
+        "support": 88
+      }
+    },
+    "worst_variation": "informal",
+    "worst_macro_f1": 0.9319099378881988,
+    "drops_vs_baseline": {
+      "code_switched": 0.0,
+      "conversational": 0.022916666666666585,
+      "informal": 0.056702898550724634,
+      "standard": 0.0
+    }
+  },
+  "confusion_matrix": {
+    "labels": [
+      "information_request",
+      "explanation_request",
+      "recommendation_request",
+      "comparison_request",
+      "help_request",
+      "complaint",
+      "opinion_expression",
+      "definition_request"
+    ],
+    "matrix": [
+      [
+        41,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        40,
+        0,
+        3,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        44,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        44,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        1,
+        0,
+        42,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        43,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        44,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        43
+      ]
+    ]
+  },
+  "bootstrap_ci": {
+    "accuracy": {
+      "point": 0.96875,
+      "lower": 0.9517045454545454,
+      "upper": 0.9857954545454546,
+      "confidence": 0.95,
+      "n_resamples": 500
+    },
+    "macro_f1": {
+      "point": 0.9687374895461083,
+      "lower": 0.9519194301194466,
+      "upper": 0.985866609612081,
+      "confidence": 0.95,
+      "n_resamples": 500
+    }
+  },
+  "semantic_group_consistency": {
+    "group_count": 88,
+    "prediction_consistency": 0.8977272727272727,
+    "all_correct_group_rate": 0.8977272727272727,
+    "mean_group_accuracy": 0.96875
+  }
+}
