@@ -6,7 +6,7 @@
 ## 1. Author information
 
 - Full name: Yan Myo Aung
-- Affiliation (proposed): University of Bedfordshire (via STI Myanmar College), Myanmar — `[confirm exact wording and country]`
+- Affiliation: University of Bedfordshire (STI Myanmar College omitted from author block)
 - Email: ymyo44277@gmail.com
 - ORCID iD (optional): skipped (optional; create at orcid.org if wanted later)
 - Single author? confirmed: sole author

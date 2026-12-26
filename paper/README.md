@@ -45,7 +45,8 @@ Before an anonymous submission, inspect the text for any remaining self-identify
 
 ## Still to confirm before submission
 
-- Affiliation wording in the author block: `University of Bedfordshire / via STI Myanmar College, Myanmar`.
+- Affiliation wording in the author block: currently `University of Bedfordshire`
+  (STI Myanmar College omitted; optional `, United Kingdom` or STI line can be added later).
 - Target venue and its page limit. Current draft: 10 pages total including references; main content ends early on page 9 before References. ACL/ARR long papers usually have an 8-page content limit excluding references/appendices, so the draft may need light trimming once the venue is chosen.
 - Reviewer names/qualifications/consent to name them in Acknowledgments (currently anonymous wording).
 - Funding, competing interests, and ethics declarations (currently default "none"/text-only wording).
