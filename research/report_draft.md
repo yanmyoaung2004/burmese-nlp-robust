@@ -426,6 +426,8 @@ independent second reviewers.
 
 ## 9. Reproducibility and Data Availability
 
+- **Archival DOI (v1.0.0):** https://doi.org/10.5281/zenodo.25653922 (concept DOI:
+  https://doi.org/10.5281/zenodo.25653921; archived GitHub release `v1.0.0`).
 - **Synthetic dataset (public):** https://huggingface.co/datasets/yanmyoaung/burmese-nlp-robust
   (CC-BY-4.0; 2,400 records; public parquet fields `id`, `text`, `intent`, `variation`,
   `domain`, `semantic_group_id`; label/domain/variation metadata included).

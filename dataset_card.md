@@ -31,6 +31,9 @@ configs:
 
 **A Synthetic Benchmark for Burmese Linguistic Variation and NLP Robustness**
 
+**Zenodo DOI (v1.0.0):** [10.5281/zenodo.25653922](https://doi.org/10.5281/zenodo.25653922)  
+**Concept DOI (all versions):** [10.5281/zenodo.25653921](https://doi.org/10.5281/zenodo.25653921)
+
 ## Dataset description
 
 BurmeseNLP-Robust is a synthetic Burmese intent-classification benchmark for
@@ -222,7 +225,8 @@ CC-BY-4.0. See `LICENSE`.
   publisher    = {Hugging Face},
   howpublished = {Hugging Face Datasets},
   url          = {https://huggingface.co/datasets/yanmyoaung/burmese-nlp-robust},
-  note         = {Code and working paper: https://github.com/yanmyoaung2004/burmese-nlp-robust}
+  doi          = {10.5281/zenodo.25653922},
+  note         = {Concept DOI: 10.5281/zenodo.25653921; code and working paper: https://github.com/yanmyoaung2004/burmese-nlp-robust}
 }
 ```
 

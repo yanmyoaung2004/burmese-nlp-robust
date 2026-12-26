@@ -4,6 +4,7 @@
 
 **Hugging Face dataset (public):** https://huggingface.co/datasets/yanmyoaung/burmese-nlp-robust
 **Source code:** https://github.com/yanmyoaung2004/burmese-nlp-robust
+**Zenodo DOI (v1.0.0):** https://doi.org/10.5281/zenodo.25653922 (concept DOI: https://doi.org/10.5281/zenodo.25653921)
 
 Research project investigating how multilingual NLP models classify Burmese user intents
 across Standard, Conversational, Code-switched, and Informal writing styles, and whether
@@ -297,7 +298,8 @@ CC-BY-4.0. See `LICENSE`.
   publisher    = {Hugging Face},
   howpublished = {Hugging Face Datasets},
   url          = {https://huggingface.co/datasets/yanmyoaung/burmese-nlp-robust},
-  note         = {Code and working paper: https://github.com/yanmyoaung2004/burmese-nlp-robust}
+  doi          = {10.5281/zenodo.25653922},
+  note         = {Concept DOI: 10.5281/zenodo.25653921; code and working paper: https://github.com/yanmyoaung2004/burmese-nlp-robust}
 }
 ```
 

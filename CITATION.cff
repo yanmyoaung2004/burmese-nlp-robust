@@ -7,9 +7,14 @@ authors:
     given-names: Yan Myo
 year: 2026
 version: 1.0.0
+doi: "10.5281/zenodo.25653922"
 license: CC-BY-4.0
 repository-code: "https://github.com/yanmyoaung2004/burmese-nlp-robust"
 url: "https://huggingface.co/datasets/yanmyoaung/burmese-nlp-robust"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25653922"
+    description: "Zenodo DOI for version 1.0.0 (concept DOI: 10.5281/zenodo.25653921)"
 keywords:
   - Burmese
   - Myanmar

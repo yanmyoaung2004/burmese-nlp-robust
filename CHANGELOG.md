@@ -16,6 +16,8 @@
 - Taxonomy v2 proposal (not retrofitted to v1 data).
 - GitHub Actions CI, `VERSION` 1.0.0, `.zenodo.json`, Zenodo release guide, and
   `research/reviewer_response.md`.
+- Zenodo archival of GitHub release `v1.0.0`: version DOI
+  `10.5281/zenodo.25653922` (concept DOI `10.5281/zenodo.25653921`).
 
 ### Corrected
 - **E2 vs E3 confound:** E2 (424 records) and E3 (1,696 records) differ in training

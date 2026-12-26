@@ -1,7 +1,17 @@
-# Zenodo DOI Release Guide (requires GitHub/Zenodo account action)
+# Zenodo DOI Release Guide (completed for v1.0.0)
 
-The repository includes `.zenodo.json` with dataset metadata. Minting a DOI requires
-your Zenodo account and GitHub authorization; this cannot be done by the agent alone.
+**Status:** Completed. GitHub release `v1.0.0` was archived by Zenodo.
+
+- **Version DOI (v1.0.0):** https://doi.org/10.5281/zenodo.25653922
+- **Concept DOI (all versions):** https://doi.org/10.5281/zenodo.25653921
+- **Zenodo record:** https://zenodo.org/records/25653922
+- Archived file: `yanmyoaung2004/burmese-nlp-robust-v1.0.0.zip`
+
+The DOI has been added to `CITATION.cff`, `dataset_card.md`, `README.md`, and
+`research/report_draft.md`. For future versions, create a new GitHub release and Zenodo
+will mint a new version DOI under the same concept DOI.
+
+The original instructions are retained below for future releases.
 
 ## Steps
 
