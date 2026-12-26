@@ -142,9 +142,12 @@ diversity. Semantic dedup thresholds are configurable and must be documented whe
   first (preserved in `data/validated/poc_human_verified.jsonl` and
   `metadata/human_review_log_poc.json`) and then reviewed all 2,400 records, accepting
   them; all 2,400 are `human_verified` in `data/validated/full_human_verified.jsonl`
-  with the final log in `metadata/human_review_log.json`. This was a **single-reviewer**
-  review: per-field rubric ratings were not separately recorded, and no second reviewer
-  or Cohen's kappa is available. The independent human-written test set is still pending.
+  with the final log in `metadata/human_review_log.json`. The independent 400-example
+  human-authored test set was likewise reviewed and accepted by the project owner
+  (`data/independent_eval/independent_test_human_verified.jsonl`;
+  `data/independent_eval/human_review_log.json`). Both reviews are **single-reviewer**:
+  per-field rubric ratings were not separately recorded, and no second reviewer or
+  Cohen's kappa is available.
 
 ### 4.6 Quality reports
 
@@ -166,10 +169,12 @@ accepted, rejected, pending). Never publish invented or estimated quality statis
 - Actual full-dataset split (seed 42): 600 groups -> 424 train / 88 validation / 88 test
   groups (1,696 / 352 / 352 records; 53 / 11 / 11 scenarios per intent), balanced across
   all eight intents and four variations in every split with no semantic-group overlap.
-- **Independent human test set** (~400–600 human-written examples, balanced across
-  intents, annotated with variation) is collected separately, written independently of
-  the synthetic pipeline, and kept separate from synthetic training data. It is not
-  exposed prematurely if publication requires a controlled release.
+- **Independent human test set:** 400 human-authored examples, balanced across intents
+  (48–52 per intent), variations (100 each), and domains (64–68 each), written
+  independently of the synthetic pipeline and kept separate from synthetic training data
+  and the public synthetic HF release (`data/independent_eval/independent_test_human_verified.jsonl`).
+  Validation confirmed 400/400 valid and 0 overlap with the synthetic dataset; all 400
+  are `human_verified` by a single reviewer.
 
 ## 6. Evaluation Framework
 
@@ -217,8 +222,12 @@ classification head/protocol.
 - Dataset card (`README.md`) covers description, motivation, intended use, structure,
   label definitions, variation categories, generation methodology, human verification,
   split methodology, evaluation results, limitations, ethics, license, citation.
-- Upload `data/{train,validation,test}.parquet`, metadata JSON files, and evaluation
-  results. Keep the independent human evaluation set separately controlled if needed.
+- Published public synthetic release at
+  https://huggingface.co/datasets/yanmyoaung/burmese-nlp-robust after private-first
+  verification (`data/train.parquet`, `data/validation.parquet`, `data/test.parquet`,
+  metadata, dataset card, CC-BY-4.0 LICENSE). The independent human test set is kept
+  separately controlled (`data/independent_eval/`) and is not included in the synthetic
+  HF release.
 
 ## 8. Ethical and Validity Considerations
 

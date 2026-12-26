@@ -1,9 +1,10 @@
 # Evaluating Linguistic Robustness in Burmese NLP: A Synthetic Benchmark for Code-Switching and Orthographic Variation
 
 > **Draft status (2026-12-25):** Working paper draft. Dataset construction, validation,
-> machine-review, single-reviewer human verification of all 2,400 records, and full-data
-> baseline results are actual pipeline outputs. An independently human-written test set
-> remains pending. No real-world generalization (RQ4) claim is made.
+> machine-review, single-reviewer human verification of all 2,400 records, full-data
+> baseline results, and an independently human-authored 400-example test set (reviewed
+> and human-verified by the project owner as single reviewer) are actual pipeline
+> outputs. No independent second reviewer or inter-annotator agreement is available.
 
 ## Abstract
 
@@ -22,10 +23,10 @@ as a single reviewer (no second reviewer or inter-annotator agreement available)
 grouped synthetic test split
 (n=352), training with all four variations (E3) achieved macro F1 of 0.931 for
 XLM-RoBERTa and 0.865 for mBERT, versus 0.033 and 0.247 for standard-only training (E2)
-in single-seed CPU runs, with paired-bootstrap confidence intervals excluding zero.
-These are synthetic-only in-distribution results; human verification of the new records,
-an independent human-written test set, multiple seeds, and instruction-tuned baselines
-remain future work.
+in single-seed CPU runs, with paired-bootstrap confidence intervals excluding zero. On
+the independent human-authored, human-verified test set (400 examples), E3 macro F1
+drops to 0.557 (XLM-RoBERTa) and 0.453 (mBERT), with informal and conversational styles
+weakest. Multiple seeds and instruction-tuned baselines remain future work.
 
 ## 1. Introduction
 
@@ -116,8 +117,9 @@ in `metadata/human_review_log.json`); no second reviewer or Cohen's kappa is ava
 
 Splits are group-based by `semantic_group_id` using scikit-learn `GroupShuffleSplit`,
 keeping all variants of a scenario in the same split. The planned synthetic split ratio is
-70% train / 15% validation / 15% test. An independently written human test set is planned
-separately and is not part of the synthetic generation pipeline.
+70% train / 15% validation / 15% test. An independently human-authored 400-example test
+set was collected separately (`data/independent_eval/independent_test_human_verified.jsonl`)
+and is not part of the synthetic generation pipeline or public synthetic release.
 
 ## 4. Methodology
 
@@ -143,8 +145,8 @@ license, and compute requirements.
 Metrics include accuracy, macro precision/recall/F1, per-class metrics, per-variation
 macro F1, confusion matrices, semantic-group consistency, bootstrap confidence intervals,
 paired bootstrap comparisons, and multiple random seeds where feasible. Evaluation
-includes synthetic held-out test (Evaluation A) and, when available, the independent
-human-written test set (Evaluation B).
+includes synthetic held-out test (Evaluation A) and the independent human-authored
+human-verified test set (Evaluation B, 400 examples).
 
 ## 5. Results
 
@@ -215,10 +217,9 @@ checked all 2,400 records and accepted them (`human_verified`, final log in
 `metadata/human_review_log.json`; PoC-only log preserved in
 `metadata/human_review_log_poc.json`). Per-field rubric ratings were not separately
 recorded, and no second reviewer or Cohen's kappa is available; no inter-annotator
-agreement is reported. Evaluation on an independently human-written test set is still
-pending.
+agreement is reported.
 
-### 5.4 Independent human-written test set (400 examples; review pending confirmation)
+### 5.4 Independent human-written test set (400 examples; human-verified)
 
 An independently authored 400-example file (`research/Burmese_Synthetic_Pilot_400.csv`,
 legacy filename) was provided by the project owner. The file originally carried
@@ -227,8 +228,9 @@ placeholder metadata from a template/export; the author corrected the records to
 `indep-000001`...`indep-000400`, and semantic groups
 `indep-scenario-000001`...`indep-scenario-000100`. It passed validation (400/400
 schema/Unicode-valid; 0 overlap with the main synthetic dataset) and is balanced across
-all intents, variations, and domains. `review_status` remains `pending` pending explicit
-final review confirmation. Using the author-provided labels:
+all intents, variations, and domains. All 400 records are `human_verified`
+(`data/independent_eval/independent_test_human_verified.jsonl`; single reviewer, project
+owner; log `data/independent_eval/human_review_log.json`; no second reviewer or kappa).
 
 | Model | Condition | Accuracy | Macro F1 | 95% bootstrap CI |
 |---|---|---:|---:|---|
@@ -245,7 +247,7 @@ conversational 0.4806, code-switched 0.5125, informal 0.3414. Performance drops
 substantially relative to the same-pipeline synthetic test split (e.g., XLM-R E3 macro
 F1 0.9305 -> 0.5568), and informal is weakest for both models under E3/E4. This
 confirms that the same-pipeline synthetic results are optimistic and demonstrates the
-value of independent evaluation; final RQ4 confirmation awaits review_status update.
+value of independent human-authored evaluation.
 
 ## 6. Discussion
 
@@ -276,12 +278,13 @@ variation-aware synthetic training is necessary to handle variations within this
 synthetic benchmark, but it is an in-distribution result on synthetic data and does not
 yet establish robustness to independently written Burmese.
 
-**RQ4 (generalization to human-written data):** Preliminary evaluation on the
-independently human-authored 400-example test set (Section 5.4; `review_status=pending`
-pending final review confirmation) shows substantial degradation relative to the
-same-pipeline synthetic test: E3 macro F1 is 0.5568 for XLM-R and 0.4526 for mBERT,
-with informal weakest. This supports the concern that synthetic held-out scores are
-optimistic; the final claim awaits confirmation of the test-set review status.
+**RQ4 (generalization to human-written data):** Evaluation on the independently
+human-authored, human-verified 400-example test set (Section 5.4) shows substantial
+degradation relative to the same-pipeline synthetic test: E3 macro F1 is 0.5568 for
+XLM-R and 0.4526 for mBERT, with informal weakest (0.4612 and 0.3414). This supports
+the concern that synthetic held-out scores are optimistic and demonstrates that
+synthetic variation-aware training does not by itself guarantee generalization to
+independently written Burmese.
 
 ## 7. Limitations
 
@@ -291,9 +294,8 @@ optimistic; the final claim awaits confirmation of the test-set review status.
   and per-field rubric ratings were not separately recorded.
 - Machine review was performed by separate subagent sessions of the same model family,
   not an independently trained reviewer model, and is assistive only.
-- The 400-example independent human-authored test set currently has
-  `review_status=pending`; final human verification/confirmation (and ideally a second
-  reviewer for a subset) is still required before treating RQ4 as finalized.
+- Human verification of the 400-example independent test set was also performed by a
+  single reviewer (project owner); no independent second reviewer or kappa is available.
 - Full-dataset baselines are preliminary and CPU-limited: single seed (42), 1 epoch,
   max length 64, batch size 16, no instruction-tuned baseline. The high synthetic E3
   scores likely reflect same-pipeline synthetic distribution overlap rather than
@@ -308,6 +310,9 @@ a reproducible generation/validation/evaluation pipeline, a validated and
 human-verified (single reviewer) 2,400-record synthetic benchmark (600 complete
 scenarios), grouped stratified splits, release artifacts, and full-data XLM-R/mBERT
 baseline results. The dataset is publicly available at
-https://huggingface.co/datasets/yanmyoaung/burmese-nlp-robust. Before claims of
-real-world robustness, the independent human-written test set must be collected, and
-experiments should be repeated across multiple seeds and instruction-tuned models.
+https://huggingface.co/datasets/yanmyoaung/burmese-nlp-robust; the independent
+human-written test set is kept separately (`data/independent_eval/`) and is not included
+in the synthetic release. RQ4 evaluation shows that synthetic in-distribution scores
+overstate performance on independently written Burmese (E3 macro F1 drops to 0.557 for
+XLM-R and 0.453 for mBERT). Experiments should be repeated across multiple seeds,
+instruction-tuned models, and independent second reviewers.

@@ -13,9 +13,11 @@ synthetic variation-aware training improves robustness on independently written 
 > and split into grouped stratified 1,696 / 352 / 352 train/validation/test sets. All
 > 2,400 records are now `human_verified` by the project owner as single reviewer (no
 > independent second reviewer / inter-annotator agreement; per-field rubric ratings not
-> recorded). An independent human-written test set is still pending. See `plan.md` for
-> the full execution plan and `research/` for literature review, research gap,
-> methodology, annotation guidelines, quality reports, and draft paper.
+> recorded). An independent 400-example human-authored test set is also collected and
+> `human_verified` (single reviewer), with RQ4 results showing substantial degradation
+> vs. same-pipeline synthetic scores. See `plan.md` for the full execution plan and
+> `research/` for literature review, research gap, methodology, annotation guidelines,
+> quality reports, and draft paper.
 
 ## Project outputs
 
@@ -83,8 +85,13 @@ Copy-Item .env.example .env  # fill in provider credentials
 - `metadata/{labels,domains,variations,release_summary}.json`
 - `research/full_quality_report.md`, `research/quality_report.md`, `research/report_draft.md`,
   `research/human_review_sheet.csv` (blank review sheet for human annotators)
-- `research/independent_test_set_guide.md` + `research/independent_test_set_template.csv`
-  — workflow/template for the independent human-written evaluation set (RQ4)
+- `research/independent_test_set_guide.md`, `research/independent_test_set_howto.md`,
+  `research/independent_test_set_template.csv`, `research/independent_test_set_fillable.csv`
+  — workflow/templates for the independent human-written evaluation set (RQ4)
+- `research/Burmese_Synthetic_Pilot_400.csv` — 400-example independent human-authored test set (legacy filename)
+- `data/independent_eval/independent_test_human_verified.jsonl` — 400 `human_verified` independent test records
+- `data/independent_eval/human_review_log.json`, `validation_report.json`
+- `experiments/independent_eval/` — RQ4 evaluation results on the independent test set
 - `dataset_card.md` + `LICENSE` (CC-BY-4.0) — Hugging Face dataset card and license
 - `experiments/poc_baselines/` — PoC baseline summaries, predictions, evaluation reports
 - `experiments/full_baselines/` — full-dataset baseline runs (E2/E3)
@@ -111,7 +118,9 @@ code-switched 0.8544, informal 0.3941). PoC pilot results (n=32) are in
 `experiments/poc_baselines/`.
 
 These are synthetic-only, single-seed, in-distribution results and likely optimistic;
-they do not establish real-world robustness (RQ4 untested).
+on the independent human-written test set, E3 macro F1 drops to 0.5568 (XLM-R) and
+0.4526 (mBERT), showing that synthetic held-out scores do not establish real-world
+robustness.
 
 ## Pipeline commands
 
@@ -164,13 +173,14 @@ release, publish:
 .venv\Scripts\python.exe scripts\publish_hf.py YOUR_USERNAME/burmese-nlp-robust --public
 ```
 
-## Independent human-written test set (400 examples; review_confirmation pending)
+## Independent human-written test set (400 examples; human_verified)
 
 `research/Burmese_Synthetic_Pilot_400.csv` (legacy filename) is an independently
 human-authored 400-example test set (`source=human`, `generator_model=None`,
-`generation_version=human-v1`, 0 overlap with the main dataset). Its `review_status` is
-currently `pending` awaiting explicit final review confirmation. Validation: 400/400,
-balanced across all intents/variations/domains. Preliminary evaluation
+`generation_version=human-v1`, 0 overlap with the main dataset). All 400 records are
+`human_verified` by the project owner as single reviewer (`data/independent_eval/independent_test_human_verified.jsonl`;
+log `data/independent_eval/human_review_log.json`; no second reviewer or kappa).
+Validation: 400/400, balanced across all intents/variations/domains. Evaluation
 (`experiments/independent_eval/`):
 
 | Model | E2 macro F1 | E3 macro F1 | E4 macro F1 |
@@ -189,13 +199,14 @@ All 2,400 records are `human_verified` (reviewer: project owner; single reviewer
 decision: accept; logged in `metadata/human_review_log.json`). Machine review history
 remains in `data/validated/full_reviewed.jsonl`, `full_review_report.json`,
 `data/validated/poc_reviewed.jsonl`, and `review_report.json`. No independent second
-reviewer or Cohen's kappa is available; per-field rubric ratings were not recorded. An
-independent human-written test set is still required for RQ4.
+reviewer or Cohen's kappa is available; per-field rubric ratings were not recorded. The
+independent human-written test set (400 examples) is also `human_verified` by a single
+reviewer and kept separate from the synthetic release.
 
 ## Evaluations planned
 
 - **Evaluation A:** synthetic held-out test.
-- **Evaluation B:** independent human-written Burmese test set.
+- **Evaluation B:** independent human-written Burmese test set (400 examples, human_verified; see RQ4 results above).
 - **Baselines:** XLM-RoBERTa, mBERT, and an instruction-tuned model (checkpoint to be
   chosen after verifying tokenizer support, license, and hardware).
 - **Conditions:** E1 no fine-tuning; E2 standard only; E3 all variations; E4 standard +
@@ -212,7 +223,7 @@ No results are reported yet; result tables must be populated only from actual ru
   correctness.
 - Unicode normalization/corruption is kept separate from the four natural writing-style
   categories.
-- The independent human test set must be written separately from the synthetic pipeline.
+- The independent human test set is kept separate from the synthetic pipeline and HF release; its verification is single-reviewer only.
 
 ## Documentation
 

@@ -158,12 +158,22 @@ Paired bootstrap E3−E2 macro F1: XLM-R +0.8972 [0.8658, 0.9258]; mBERT +0.6180
 These are synthetic-only in-distribution results and are likely optimistic; they do not
 establish generalization to independently written human Burmese.
 
+**External human-written evaluation:** an independent 400-example human-authored test
+set was collected separately (not included in this repository), validated (0 overlap
+with this dataset), and human-verified by a single reviewer. On it, E3 macro F1 drops to
+0.5568 for XLM-RoBERTa and 0.4526 for mBERT (informal weakest: 0.4612 / 0.3414),
+demonstrating that synthetic in-distribution scores overstate performance on
+independently written Burmese.
+
 ## Known limitations
 
 - Synthetic data does not represent all Myanmar speakers or regional Burmese varieties.
 - Human verification was performed by a single reviewer; no independent second reviewer
   or inter-annotator agreement exists.
-- The independently human-written evaluation set has not been collected; RQ4 is untested.
+- The independent 400-example human-authored test set is kept separate from this
+  repository and is single-reviewer human-verified; performance drops substantially on it
+  (E3 macro F1 0.5568 XLM-RoBERTa / 0.4526 mBERT vs. synthetic in-distribution 0.9305 /
+  0.8654).
 - Baseline experiments are CPU-limited: single seed, 1 epoch, max length 64, and no
   instruction-tuned baseline.
 - Unicode corruption/normalization differences are intentionally kept separate from the
