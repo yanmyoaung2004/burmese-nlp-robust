@@ -6,10 +6,11 @@
 ## 1. Author information
 
 - Full name: Yan Myo Aung
-- Affiliation (department, institution, city, country): `[ ]`
-- Email: `[ ]`
-- ORCID iD (optional): `[ ]`
-- Single author? `[confirm]`
+- Affiliation (proposed): University of Bedfordshire (via STI Myanmar College), Myanmar — `[confirm exact wording and country]`
+- Email: ymyo44277@gmail.com
+- ORCID iD (optional): `[not in vault — create at orcid.org or leave blank]`
+- Single author? `[confirm; current CITATION.cff lists one author]`
+- Current status: final-year B.Sc. (Hons) Computer Science student (expected April 2027)
 - CRediT roles (draft for single author): Conceptualization, Data curation, Methodology, Software, Validation, Investigation, Writing – original draft, Writing – review & editing
 
 ## 2. Target venue
