@@ -23,6 +23,7 @@
 - arXiv-ready source bundle (`paper/arxiv_source.zip`) and upload guide
   (`paper/arxiv_submission_guide.md`); submission requires the owner's arXiv account.
 - Polished preprint wording (removed "project owner"/internal-draft phrasing).
+- `NEXT_STEPS.md` handoff checklist for arXiv submission and optional confirmations.
 
 ### Corrected
 - **E2 vs E3 confound:** E2 (424 records) and E3 (1,696 records) differ in training

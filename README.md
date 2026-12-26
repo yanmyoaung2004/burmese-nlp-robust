@@ -100,6 +100,7 @@ Copy-Item .env.example .env  # fill in provider credentials
 - `research/independent_test_set_guide.md`, `research/independent_test_set_howto.md`,
   `research/independent_test_set_template.csv`, `research/independent_test_set_fillable.csv`
   — workflow/templates for the independent human-written evaluation set (RQ4)
+- `NEXT_STEPS.md` — checklist of remaining manual/optional actions (arXiv submission, venue, declarations)
 - `paper/main.tex`, `paper/references.bib`, `paper/acl_latex_overleaf.zip` — ACL/ARR-style
   LaTeX manuscript with 24 BibTeX references, figures, and anonymous-review toggle;
   compiled PDFs at `paper/main.pdf` (preprint) and `paper/main_anonymous.pdf`;

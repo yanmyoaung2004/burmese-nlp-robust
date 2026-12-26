@@ -1,6 +1,7 @@
 # AGENTS.md
 
 ## Repo State
+- Remaining manual/optional steps are tracked in `NEXT_STEPS.md` (arXiv account registration is temporarily blocked until Dec 28; then upload `paper/arxiv_source.zip` per `paper/arxiv_submission_guide.md`).
 - `plan.md` is the authoritative spec and execution plan for **BurmeseNLP-Robust** (synthetic Burmese intent-classification dataset, validation pipeline, evaluation framework, research paper). Follow its directory layout and exact identifiers.
 - Research foundation done: `research/literature_review.md` + `.csv` (24 sources), `research_gap.md`, `methodology.md`, `annotation_guidelines.md`, `quality_report.md`, `report_draft.md` (finalized working paper with 24 references, tables, and figures in `research/figures/`; generated tables in `research/results_tables.md`).
 - ACL/ARR-style LaTeX manuscript in `paper/` (`main.tex`, `references.bib`, `acl.sty`, `acl_natbib.bst`, `figures/`, `main.pdf`, `main_anonymous.pdf`, `acl_latex_overleaf.zip`, `arxiv_source.zip`, `arxiv_submission_guide.md`), built with sole author Yan Myo Aung (email from PersonalVault); default `\reviewsubmissionfalse` preprint mode, `\reviewsubmissiontrue` for anonymous review; 10 pages total. arXiv source prepared but not submitted (needs owner's arXiv account/possible endorsement). Pending: optional venue/page-limit choice, reviewer names, funding/competing/ethics confirmations; affiliation set to University of Bedfordshire.
